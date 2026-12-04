@@ -108,7 +108,7 @@
 
 <div class="lens"><div class="wrap">
   <div class="bar" id="bar">
-    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">AI task time horizon</option><option value="">None</option></select></label>
+    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">SWE-bench Verified</option><option value="">None</option></select></label>
     <span class="count" id="count"></span>
   </div>
   <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><div class="tip" id="tip" hidden></div></div>
@@ -117,12 +117,12 @@
 
 <div class="wrap">
   <div class="list" id="list"></div>
-  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. AI task time horizon is METR's estimate of how long a task, measured in human working time, the best released model completes half the time; METR stopped updating it after April 2026 and says measurements above 16 hours are unreliable. Both backdrops use a log scale that refits to the range in view.</footer>
+  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show, on a log scale that refits to the range in view. SWE-bench Verified is the share of 500 human-validated GitHub issues the best released model resolves, using each lab's own headline number at launch, on a linear scale; the line holds each record until the next one beats it. Both backdrops refit to the range in view.</footer>
 </div>
 
 <script src="events.js"></script>
 <script src="btc.js"></script>
-<script src="metr.js"></script>
+<script src="swe.js"></script>
 <script>
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAY = 864e5, ms = s => +new Date(s);
@@ -146,14 +146,13 @@
     return `<svg class="mk" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${
       d ? `<path d="${d}"/>` : `<circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 1.5}"/>`}</svg>`;
   }
-  const dur = m => m < 1 ? Math.round(m * 60) + ' sec' : m < 60 ? +m.toPrecision(2) + ' min' : +(m / 60).toPrecision(2) + ' hr';
-  // The frontier holds its level until the next record, so draw it as steps.
-  const STEPS = METR.flatMap(([t, v], k) => k ? [[t - 1, METR[k - 1][1]], [t, v]] : [[t, v]]);
+  const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
+  // The frontier held its record until the next model beat it, so draw it as steps.
+  const STEPS = SWE.flatMap(([t, v], k) => k ? [[t - 1, SWE[k - 1][1]], [t, v]] : [[t, v]]);
   const BACKDROPS = {
     btc: { data: BTC, fmt: p => usd(p), name: 'Bitcoin price' },
-    ai: { data: STEPS, fmt: dur, name: 'AI task time horizon (METR)', ticks: [0.1, 1, 5, 10, 30, 60, 120, 240, 480, 960] },
+    ai: { data: STEPS, fmt: p => p + '%', name: 'SWE-bench Verified (best to date)', ticks: [20, 40, 60, 80, 90], log: false },
   };
-  const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
   function priceAt(t) {   // nearest daily price within three days, else null
     let best = null, gap = 3 * DAY;
     for (const [bt, p] of BTC) { const g = Math.abs(bt - t); if (g < gap) { gap = g; best = p; } }
@@ -177,7 +176,12 @@
       const p = e.future ? null : priceAt(ms(e.iso));
       tip.innerHTML = `<b>${esc(e.label)}</b>${esc(e.title)}<i>${SENT[e.sentiment]}${p ? ` · BTC ${usd(p)}` : ''}</i>`;
       tip.hidden = false;
-      tip.style.left = Math.min(Math.max(b.offsetLeft, 140), plot.clientWidth - 140) + 'px'; tip.style.top = b.offsetTop + 'px';
+      tip.style.left = Math.min(Math.max(b.offsetLeft, 140), plot.clientWidth - 140) + 'px';
+      // The plot clips its overflow, so flip below the mark when it would be cut off above.
+      const above = b.offsetTop - tip.offsetHeight - 16 >= 0;
+      tip.style.transform = above ? 'translate(-50%, -100%)' : 'translate(-50%, 0)';
+      tip.style.marginTop = above ? '-14px' : '8px';
+      tip.style.top = (above ? b.offsetTop : b.offsetTop + s + 8) + 'px';
     };
     b.onmouseleave = b.onblur = () => tip.hidden = true;
     plot.append(b); return b;
@@ -239,19 +243,20 @@
   function drawBtc(W, sx) {
     btc.innerHTML = '';
     const bd = BACKDROPS[document.getElementById('backdrop').value];
-    document.getElementById('bdName').textContent = bd ? bd.name + ', log scale' : 'No backdrop';
+    document.getElementById('bdName').textContent = bd ? bd.name + (bd.log ? ', log scale' : ', linear scale') : 'No backdrop';
     if (!bd) return;
     const D = bd.data, none = () => btc.innerHTML = `<text x="150" y="${PLOT_BOTTOM - 8}">No ${bd.name} data in this range</text>`;
     let a = D.findIndex(([t]) => t >= dom[0]), b = D.findLastIndex(([t]) => t <= dom[1]);
     if (a < 0 || b < 0 || b < a) return none();
     a = Math.max(0, a - 1); b = Math.min(D.length - 1, b + 1);
     const seg = D.slice(a, b + 1); if (seg.length < 2) return none();
-    let lo = Math.log10(Math.min(...seg.map(p => p[1]))), hi = Math.log10(Math.max(...seg.map(p => p[1])));
-    const pad = Math.max((hi - lo) * .12, .02); lo -= pad; hi += pad;
-    const sy = p => 10 + (1 - (Math.log10(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
+    const tf = bd.log ? Math.log10 : v => v;   // Bitcoin price is log-scaled; a 0-100% score is not.
+    let lo = tf(Math.min(...seg.map(p => p[1]))), hi = tf(Math.max(...seg.map(p => p[1])));
+    const pad = Math.max((hi - lo) * .12, bd.log ? .02 : 1); lo -= pad; hi += pad;
+    const sy = p => 10 + (1 - (tf(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
     const line = seg.map(([t, p], k) => `${k ? 'L' : 'M'}${sx(t).toFixed(1)} ${sy(p).toFixed(1)}`).join('');
     // Price labels: powers of ten over a wide range, evenly spaced round numbers over a narrow one.
-    const span = hi - lo, inside = v => Math.log10(v) > lo + .05 * span && Math.log10(v) < hi - .05 * span;
+    const span = hi - lo, inside = v => tf(v) > lo + .05 * span && tf(v) < hi - .05 * span;
     let marks = [];
     if (bd.ticks) marks = bd.ticks.filter(inside);
     else if (span > .35) {
