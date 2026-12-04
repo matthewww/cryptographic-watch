@@ -184,9 +184,16 @@
 
   // The list: every event, grouped by era, as on the current page.
   const list = document.getElementById('list');
+  // Newest first: the latest era on top, then what is coming up (soonest first), then back through history.
+  const idx = EVENTS.map((_, i) => i);
+  const order = [...idx.filter(i => !EVENTS[i].future).reverse()];
+  const firstOld = order.findIndex(i => EVENTS[i].era !== EVENTS[order[0]].era);
+  order.splice(firstOld < 0 ? order.length : firstOld, 0, ...idx.filter(i => EVENTS[i].future));
   let ol;
-  const items = EVENTS.map((e, i) => {
-    if (!i || EVENTS[i - 1].era !== e.era) {
+  const items = [];
+  order.forEach((i, k) => {
+    const e = EVENTS[i];
+    if (!k || EVENTS[order[k - 1]].era !== e.era) {
       list.insertAdjacentHTML('beforeend', `<h2>${esc(e.era)}<small>${EVENTS.filter(x => x.era === e.era).length} events</small></h2>`);
       ol = document.createElement('ol'); list.append(ol);
     }
@@ -199,7 +206,7 @@
       ${e.src ? `<div class="src"><a href="${esc(e.src.url)}" target="_blank" rel="noopener">${esc(e.src.name)}</a></div>` : ''}</div>`;
     li.onclick = ev => { if (!ev.target.closest('a')) select(i, 'list'); };
     li.onkeydown = ev => { if (ev.key === 'Enter') select(i, 'list'); };
-    ol.append(li); return li;
+    ol.append(li); items[i] = li;
   });
 
   document.getElementById('legend').innerHTML =
