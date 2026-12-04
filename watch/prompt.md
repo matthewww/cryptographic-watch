@@ -5,7 +5,12 @@ Your job: decide whether the December 2026 encryption warning story has a materi
 ## Steps
 
 1. Read `watch/state.md`. It holds the story so far and every fact already reported. The current time is at the end of this prompt.
-2. Run several web searches for developments since "Last checked". Cover:
+2. Search for developments since "Last checked". Normal search engines are not available; use these keyless endpoints with WebFetch instead:
+   - Google News RSS, one query per topic below: `https://news.google.com/rss/search?q=<url-encoded query>&hl=en-US&gl=US&ceid=US:en`
+   - Hacker News stories: `https://hn.algolia.com/api/v1/search_by_date?query=<query>&tags=story&hitsPerPage=20`
+   - arXiv papers: `http://export.arxiv.org/api/query?search_query=all:%22<quoted terms>%22&sortBy=submittedDate&sortOrder=descending&max_results=20`
+   - CVEs: `https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=<keyword>` (at most one request per 30 seconds)
+   RSS item links point at Google News redirect wrappers; follow them or use the item's `<source url>` to reach the outlet. Cover:
    - the Cloudflare / Matthew Prince briefing and any technical write-up of it
    - NSA, CISA and ONCD guidance, and guidance from other governments
    - any published paper, CVE or demonstrated attack on RSA, elliptic curves or the lattice standards

@@ -11,7 +11,7 @@ permissions:
 concurrency: situation-watch
 
 env:
-  MODEL: claude-fable-5-2 # most capable; switch to claude-sonnet-5-5 to cut cost
+  MODEL: glm-4.7-flash # free on Z.AI's standard API; reasoning + tools, 202K ctx. Fallback: baidu/ernie-5.5-flash-preview:free on OpenRouter.
 
 jobs:
   watch:
@@ -26,7 +26,13 @@ jobs:
 
       - name: Check for developments
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Claude Code talks to Z.AI's Anthropic-compatible endpoint.
+          ANTHROPIC_API_KEY: '' # must be blank so AUTH_TOKEN below is used instead
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.Z_API_KEY }}
+          ANTHROPIC_BASE_URL: https://api.z.ai/api/anthropic
+          # Background tasks (summarising titles etc.) also go to Z.AI.
+          ANTHROPIC_SMALL_FAST_MODEL: glm-4.7-flash
+          ANTHROPIC_DEFAULT_HAIKU_MODEL: glm-4.7-flash
         run: |
           rm -f watch/notify.md
           {
@@ -35,9 +41,11 @@ jobs:
             echo "Current time: $(date -u '+%A %d %B %Y %H:%M UTC')"
           } > "$RUNNER_TEMP/prompt.txt"
           # No Bash tool and writes limited to watch/, so fetched web content cannot run commands or reach the key.
+          # Search happens through keyless endpoints in watch/prompt.md (Google News RSS, HN Algolia, arXiv), because
+          # Claude Code's built-in WebSearch is silently ignored by non-Claude models.
           npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
             --model "$MODEL" --max-turns 40 \
-            --allowedTools "WebSearch" "WebFetch" "Read" "Edit(watch/**)" "Write(watch/**)"
+            --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Write(watch/**)"
 
       - name: Notify
         if: hashFiles('watch/notify.md') != ''
