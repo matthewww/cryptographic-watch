@@ -1,0 +1,61 @@
+name: situation-watch
+
+on:
+  schedule:
+    - cron: '0 4,8,12,16 * * *' # 06:00, 10:00, 14:00, 18:00 SAST. GitHub cron runs in UTC and can start late.
+  workflow_dispatch:
+
+permissions:
+  contents: write # commits watch/state.md back so the next run knows what was reported
+
+concurrency: situation-watch
+
+env:
+  MODEL: claude-fable-5-2 # most capable; switch to claude-sonnet-5-5 to cut cost
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check for developments
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          rm -f watch/notify.md
+          {
+            cat watch/prompt.md
+            echo
+            echo "Current time: $(date -u '+%A %d %B %Y %H:%M UTC')"
+          } > "$RUNNER_TEMP/prompt.txt"
+          # No Bash tool and writes limited to watch/, so fetched web content cannot run commands or reach the key.
+          npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
+            --model "$MODEL" --max-turns 40 \
+            --allowedTools "WebSearch" "WebFetch" "Read" "Edit(watch/**)" "Write(watch/**)"
+
+      - name: Notify
+        if: hashFiles('watch/notify.md') != ''
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+        run: |
+          priority=default
+          head -n1 watch/notify.md | grep -q '^URGENT' && priority=urgent
+          curl -fsS \
+            -H "Title: Encryption watch" \
+            -H "Priority: $priority" \
+            -H "Markdown: yes" \
+            --data-binary @watch/notify.md \
+            "$NTFY_URL"
+
+      - name: Save state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/state.md
+          git diff --cached --quiet || { git commit -m "Update watch state"; git push; }
