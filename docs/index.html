@@ -9,21 +9,21 @@
     color-scheme: light;
     --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
     --rule: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
-    --research: #257de0; --policy: #f47230; --bitcoin: #00b894;
+    --ai: #f2a600; --research: #257de0; --policy: #f47230; --bitcoin: #00b894;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
       --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
       --rule: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
-      --research: #338ced; --policy: #e76624; --bitcoin: #00a888;
+      --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: inherit; text-underline-offset: 2px; }
   button { font: inherit; color: inherit; cursor: pointer; }
-  .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); }
+  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); }
   
   .top { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
   .top h1 { font-size: 24px; line-height: 1.2; margin: 0; }
@@ -36,18 +36,19 @@
 
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   .lens { background: var(--page); padding: 8px 0 10px; border-bottom: 1px solid var(--rule); z-index: 10; }
-  @media (min-height: 760px) and (min-width: 760px) { .lens { position: sticky; top: 0; } }
+  @media (min-height: 780px) and (min-width: 760px) { .lens { position: sticky; top: 0; } }
 
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 8px; }
-  .bar label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; cursor: pointer; }
+  .bar label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; }
+  .bar select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 4px 8px; }
   .bar .count { margin-left: auto; font-size: 13px; color: var(--ink-2); }
 
-  .plot { position: relative; height: 330px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px;
+  .plot { position: relative; height: 354px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px;
     overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
   .plot.live { cursor: grabbing; }
   .plot.live * { transition: none !important; }
 
-  /* Bitcoin price backdrop: neutral grey so it does not read as a fourth category. */
+  /* Backdrop series: neutral grey so it does not read as another category. One at a time, never two scales at once. */
   .btc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .btc .area { fill: var(--ink); opacity: .06; }
   .btc .line { fill: none; stroke: var(--ink); opacity: .28; stroke-width: 1.5; stroke-linejoin: round; }
@@ -93,7 +94,7 @@
   .list ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
   @media (max-width: 760px) { .list ol { columns: 1; } }
   .item { break-inside: avoid; display: grid; grid-template-columns: 26px 1fr; gap: 8px; margin: 0 0 10px; padding: 10px 14px 12px 10px;
-    background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; cursor: pointer; scroll-margin-top: 440px;
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; cursor: pointer; scroll-margin-top: 470px;
     transition: opacity .3s, border-color .2s; }
   .item .mk { margin: 3px auto 0; }
   .item.out { opacity: .38; }
@@ -110,12 +111,12 @@
 <body>
 <div class="top">
   <h1>The December 2026 encryption warning</h1>
-  <p>Every event at its real date, over Bitcoin's price. Scroll the chart to zoom, drag to pan, or pick a range. The list below dims whatever is outside the chart.</p>
+  <p>Every event at its real date, over Bitcoin's price or the length of task AI models can complete. Scroll the chart to zoom, drag to pan, or pick a range. The list below dims whatever is outside the chart.</p>
 </div>
 
 <div class="lens"><div class="wrap">
   <div class="bar" id="bar">
-    <label><input type="checkbox" id="btcOn" checked> Bitcoin price</label>
+    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">AI task time horizon</option><option value="">None</option></select></label>
     <span class="count" id="count"></span>
   </div>
   <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><div class="tip" id="tip" hidden></div></div>
@@ -124,11 +125,12 @@
 
 <div class="wrap">
   <div class="list" id="list"></div>
-  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, on a log scale that refits to the range in view, so intraday lows do not show.</footer>
+  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. AI task time horizon is METR's estimate of how long a task, measured in human working time, the best released model completes half the time; METR stopped updating it after April 2026 and says measurements above 16 hours are unreliable. Both backdrops use a log scale that refits to the range in view.</footer>
 </div>
 
 <script src="events.js"></script>
 <script src="btc.js"></script>
+<script src="metr.js"></script>
 <script>
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAY = 864e5, ms = s => +new Date(s);
@@ -139,7 +141,7 @@
     ['2026', [ms('2026-03-01'), ms('2027-04-15')]],
     ['The week', [ms('2026-11-29'), ms('2026-12-06')]],
   ];
-  const BASE = { research: 98, policy: 198, bitcoin: 298 }, ROW = 15, MAXROWS = 6, PLOT_BOTTOM = 302;
+  const BASE = { ai: 82, research: 162, policy: 242, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
   const SIZE = { 1: 11, 2: 15, 3: 21 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
   const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc');
@@ -152,6 +154,13 @@
     return `<svg class="mk" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${
       d ? `<path d="${d}"/>` : `<circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 1.5}"/>`}</svg>`;
   }
+  const dur = m => m < 1 ? Math.round(m * 60) + ' sec' : m < 60 ? +m.toPrecision(2) + ' min' : +(m / 60).toPrecision(2) + ' hr';
+  // The frontier holds its level until the next record, so draw it as steps.
+  const STEPS = METR.flatMap(([t, v], k) => k ? [[t - 1, METR[k - 1][1]], [t, v]] : [[t, v]]);
+  const BACKDROPS = {
+    btc: { data: BTC, fmt: p => usd(p), name: 'Bitcoin price' },
+    ai: { data: STEPS, fmt: dur, name: 'AI task time horizon (METR)', ticks: [0.1, 1, 5, 10, 30, 60, 120, 240, 480, 960] },
+  };
   const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
   function priceAt(t) {   // nearest daily price within three days, else null
     let best = null, gap = 3 * DAY;
@@ -161,7 +170,7 @@
 
   for (const [cat, y] of Object.entries(BASE)) {
     plot.insertAdjacentHTML('beforeend',
-      `<div class="lane-base" style="top:${y}px"></div><div class="lane-name ${cat}" style="top:${y - 90}px"><span class="dot"></span>${CATS[cat]}</div>`);
+      `<div class="lane-base" style="top:${y}px"></div><div class="lane-name ${cat}" style="top:${y - 74}px"><span class="dot"></span>${CATS[cat]}</div>`);
   }
   plot.insertAdjacentHTML('beforeend', '<div class="futurezone" id="fz"></div><div class="today" id="today"><span>Today</span></div>');
 
@@ -213,7 +222,7 @@
     `<span>${mark('threat', 13)} Threat signal</span><span>${mark('defence', 13)} Defensive step</span><span>${mark('neutral', 13)} Neutral</span>
      <span>${mark('neutral', SIZE[1])}${mark('neutral', SIZE[2])}${mark('neutral', SIZE[3])} Minor, notable, major</span>
      <span class="future">${mark('neutral', 13)} Not yet happened</span>
-     <span><i class="swatch"></i> Bitcoin price, log scale</span>`;
+     <span><i class="swatch"></i> <span id="bdName"></span></span>`;
 
   const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
   function ticks() {
@@ -234,14 +243,17 @@
     return out;
   }
 
-  // Price backdrop. The log scale refits to the prices in view, so a week's move is as readable as a decade's.
+  // Backdrop: one series at a time. The log scale refits to the values in view, so a week's move is as readable as a decade's.
   function drawBtc(W, sx) {
     btc.innerHTML = '';
-    if (!document.getElementById('btcOn').checked) return;
-    let a = BTC.findIndex(([t]) => t >= dom[0]), b = BTC.findLastIndex(([t]) => t <= dom[1]);
-    if (a < 0 || b < 0 || b < a) return;
-    a = Math.max(0, a - 1); b = Math.min(BTC.length - 1, b + 1);
-    const seg = BTC.slice(a, b + 1); if (seg.length < 2) return;
+    const bd = BACKDROPS[document.getElementById('backdrop').value];
+    document.getElementById('bdName').textContent = bd ? bd.name + ', log scale' : 'No backdrop';
+    if (!bd) return;
+    const D = bd.data, none = () => btc.innerHTML = `<text x="150" y="${PLOT_BOTTOM - 8}">No ${bd.name} data in this range</text>`;
+    let a = D.findIndex(([t]) => t >= dom[0]), b = D.findLastIndex(([t]) => t <= dom[1]);
+    if (a < 0 || b < 0 || b < a) return none();
+    a = Math.max(0, a - 1); b = Math.min(D.length - 1, b + 1);
+    const seg = D.slice(a, b + 1); if (seg.length < 2) return none();
     let lo = Math.log10(Math.min(...seg.map(p => p[1]))), hi = Math.log10(Math.max(...seg.map(p => p[1])));
     const pad = Math.max((hi - lo) * .12, .02); lo -= pad; hi += pad;
     const sy = p => 10 + (1 - (Math.log10(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
@@ -249,7 +261,8 @@
     // Price labels: powers of ten over a wide range, evenly spaced round numbers over a narrow one.
     const span = hi - lo, inside = v => Math.log10(v) > lo + .05 * span && Math.log10(v) < hi - .05 * span;
     let marks = [];
-    if (span > .35) {
+    if (bd.ticks) marks = bd.ticks.filter(inside);
+    else if (span > .35) {
       const mult = span > 2.5 ? [1] : span > .9 ? [1, 3] : [1, 2, 5];
       for (let d = Math.floor(lo); d <= Math.ceil(hi); d++) for (const m of mult) if (inside(m * 10 ** d)) marks.push(m * 10 ** d);
     } else {
@@ -260,7 +273,7 @@
     while (marks.length > 5) marks = marks.filter((_, k) => k % 2 === 0);
     btc.innerHTML = `<path class="area" d="${line}L${sx(seg.at(-1)[0]).toFixed(1)} ${PLOT_BOTTOM}L${sx(seg[0][0]).toFixed(1)} ${PLOT_BOTTOM}Z"/>
       <path class="line" d="${line}"/>` + marks.map(p =>
-      `<line class="ptick" x1="0" x2="${W}" y1="${sy(p)}" y2="${sy(p)}"/><text x="150" y="${sy(p) - 4}">${usd(p)}</text>`).join('');
+      `<line class="ptick" x1="0" x2="${W}" y1="${sy(p)}" y2="${sy(p)}"/><text x="150" y="${sy(p) - 4}">${bd.fmt(p)}</text>`).join('');
   }
 
   function layout() {
@@ -276,7 +289,7 @@
     drawBtc(W, sx);
 
     // Stack marks that would overlap: each takes the lowest free row in its lane.
-    const rows = { research: [], policy: [], bitcoin: [] };
+    const rows = { ai: [], research: [], policy: [], bitcoin: [] };
     let visible = 0;
     EVENTS.forEach((e, i) => {
       const px = sx(ms(e.iso)), off = px < 8 || px > W - 8;
@@ -306,7 +319,7 @@
     b.onclick = () => setDomain(...d);
     bar.insertBefore(b, bar.querySelector('label'));
   });
-  document.getElementById('btcOn').onchange = layout;
+  document.getElementById('backdrop').onchange = layout;
 
   // Chart and list stay in step: picking in one highlights the other.
   function select(i, from) {

@@ -1,4 +1,4 @@
-window.CATS = { research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
+window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
 window.TODAY = "2026-12-04T15:00";
 window.EVENTS = [
  {
@@ -214,6 +214,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2022-11-30",
+  "label": "30 Nov 2022",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 3,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "ChatGPT launches",
+  "text": "OpenAI releases ChatGPT to the public, starting the race between AI labs that runs through the rest of this timeline.",
+  "src": {
+   "url": "https://openai.com/blog/chatgpt",
+   "name": "OpenAI"
+  }
+ },
+ {
+  "iso": "2023-03-14",
+  "label": "14 Mar 2023",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "GPT-4",
+  "text": "METR later measures GPT-4 as able to complete software tasks that take a person about four minutes, half the time.",
+  "src": {
+   "url": "https://metr.org/time-horizons/",
+   "name": "METR"
+  }
+ },
+ {
   "iso": "2023-08-10",
   "label": "Aug 2023",
   "cat": "policy",
@@ -262,6 +296,23 @@ window.EVENTS = [
   "src": {
    "url": "https://security.apple.com/blog/imessage-pq3/",
    "name": "Apple"
+  }
+ },
+ {
+  "iso": "2024-05-21",
+  "label": "21 May 2024",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Features mapped inside a production model",
+  "text": "Anthropic researchers identify millions of interpretable features inside Claude 3 Sonnet, an early step towards inspecting what a model is doing.",
+  "src": {
+   "url": "https://www.anthropic.com/research/mapping-mind-language-model",
+   "name": "Anthropic"
   }
  },
  {
@@ -350,6 +401,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2025-04-16",
+  "label": "16 Apr 2025",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Models reach two-hour tasks",
+  "text": "OpenAI releases o3. METR measures its 50% task time horizon at about two hours.",
+  "src": {
+   "url": "https://metr.org/time-horizons/",
+   "name": "METR"
+  }
+ },
+ {
+  "iso": "2025-04-24",
+  "label": "Apr 2025",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "A 2027 goal for interpretability",
+  "text": "Anthropic's CEO sets a goal that interpretability can reliably detect most model problems by 2027.",
+  "src": {
+   "url": "https://www.darioamodei.com/post/the-urgency-of-interpretability",
+   "name": "Dario Amodei"
+  }
+ },
+ {
   "iso": "2025-10-02",
   "label": "Oct 2025",
   "cat": "policy",
@@ -367,6 +452,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2025-11-24",
+  "label": "24 Nov 2025",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Models reach five-hour tasks",
+  "text": "Anthropic releases Claude Opus 4.5. METR measures its 50% task time horizon at just under five hours.",
+  "src": {
+   "url": "https://metr.org/time-horizons/",
+   "name": "METR"
+  }
+ },
+ {
+  "iso": "2026-02-05",
+  "label": "5 Feb 2026",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Models reach twelve-hour tasks",
+  "text": "Anthropic releases Claude Opus 4.6. METR measures its 50% task time horizon at about twelve hours.",
+  "src": {
+   "url": "https://metr.org/time-horizons/",
+   "name": "METR"
+  }
+ },
+ {
   "iso": "2026-03-31",
   "label": "31 Mar 2026",
   "cat": "research",
@@ -381,6 +500,23 @@ window.EVENTS = [
   "src": {
    "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
    "name": "Google Research"
+  }
+ },
+ {
+  "iso": "2026-04-07",
+  "label": "7 Apr 2026",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Claude Mythos Preview",
+  "text": "METR measures an early version at about 17 hours, and says measurements above 16 hours are unreliable with its current tasks. This is the model that later attacks HAWK.",
+  "src": {
+   "url": "https://metr.org/time-horizons/",
+   "name": "METR"
   }
  },
  {
@@ -505,7 +641,7 @@ window.EVENTS = [
  {
   "iso": "2026-07-28",
   "label": "28 Jul 2026",
-  "cat": "research",
+  "cat": "ai",
   "key": false,
   "sentiment": "threat",
   "impact": 2,
@@ -588,9 +724,26 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-11-29",
+  "label": "29 Nov 2026",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": "one day",
+  "title": "Google passes Anthropic in developer spending",
+  "text": "Spending on Google models overtakes spending on Anthropic models on the OpenRouter marketplace, for one day.",
+  "src": {
+   "url": "https://thenewstack.io/google-overtakes-anthropic-openrouter/",
+   "name": "The New Stack"
+  }
+ },
+ {
   "iso": "2026-11-30T12:00",
   "label": "Mon 30 Nov to Tue 1 Dec",
-  "cat": "research",
+  "cat": "ai",
   "key": true,
   "sentiment": "threat",
   "impact": 3,
@@ -607,7 +760,7 @@ window.EVENTS = [
  {
   "iso": "2026-11-30T15:00",
   "label": "Mon 30 Nov",
-  "cat": "policy",
+  "cat": "ai",
   "key": false,
   "sentiment": "neutral",
   "impact": 2,
