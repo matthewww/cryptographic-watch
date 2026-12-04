@@ -1,0 +1,688 @@
+window.CATS = { research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
+window.TODAY = "2026-12-04T15:00";
+window.EVENTS = [
+ {
+  "iso": "1994-06-01",
+  "label": "1994",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Shor's algorithm",
+  "text": "Peter Shor shows a large quantum computer could factor numbers and solve discrete logarithms, the problems under RSA and elliptic curve cryptography.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Shor%27s_algorithm",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2009-01-03",
+  "label": "Jan 2009",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Bitcoin launches on secp256k1",
+  "text": "Bitcoin signs every transaction with an elliptic curve. Early coins sit in outputs that show the full public key on-chain.",
+  "src": null
+ },
+ {
+  "iso": "2009-12-12",
+  "label": "Dec 2009",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "RSA-768 factored",
+  "text": "Researchers factor a 768-bit RSA modulus with classical computers, after years of work. 2048-bit keys stay far out of reach.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2013-08-11",
+  "label": "Aug 2013",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Repeated nonces drain Android wallets",
+  "text": "A flaw in Android's random number generator makes wallets reuse signing nonces. Attackers compute private keys from the signatures and steal coins, without breaking the curve.",
+  "src": {
+   "url": "https://bitcoin.org/en/alert/2013-08-11-android",
+   "name": "Bitcoin.org alert"
+  }
+ },
+ {
+  "iso": "2015-05-20",
+  "label": "May 2015",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Logjam",
+  "text": "Researchers show precomputation lets a well-funded attacker break common 512 to 1024-bit Diffie-Hellman groups at scale.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Logjam_(computer_security)",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2016-12-20",
+  "label": "Dec 2016",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NIST opens its post-quantum competition",
+  "text": "NIST calls for quantum-resistant algorithm proposals. The process runs for eight years.",
+  "src": {
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "name": "NIST"
+  }
+ },
+ {
+  "iso": "2020-02-28",
+  "label": "Feb 2020",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "RSA-250 factored",
+  "text": "A classical team factors an 829-bit RSA number, the record at the time.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2021-11-14",
+  "label": "Nov 2021",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Taproot activates",
+  "text": "Bitcoin's Taproot upgrade adds a new output type that carries the public key directly, widening on-chain key exposure.",
+  "src": null
+ },
+ {
+  "iso": "2022-02-25",
+  "label": "Feb 2022",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Rainbow broken on a laptop",
+  "text": "Ward Beullens breaks Rainbow, a NIST signature finalist, in a weekend on a laptop. A first sign that new schemes can fall to classical maths.",
+  "src": {
+   "url": "https://eprint.iacr.org/2022/214",
+   "name": "IACR ePrint 2022/214"
+  }
+ },
+ {
+  "iso": "2022-07-05",
+  "label": "Jul 2022",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "NIST picks its first four algorithms",
+  "text": "Kyber for key exchange; Dilithium, Falcon and SPHINCS+ for signatures. Kyber and Dilithium later become ML-KEM and ML-DSA.",
+  "src": {
+   "url": "https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms",
+   "name": "NIST"
+  }
+ },
+ {
+  "iso": "2022-07-30",
+  "label": "Jul 2022",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "SIKE broken in about an hour",
+  "text": "Castryck and Decru break SIKE, a candidate still in NIST's process, on a single classical core.",
+  "src": {
+   "url": "https://eprint.iacr.org/2022/975",
+   "name": "IACR ePrint 2022/975"
+  }
+ },
+ {
+  "iso": "2022-09-07",
+  "label": "Sep 2022",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "NSA publishes CNSA 2.0",
+  "text": "The NSA sets post-quantum algorithms and deadlines for national security systems, starting with purchases from 1 January 2027.",
+  "src": null
+ },
+ {
+  "iso": "2022-10-03",
+  "label": "Oct 2022",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Cloudflare turns on post-quantum key exchange",
+  "text": "Cloudflare offers hybrid post-quantum key agreement to visitors by default.",
+  "src": {
+   "url": "https://blog.cloudflare.com/post-quantum-for-all/",
+   "name": "Cloudflare"
+  }
+ },
+ {
+  "iso": "2023-08-10",
+  "label": "Aug 2023",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Chrome ships hybrid key exchange",
+  "text": "Chrome adds X25519 plus Kyber to TLS, protecting recorded traffic against future decryption.",
+  "src": {
+   "url": "https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html",
+   "name": "Chromium blog"
+  }
+ },
+ {
+  "iso": "2023-09-19",
+  "label": "Sep 2023",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Signal adds PQXDH",
+  "text": "Signal adds a post-quantum key agreement to new conversations.",
+  "src": {
+   "url": "https://signal.org/blog/pqxdh/",
+   "name": "Signal"
+  }
+ },
+ {
+  "iso": "2024-02-21",
+  "label": "Feb 2024",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Apple announces PQ3 for iMessage",
+  "text": "iMessage gains post-quantum key exchange with periodic rekeying.",
+  "src": {
+   "url": "https://security.apple.com/blog/imessage-pq3/",
+   "name": "Apple"
+  }
+ },
+ {
+  "iso": "2024-08-13",
+  "label": "Aug 2024",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "NIST publishes FIPS 203, 204 and 205",
+  "text": "ML-KEM, ML-DSA and SLH-DSA become official standards.",
+  "src": {
+   "url": "https://csrc.nist.gov/pubs/fips/203/final",
+   "name": "NIST FIPS 203"
+  }
+ },
+ {
+  "iso": "2024-10-15",
+  "label": "Oct to Nov 2024",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Firefox and Chrome move to ML-KEM",
+  "text": "Firefox supports post-quantum TLS from October. Chrome switches its hybrid from Kyber to the final ML-KEM standard.",
+  "src": {
+   "url": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html",
+   "name": "Google Security blog"
+  }
+ },
+ {
+  "iso": "2024-11-12",
+  "label": "Nov 2024",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "NIST proposes retiring RSA and elliptic curves",
+  "text": "A NIST draft proposes deprecating quantum-vulnerable algorithms by 2030 and disallowing them by 2035.",
+  "src": {
+   "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+   "name": "NIST IR 8547 draft"
+  }
+ },
+ {
+  "iso": "2025-03-11",
+  "label": "Mar 2025",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "NIST adds HQC as a backup",
+  "text": "NIST selects HQC, built on different maths from ML-KEM, as a second key exchange standard.",
+  "src": {
+   "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+   "name": "NIST"
+  }
+ },
+ {
+  "iso": "2025-04-08",
+  "label": "Apr 2025",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "OpenSSL 3.5 ships ML-KEM by default",
+  "text": "The long-term support release offers X25519MLKEM768 out of the box.",
+  "src": {
+   "url": "https://github.com/openssl/openssl/releases/tag/openssl-3.5.0",
+   "name": "OpenSSL release"
+  }
+ },
+ {
+  "iso": "2025-10-02",
+  "label": "Oct 2025",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "Signal's post-quantum ratchet",
+  "text": "Signal announces SPQR, extending post-quantum protection to every message in a conversation.",
+  "src": {
+   "url": "https://signal.org/blog/spqr/",
+   "name": "Signal"
+  }
+ },
+ {
+  "iso": "2026-05-15",
+  "label": "May 2026",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Windows can issue ML-DSA certificates",
+  "text": "Active Directory Certificate Services on Windows Server 2025 issues ML-DSA certificates for private PKI.",
+  "src": {
+   "url": "https://i3solutions.com/answers/post-quantum-readiness-microsoft-ad-cs/",
+   "name": "i3solutions"
+  }
+ },
+ {
+  "iso": "2026-06-05",
+  "label": "Jun to Aug 2026",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "\"Quantum upgrade\" scams",
+  "text": "Letters and emails tell wallet owners to install a quantum-resistance update and harvest their seed phrases. Ledger warns in June, the Swiss NCSC in August.",
+  "src": {
+   "url": "https://www.bacs.admin.ch/en/26w33-en",
+   "name": "Swiss NCSC"
+  }
+ },
+ {
+  "iso": "2026-07-14",
+  "label": "14 Jul 2026",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Windows gets hybrid TLS",
+  "text": "SChannel on Windows 11 and Windows Server 2025 supports X25519 plus ML-KEM, switched off by default.",
+  "src": {
+   "url": "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389",
+   "name": "Microsoft"
+  }
+ },
+ {
+  "iso": "2026-07-20",
+  "label": "Jul 2026",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "An AI model attacks HAWK",
+  "text": "An AI lab's model finds an attack on HAWK, a candidate post-quantum signature scheme, and a faster attack on reduced-round AES.",
+  "src": null
+ },
+ {
+  "iso": "2026-11-24",
+  "label": "24 Nov 2026",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": "unreviewed",
+  "title": "Preprint claims a faster attack on elliptic curves",
+  "text": "Zhejiang University researchers claim a subexponential classical algorithm for discrete logs on prime-order elliptic curves. The claim depends on unverified October 2026 work. Revised 3 December.",
+  "src": {
+   "url": "https://eprint.iacr.org/2026/3020",
+   "name": "IACR ePrint 2026/3020"
+  }
+ },
+ {
+  "iso": "2026-11-30T12:00",
+  "label": "Mon 30 Nov to Tue 1 Dec",
+  "cat": "research",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Anthropic's lattice research",
+  "text": "Anthropic says an unreleased Claude model found a new way to attack the maths under two lattice-based standards. Outside reviewers call the threat hypothetical, and Cloudflare's cryptographers say it does not affect deployed systems.",
+  "src": {
+   "url": "https://fortune.com/2026/12/02/days-after-anthropics-cryptography-breakthrough-the-nsa-urges-national-security-systems-to-speed-up-quantum-safe-upgrades/",
+   "name": "Fortune"
+  }
+ },
+ {
+  "iso": "2026-12-02T09:00",
+  "label": "Wed 2 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "NSA, CISA and ONCD advise an immediate move",
+  "text": "The agencies tell national security system operators to speed up post-quantum migration, citing recent discoveries. Their assessment: no immediate and widespread threat.",
+  "src": {
+   "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+   "name": "The Record"
+  }
+ },
+ {
+  "iso": "2026-12-02T20:00",
+  "label": "Wed 2 Dec, evening",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Eight companies back the advice; Cloudflare's CEO warns",
+  "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle sign a joint statement. Matthew Prince posts \"Do not ignore this\", says Cloudflare was briefed, and says to assume RSA and elliptic curves are affected.",
+  "src": {
+   "url": "https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556",
+   "name": "NBC News"
+  }
+ },
+ {
+  "iso": "2026-12-03T02:00",
+  "label": "Wed 2 to Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Cloudflare brings its deadline forward to 2027",
+  "text": "Cloudflare moves its full post-quantum migration from 2029 to 2027 and plans its first Merkle Tree Certificates for early 2027.",
+  "src": {
+   "url": "https://securitybrief.news/story/cloudflare-brings-forward-post-quantum-target-to-2027",
+   "name": "SecurityBrief"
+  }
+ },
+ {
+  "iso": "2026-12-03T08:00",
+  "label": "Thu 3 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Bitcoin falls to a two-year low",
+  "text": "Bitcoin drops 11% to 12% to about $52,000, then to near $51,000. Coinbase declares a \"Code Red\" on post-quantum work while saying there is no immediate threat.",
+  "src": {
+   "url": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000",
+   "name": "CoinDesk"
+  }
+ },
+ {
+  "iso": "2026-12-03T12:00",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Chrome will distrust P-256 certificate authorities",
+  "text": "From 15 March 2027, Chrome stops trusting CA keys on the P-256 curve, citing evolving cryptographic guidance. Google points to P-384 or RSA 3072 as replacements.",
+  "src": {
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+   "name": "Google"
+  }
+ },
+ {
+  "iso": "2026-12-03T14:00",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Mozilla points to a classical advance",
+  "text": "Mozilla says it was not told the nature of the discoveries, but understands \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". Firefox will prefer P-384 over X25519 and P-256 where hybrid is unavailable.",
+  "src": {
+   "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+   "name": "Mozilla"
+  }
+ },
+ {
+  "iso": "2026-12-03T18:00",
+  "label": "Thu 3 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Bitcoin developers commit to post-quantum signatures",
+  "text": "Nine developers, Pieter Wuille among them, make post-quantum signatures their top priority, with draft proposals by the end of January. They know of no concrete attack and have no inside information.",
+  "src": {
+   "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures",
+   "name": "Bitcoin Magazine"
+  }
+ },
+ {
+  "iso": "2026-12-04T08:00",
+  "label": "Fri 4 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Bitcoin near $50,400",
+  "text": "The price falls below holders' average cost basis for the first time since 2023, close to 20% down on the week.",
+  "src": {
+   "url": "https://99bitcoins.com/news/bitcoin-realized-price-nsa-quantum",
+   "name": "99bitcoins"
+  }
+ },
+ {
+  "iso": "2026-12-20",
+  "label": "Coming weeks",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Mozilla's post-quantum authentication roadmap",
+  "text": "Promised in Mozilla's 3 December post, along with a plan for P-256 in the Web PKI.",
+  "src": null
+ },
+ {
+  "iso": "2027-01-01",
+  "label": "1 Jan 2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "CNSA 2.0 purchasing deadline",
+  "text": "New equipment for US national security systems must support the NSA's post-quantum suite.",
+  "src": null
+ },
+ {
+  "iso": "2027-01-31",
+  "label": "End Jan 2027",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Bitcoin post-quantum drafts due",
+  "text": "A signature scheme, its Script integration, and at least one new output type.",
+  "src": null
+ },
+ {
+  "iso": "2027-02-15",
+  "label": "Early 2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "First Merkle Tree Certificates",
+  "text": "Cloudflare and Chrome expect the first post-quantum web certificates in this format.",
+  "src": null
+ },
+ {
+  "iso": "2027-03-15",
+  "label": "15 Mar 2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Chrome distrusts P-256 CA keys",
+  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date.",
+  "src": null
+ },
+ {
+  "iso": "2027-12-15",
+  "label": "2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Cloudflare completes its migration",
+  "text": "Cloudflare's target for moving every RSA and elliptic curve system to post-quantum cryptography.",
+  "src": null
+ }
+];

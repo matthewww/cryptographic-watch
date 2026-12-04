@@ -18,4 +18,4 @@ Then start a first run from the Actions tab.
 - `watch/prompt.md`: instructions for each run
 - `watch/state.md`: what has already been reported
 - `.github/workflows/situation-watch.yml`: schedule and steps
-- `docs/index.html`: single-page timeline for GitHub Pages (serve from `/docs`)
+- `docs/index.html`: single-page timeline for GitHub Pages (serve from `/docs`). Events live in `docs/events.js`, the daily Bitcoin price in `docs/btc.js`
