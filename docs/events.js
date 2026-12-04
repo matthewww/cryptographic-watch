@@ -1,5 +1,5 @@
 window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
-window.TODAY = "2026-12-04T15:00";
+window.TODAY = "2026-12-04T19:45";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -792,6 +792,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-01T12:00",
+  "label": "Tue 1 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "research",
+  "title": "A post-quantum Bitcoin lock with no soft fork",
+  "text": "Fireblocks publishes a way to lock coins behind hash-based secrets under today's rules. It is unaudited research, not meant for real funds, and needs about eight hours of GPU time per transaction.",
+  "src": {
+   "url": "https://forklog.com/en/fireblocks-unveils-post-quantum-bitcoin-claims-20x-cost-cut-vs-starkwares-qsb/",
+   "name": "ForkLog"
+  }
+ },
+ {
   "iso": "2026-12-02T09:00",
   "label": "Wed 2 Dec",
   "cat": "policy",
@@ -802,7 +819,7 @@ window.EVENTS = [
   "era": "The week of 30 November 2026",
   "flag": null,
   "title": "NSA, CISA and ONCD advise an immediate move",
-  "text": "The agencies tell national security system operators to speed up post-quantum migration, citing recent discoveries. Their assessment: no immediate and widespread threat.",
+  "text": "The agencies tell national security system operators to speed up post-quantum migration, citing recent discoveries. Their assessment: no immediate and widespread threat. It flags every elliptic curve except P-384 and P-521, which by exclusion includes P-256 and X25519, without saying why.",
   "src": {
    "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
    "name": "The Record"
@@ -911,6 +928,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-04T06:00",
+  "label": "Fri 4 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Dormant early coins move",
+  "text": "At least 2,300 BTC from before 2011, untouched for nearly 17 years, move in the 24 hours after the NSA advisory. Chainalysis says the moves prove nothing about quantum safety.",
+  "src": {
+   "url": "https://finance.biggo.com/news/aea9eaab-079c-4344-a5da-e499c76e4fa4",
+   "name": "BigGo Finance"
+  }
+ },
+ {
   "iso": "2026-12-04T08:00",
   "label": "Fri 4 Dec",
   "cat": "bitcoin",
@@ -920,8 +954,8 @@ window.EVENTS = [
   "future": false,
   "era": "The week of 30 November 2026",
   "flag": null,
-  "title": "Bitcoin near $50,400",
-  "text": "The price falls below holders' average cost basis for the first time since 2023, close to 20% down on the week.",
+  "title": "Bitcoin touches $50,000",
+  "text": "Bitcoin trades near $50,000, its lowest since August 2024, below holders' average cost basis for the first time since 2023 and close to 20% down on the week.",
   "src": {
    "url": "https://99bitcoins.com/news/bitcoin-realized-price-nsa-quantum",
    "name": "99bitcoins"
