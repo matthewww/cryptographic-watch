@@ -367,6 +367,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-03-31",
+  "label": "31 Mar 2026",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Google cuts the cost of breaking elliptic curves",
+  "text": "Google Quantum AI estimates that breaking 256-bit elliptic curve cryptography needs under 1,200 logical qubits and fewer than 500,000 physical qubits, about a twentieth of the earlier physical-qubit estimate. No such machine exists yet.",
+  "src": {
+   "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+   "name": "Google Research"
+  }
+ },
+ {
+  "iso": "2026-04-15",
+  "label": "15 Apr 2026",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": "draft",
+  "title": "Proposal to sunset Bitcoin's legacy signatures",
+  "text": "Bitcoin researchers publish a draft that would phase out ECDSA and Schnorr signatures over a migration window of several years, effectively freezing coins that have not been upgraded.",
+  "src": {
+   "url": "https://www.theblock.co/news/ecosystems/2026-04-15-bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks-397556",
+   "name": "The Block"
+  }
+ },
+ {
   "iso": "2026-05-15",
   "label": "May 2026",
   "cat": "policy",
@@ -381,6 +415,23 @@ window.EVENTS = [
   "src": {
    "url": "https://i3solutions.com/answers/post-quantum-readiness-microsoft-ad-cs/",
    "name": "i3solutions"
+  }
+ },
+ {
+  "iso": "2026-06-03",
+  "label": "3 Jun 2026",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Let's Encrypt chooses Merkle Tree Certificates",
+  "text": "Let's Encrypt says it will pursue Merkle Tree Certificates for post-quantum authentication, targeting a staging environment in late 2026 and a production-ready one in 2027.",
+  "src": {
+   "url": "https://letsencrypt.org/2026/06/03/pq-certs.html",
+   "name": "Let's Encrypt"
   }
  },
  {
@@ -401,6 +452,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-06-22",
+  "label": "22 Jun 2026",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "US executive order sets federal deadlines",
+  "text": "Executive Order 14412 directs federal agencies to move high-value and high-impact systems to post-quantum key establishment by the end of 2030 and to post-quantum digital signatures by the end of 2031.",
+  "src": {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "name": "The White House"
+  }
+ },
+ {
   "iso": "2026-07-14",
   "label": "14 Jul 2026",
   "cat": "policy",
@@ -418,8 +486,25 @@ window.EVENTS = [
   }
  },
  {
-  "iso": "2026-07-20",
-  "label": "Jul 2026",
+  "iso": "2026-07-23",
+  "label": "23 Jul 2026",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Bitcoin Security Consortium formed",
+  "text": "Nine firms including Strategy and BlackRock pledge $15 million over three years for Bitcoin security work, with post-quantum cryptography as the first area of focus.",
+  "src": {
+   "url": "https://theblock.co/post/409522/strategy-blackrock-form-bitcoin-security-consortium-to-prepare-for-quantum-computing-threat",
+   "name": "The Block"
+  }
+ },
+ {
+  "iso": "2026-07-28",
+  "label": "28 Jul 2026",
   "cat": "research",
   "key": false,
   "sentiment": "threat",
@@ -428,8 +513,62 @@ window.EVENTS = [
   "era": "Build-up, 2026",
   "flag": null,
   "title": "An AI model attacks HAWK",
-  "text": "An AI lab's model finds an attack on HAWK, a candidate post-quantum signature scheme, and a faster attack on reduced-round AES.",
-  "src": null
+  "text": "Anthropic reports that its Claude Mythos Preview model helped derive a key-recovery attack on HAWK-256, a challenge parameter set of a candidate post-quantum signature scheme, and a faster attack on 7-round AES-128. The HAWK team withdraws the scheme from NIST's process on 29 July.",
+  "src": {
+   "url": "https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html",
+   "name": "The Hacker News"
+  }
+ },
+ {
+  "iso": "2026-09-08",
+  "label": "8 Sep 2026",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Ethereum targets quantum resistance by December 2029",
+  "text": "The Ethereum Foundation sets out a plan to make the execution, consensus and data layers quantum resistant by December 2029.",
+  "src": {
+   "url": "https://theblock.co/news/ecosystems/2026-09-08-ethereum-foundation-quantum-resistance-2029-413716",
+   "name": "The Block"
+  }
+ },
+ {
+  "iso": "2026-09-24",
+  "label": "24 Sep 2026",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": "company claim",
+  "title": "30 entangled logical qubits",
+  "text": "Infleqtion says it entangled 30 logical qubits on a neutral-atom machine, using an error-detecting code with post-selection. That is far short of what an attack on elliptic curves needs.",
+  "src": {
+   "url": "https://postquantum.com/industry-news/infleqtion-30-logical-qubits/",
+   "name": "PostQuantum.com"
+  }
+ },
+ {
+  "iso": "2026-11-05",
+  "label": "5 Nov 2026",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Funding for a Merkle Tree Certificate authority",
+  "text": "The Sovereign Tech Agency signs a contract of more than €1 million to fund Let's Encrypt's Merkle Tree Certificate authority through the end of 2027.",
+  "src": {
+   "url": "https://letsencrypt.org/2026/11/05/sta-pq-funding.html",
+   "name": "Let's Encrypt"
+  }
  },
  {
   "iso": "2026-11-24",
@@ -463,6 +602,23 @@ window.EVENTS = [
   "src": {
    "url": "https://fortune.com/2026/12/02/days-after-anthropics-cryptography-breakthrough-the-nsa-urges-national-security-systems-to-speed-up-quantum-safe-upgrades/",
    "name": "Fortune"
+  }
+ },
+ {
+  "iso": "2026-11-30T18:00",
+  "label": "Mon 30 Nov",
+  "cat": "research",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Reviewers: the standards hold",
+  "text": "The Cryptography Incident Review Group assesses Anthropic's results and finds that against ML-KEM and ML-DSA the new algorithm needs vastly more computation than the best previously known attacks. It recommends continuing the move to post-quantum cryptography.",
+  "src": {
+   "url": "https://cirg.org/statements/1/",
+   "name": "CIRG"
   }
  },
  {
