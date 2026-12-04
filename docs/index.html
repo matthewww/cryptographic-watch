@@ -81,6 +81,18 @@
     padding: 3px 8px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -10px; font-variant-numeric: tabular-nums; }
   .readout[hidden] { display: none; }
 
+  .pillgrp { display: inline-flex; gap: 6px; }
+  .leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .lead { fill: none; stroke: var(--c); opacity: .5; stroke-width: 1; }
+  .lead-dot { fill: var(--c); stroke: none; opacity: .8; }
+  #railsLayer { position: absolute; inset: 0; }
+  .colbg { position: absolute; border-radius: 8px; z-index: 1; background: var(--c); opacity: .08; }
+  .colbg:hover { opacity: .16; }
+  .rail { position: absolute; width: 2px; border-radius: 2px; background: var(--c); opacity: .5; z-index: 1; pointer-events: none; }
+  .pt.railhidden { opacity: 0; pointer-events: none; }
+  #auroraCv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .plot:not(.aurora) #auroraCv, .plot.aurora .pt, .plot.aurora .leads, .plot.aurora #railsLayer { display: none; }
+
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 12px; color: var(--ink-2); padding-top: 8px; }
   .legend span { display: inline-flex; gap: 5px; align-items: center; }
   .legend .mk { fill: var(--ink-2); }
@@ -115,9 +127,10 @@
 <div class="lens"><div class="wrap">
   <div class="bar" id="bar">
     <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">SWE-bench Verified</option><option value="">None</option></select></label>
+    <label>Marks <span class="pillgrp" id="stylePills"></span></label>
     <span class="count" id="count"></span>
   </div>
-  <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><div class="readout" id="readout" hidden></div><div class="rdot" id="rdot" hidden></div><div class="tip" id="tip" hidden></div></div>
+  <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><svg class="leads" id="leads" aria-hidden="true"></svg><div id="railsLayer"></div><canvas id="auroraCv"></canvas><div class="readout" id="readout" hidden></div><div class="rdot" id="rdot" hidden></div><div class="tip" id="tip" hidden></div></div>
   <div class="legend" id="legend"></div>
 </div></div>
 
@@ -142,9 +155,15 @@
   const BASE = { ai: 82, research: 162, policy: 242, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
   const SIZE = { 1: 11, 2: 15, 3: 21 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
+  const RGB = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136' };
   const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc'),
-    readout = document.getElementById('readout'), rdot = document.getElementById('rdot');
+    readout = document.getElementById('readout'), rdot = document.getElementById('rdot'),
+    leads = document.getElementById('leads'), railsLayer = document.getElementById('railsLayer'),
+    cv = document.getElementById('auroraCv'), ctx = cv.getContext('2d');
   let dom = [...FULL], current = -1, readoutScale = null;
+  let style = 'rails', auroraTargets = null, rings = [], mx = -9e3, my = -9e3, aHover = -1;
+  try { style = localStorage.getItem('sw-mark-style') || 'rails'; } catch { }
+  const auroraState = EVENTS.map(() => ({}));
 
   // One mark, used in the chart, the list and the legend.
   function mark(sentiment, s) {
@@ -294,24 +313,163 @@
     document.getElementById('fz').style.left = Math.max(0, tx) + 'px';
     drawBtc(W, sx);
 
-    // Stack marks that would overlap: each takes the lowest free row in its lane.
-    const rows = { ai: [], research: [], policy: [], bitcoin: [] };
+    // Row-stack every visible mark in its lane, then place per mark style.
+    const rows = { ai: [], research: [], policy: [], bitcoin: [] }, P = [];
     let visible = 0;
     EVENTS.forEach((e, i) => {
       const px = sx(ms(e.iso)), off = px < 8 || px > W - 8;
       pts[i].classList.toggle('off', off); items[i].classList.toggle('out', off);
-      if (off) { pts[i].style.left = (px < 8 ? -30 : W + 30) + 'px'; return; }
+      pts[i].classList.remove('railhidden');
+      if (off) { pts[i].style.left = (px < 8 ? -30 : W + 30) + 'px'; P[i] = null; return; }
       visible++;
       const taken = rows[e.cat], s = SIZE[e.impact];
       let r = taken.findIndex(last => last <= px - s / 2 - 8);
       if (r < 0) r = taken.length;
       taken[r] = px + s / 2;
-      pts[i].style.left = px + 'px';
-      pts[i].style.top = BASE[e.cat] - 12 - (r % MAXROWS) * ROW + 'px';
+      P[i] = { x: px, y: BASE[e.cat] - 12 - (r % MAXROWS) * ROW, s };
     });
+    if (style === 'aurora') layoutAurora(P); else layoutRails(P);
     document.getElementById('count').textContent = `${visible} of ${EVENTS.length} events in view`;
-    document.querySelectorAll('#bar .pill').forEach((b, k) =>
+    document.querySelectorAll('#bar .pill.range').forEach((b, k) =>
       b.setAttribute('aria-pressed', String(RANGES[k][1][0] === dom[0] && RANGES[k][1][1] === dom[1])));
+  }
+
+  // ---- Cluster rails: overlapping marks collapse into a rail, leaders tie each mark back to its true date. ----
+  function layoutRails(P) {
+    railsLayer.innerHTML = ''; leads.innerHTML = '';
+    const per = { ai: [], research: [], policy: [], bitcoin: [] };
+    P.forEach((p, i) => { if (p) per[EVENTS[i].cat].push(i); });
+    let railHTML = '', svg = '';
+    for (const [cat, ids] of Object.entries(per)) {
+      ids.sort((a, b) => P[a].x - P[b].x);
+      let cur = [];
+      const flush = () => {
+        if (!cur.length) return;
+        const bs = BASE[cat];
+        if (cur.length === 1) {
+          const i = cur[0];
+          pts[i].style.left = P[i].x + 'px'; pts[i].style.top = P[i].y + 'px';
+          cur = []; return;
+        }
+        const xs = cur.map(i => P[i].x), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const w = Math.max(20, Math.max(...xs) - Math.min(...xs) + 14);
+        // Show the five biggest on the rail; the rest stay in the list only.
+        const show = cur.slice().sort((a, b) => SIZE[EVENTS[b].impact] - SIZE[EVENTS[a].impact]).slice(0, 5);
+        const top = Math.max(10, bs - 12 - (show.length - 1) * 16);
+        const colTop = Math.max(6, top - 8);
+        railHTML += `<div class="colbg ${cat}" style="left:${cx - w / 2}px;top:${colTop}px;width:${w}px;height:${bs - colTop + 4}px" data-c="${cur.join(',')}"></div>`;
+        railHTML += `<div class="rail ${cat}" style="left:${cx - 1}px;top:${Math.max(4, top - 2)}px;height:${bs - Math.max(4, top - 2)}px"></div>`;
+        cur.forEach(i => pts[i].classList.toggle('railhidden', !show.includes(i)));
+        show.forEach((i, k) => {
+          const s = Math.min(SIZE[EVENTS[i].impact], 13), y = Math.max(10, bs - 12 - k * 16);
+          svg += `<path class="lead ${cat}" d="M ${cx} ${y + s / 2 + 1} Q ${(cx + P[i].x) / 2} ${(y + bs) / 2} ${P[i].x} ${bs - 1}"/><circle class="lead-dot ${cat}" cx="${P[i].x}" cy="${bs}" r="2"/>`;
+          pts[i].style.left = cx + 'px'; pts[i].style.top = y + 'px';
+        });
+        cur = [];
+      };
+      ids.forEach(id => {
+        if (cur.length) {
+          const last = cur[cur.length - 1];
+          if (P[id].x - P[last].x > (SIZE[EVENTS[last].impact] + SIZE[EVENTS[id].impact]) / 2 + 12) flush();
+        }
+        cur.push(id);
+      });
+      flush();
+    }
+    railsLayer.innerHTML = railHTML; leads.innerHTML = svg;
+  }
+  railsLayer.addEventListener('mouseover', e => {
+    const b = e.target.closest('.colbg'); if (!b) return;
+    const ids = b.dataset.c.split(',').map(Number);
+    tip.innerHTML = `<b>${ids.length} events here</b>` + ids.slice(0, 4).map(i => `<i>${esc(EVENTS[i].label)} · ${esc(EVENTS[i].title)}</i>`).join('') + (ids.length > 4 ? `<i>+${ids.length - 4} more</i>` : '');
+    tip.hidden = false;
+    tip.style.left = Math.min(Math.max(b.offsetLeft + b.offsetWidth / 2, 140), plot.clientWidth - 140) + 'px';
+    tip.style.transform = 'translate(-50%, -100%)'; tip.style.marginTop = '-8px';
+    tip.style.top = (b.offsetTop + 4) + 'px';
+  });
+  railsLayer.addEventListener('mouseout', e => { if (e.target.closest('.colbg')) tip.hidden = true; });
+
+  // ---- Aurora: canvas marks with glow, spring stacking and ripples. ----
+  function layoutAurora(P) {
+    auroraTargets = P;
+    railsLayer.innerHTML = ''; leads.innerHTML = '';
+    const d = devicePixelRatio || 1;
+    cv.width = plot.clientWidth * d; cv.height = plot.clientHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  const shape = (sentiment, r) => {
+    ctx.beginPath();
+    if (sentiment === 'threat') { ctx.moveTo(0, r); ctx.lineTo(-r, -r * .9); ctx.lineTo(r, -r * .9); ctx.closePath(); }
+    else if (sentiment === 'defence') { ctx.moveTo(0, -r); ctx.lineTo(-r, r * .9); ctx.lineTo(r, r * .9); ctx.closePath(); }
+    else ctx.arc(0, 0, r - 1, 0, 6.2832);
+  };
+  function orb(i, now) {
+    const e = EVENTS[i], st = auroraState[i], s = Math.max(7, SIZE[e.impact]), r = s / 2;
+    const R = r * (1 + .06 * Math.sin(now / 650 + i * .9)) * (aHover === i ? 1.3 : 1);
+    const x = st.cx, y = st.cy;
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R * 3);
+    g.addColorStop(0, `rgba(${RGB[e.cat]},.5)`); g.addColorStop(.4, `rgba(${RGB[e.cat]},.16)`); g.addColorStop(1, `rgba(${RGB[e.cat]},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 3, 0, 6.2832); ctx.fill();
+    ctx.shadowColor = `rgba(${RGB[e.cat]},.9)`; ctx.shadowBlur = R * 2.2;
+    ctx.fillStyle = e.future ? '#0b0b0b' : `rgba(${RGB[e.cat]},.95)`;
+    ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.fill(); ctx.restore();
+    ctx.shadowBlur = 0;
+    if (e.future) {
+      ctx.strokeStyle = `rgba(${RGB[e.cat]},.95)`; ctx.lineWidth = 1.6;
+      ctx.setLineDash([3, 3]); ctx.lineDashOffset = -now / 40;
+      ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.stroke(); ctx.restore();
+      ctx.setLineDash([]);
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, R * .32), 0, 6.2832); ctx.fill();
+      if (e.sentiment === 'defence') {
+        const a = now / 700 + i;
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        ctx.beginPath(); ctx.arc(x + Math.cos(a) * (R + 4), y + Math.sin(a) * (R + 4), 1.6, 0, 6.2832); ctx.fill();
+      }
+      if ((e.sentiment === 'threat' || e.key) && (now + i * 610) % 3000 < 16 && rings.length < 60)
+        rings.push({ x, y, c: RGB[e.cat], r: R, t0: now });
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (i === current) {   // selected mark carries a bright ring, like aria-current in rails mode
+      ctx.strokeStyle = 'rgba(239,239,239,.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, R + 4, 0, 6.2832); ctx.stroke();
+    }
+  }
+  function drawRing(r, now) {
+    const p = (now - r.t0) / 1300;
+    if (p < 0 || p >= 1) return;
+    ctx.strokeStyle = `rgba(${r.c},${(1 - p) * .4})`; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r * 1.4 + p * r.r * 3.6, 0, 6.2832); ctx.stroke();
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (style !== 'aurora') return;
+    const W = plot.clientWidth;
+    ctx.clearRect(0, 0, W, plot.clientHeight);
+    for (const cat of Object.keys(BASE)) {   // soft band glow per lane, under the marks
+      const y = BASE[cat], g = ctx.createLinearGradient(0, y - 40, 0, y + 14);
+      g.addColorStop(0, `rgba(${RGB[cat]},0)`); g.addColorStop(1, `rgba(${RGB[cat]},.07)`);
+      ctx.fillStyle = g; ctx.fillRect(0, y - 40, W, 54);
+    }
+    (auroraTargets || []).forEach((t, i) => {
+      const st = auroraState[i], tx = t ? t.x : -9e3, ty = t ? t.y : -9e3;
+      if (st.cx === undefined || (st.cx < -100 && tx > -100)) { st.cx = tx; st.cy = ty; }
+      st.cx += (tx - st.cx) * .18; st.cy += (ty - st.cy) * .14;
+    });
+    EVENTS.forEach((e, i) => {
+      if (!auroraTargets || !auroraTargets[i]) return;
+      const st = auroraState[i];
+      if (e.key) {   // key events throw a soft light pillar down to the lane
+        const g2 = ctx.createLinearGradient(0, st.cy, 0, BASE[e.cat] + 10);
+        g2.addColorStop(0, `rgba(${RGB[e.cat]},0)`); g2.addColorStop(1, `rgba(${RGB[e.cat]},.22)`);
+        ctx.fillStyle = g2; ctx.fillRect(st.cx - 1, st.cy, 2, BASE[e.cat] - st.cy + 10);
+      }
+      orb(i, now);
+    });
+    rings = rings.filter(r => now - r.t0 < 1300);
+    rings.forEach(r => drawRing(r, now));
   }
 
   function setDomain(a, b) {
@@ -321,7 +479,7 @@
   }
   const bar = document.getElementById('bar');
   RANGES.forEach(([name, d]) => {
-    const b = document.createElement('button'); b.className = 'pill'; b.textContent = name;
+    const b = document.createElement('button'); b.className = 'pill range'; b.textContent = name;
     b.onclick = () => setDomain(...d);
     bar.insertBefore(b, bar.querySelector('label'));
   });
@@ -348,12 +506,11 @@
   }, { passive: false });
 
   // Hover readout: wherever the cursor is over the plot, snap to the nearest
-  // point on the active backdrop line and show its date and value.
-  plot.addEventListener('mousemove', e => {
-    const bdId = document.getElementById('backdrop').value;
-    if (drag || e.target.closest('.pt') || !bdId || !readoutScale) { readout.hidden = rdot.hidden = true; return; }
+  // point on the active backdrop line and show its date, value and record holder.
+  function lineReadout(bdId) {
+    if (drag || !bdId || !readoutScale) { readout.hidden = rdot.hidden = true; return; }
     const bd = BACKDROPS[bdId], D = bd.data;
-    const t = dom[0] + (e.clientX - plot.getBoundingClientRect().left) / plot.clientWidth * (dom[1] - dom[0]);
+    const t = dom[0] + mx / plot.clientWidth * (dom[1] - dom[0]);
     let a = 0, b = D.length - 1;   // binary search for the nearest point in time
     while (b - a > 1) { const m = a + b >> 1; if (D[m][0] < t) a = m; else b = m; }
     const p = t - D[a][0] <= D[b][0] - t ? D[a] : D[b];
@@ -365,8 +522,72 @@
     readout.style.left = Math.min(Math.max(x, 90), plot.clientWidth - 90) + 'px';
     readout.style.top = y + 'px';
     readout.textContent = `${fmt(p[0], { day: 'numeric', month: 'short', year: 'numeric' })} · ${bd.fmt(p[1])}${p[2] ? ` · ${p[2]}` : ''}`;
+  }
+  plot.addEventListener('mousemove', e => {
+    const r = plot.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+    const bdId = document.getElementById('backdrop').value;
+    if (style !== 'aurora') {
+      if (e.target.closest('.pt') || !bdId) lineReadout(''); else lineReadout(bdId);
+      return;
+    }
+    // Aurora: hovering a mark shows its tip and hides the line readout.
+    if (drag) { tip.hidden = true; aHover = -1; lineReadout(''); return; }
+    let best = -1, bd = 30;
+    (auroraTargets || []).forEach((t, i) => {
+      if (!t) return;
+      const d = Math.hypot(mx - auroraState[i].cx, my - auroraState[i].cy);
+      if (d < bd) { bd = d; best = i; }
+    });
+    aHover = best;
+    if (best >= 0) {
+      const st = auroraState[best], ev = EVENTS[best];
+      const p = ev.future ? null : priceAt(ms(ev.iso));
+      const html = `<b>${esc(ev.label)}</b>${esc(ev.title)}<i>${SENT[ev.sentiment]}${p ? ` · BTC ${usd(p)}` : ''}</i>`;
+      if (tip.innerHTML !== html) tip.innerHTML = html;
+      tip.hidden = false;
+      tip.style.left = Math.min(Math.max(st.cx, 140), plot.clientWidth - 140) + 'px';
+      const above = st.cy - tip.offsetHeight - 16 >= 0;
+      tip.style.transform = above ? 'translate(-50%, -100%)' : 'translate(-50%, 0)';
+      tip.style.marginTop = above ? '-14px' : '8px';
+      tip.style.top = (above ? st.cy : st.cy + SIZE[ev.impact] + 8) + 'px';
+      readout.hidden = rdot.hidden = true;
+    } else {
+      tip.hidden = true;
+      lineReadout(bdId);
+    }
   });
-  plot.addEventListener('mouseleave', () => { readout.hidden = rdot.hidden = true; });
+  plot.addEventListener('mouseleave', () => { readout.hidden = rdot.hidden = true; aHover = -1; mx = my = -9e3; tip.hidden = true; });
+  cv.addEventListener('click', e => {
+    const r = plot.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, bd = 30;
+    (auroraTargets || []).forEach((t, i) => {
+      if (!t) return;
+      const d = Math.hypot(x - auroraState[i].cx, y - auroraState[i].cy);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best < 0) return;
+    const st = auroraState[best];
+    for (let k = 0; k < 3; k++)
+      rings.push({ x: st.cx, y: st.cy, c: RGB[EVENTS[best].cat], r: SIZE[EVENTS[best].impact] / 2, t0: performance.now() + k * 130 });
+    select(best, 'chart');
+  });
+
+  // ---- Mark style switch: cluster rails (DOM) or aurora (canvas). ----
+  const stylePills = document.getElementById('stylePills');
+  function setStyle(s) {
+    style = s;
+    try { localStorage.setItem('sw-mark-style', s); } catch { }
+    plot.classList.toggle('aurora', s === 'aurora');
+    stylePills.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+  }
+  [['rails', 'Rails'], ['aurora', 'Aurora']].forEach(([s, label]) => {
+    const b = document.createElement('button');
+    b.className = 'pill'; b.dataset.s = s; b.textContent = label;
+    b.onclick = () => { setStyle(s); layout(); tip.hidden = true; };
+    stylePills.append(b);
+  });
+  setStyle(style);
   let drag = null;
   plot.addEventListener('pointerdown', e => { if (!e.target.closest('.pt')) drag = { x: e.clientX, dom: [...dom] }; });
   addEventListener('pointermove', e => {
@@ -381,6 +602,7 @@
   });
   addEventListener('resize', layout);
   layout();
+  requestAnimationFrame(frame);
 </script>
 </body>
 </html>
