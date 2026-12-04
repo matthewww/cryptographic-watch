@@ -58,8 +58,6 @@
   .colbg { position: absolute; border-radius: 8px; z-index: 1; background: var(--c); opacity: .08; }
   .colbg:hover, .colbg:focus-visible { opacity: .16; outline: none; }
   .rail { position: absolute; width: 2px; border-radius: 2px; background: var(--c); opacity: .5; z-index: 1; pointer-events: none; }
-  .badge { position: absolute; transform: translateX(-50%); z-index: 2; pointer-events: none;
-    background: var(--c); color: #0b0b0b; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
   .lead { fill: none; stroke: var(--c); opacity: .5; stroke-width: 1; }
   .lead.tick { stroke-width: 2; opacity: .8; }
 
@@ -117,7 +115,7 @@
   ];
   const NOTES = {
     halo: 'Style 1 — Halos & stems. A soft halo raises each mark off the surface, and a faint stem ties every mark to its true date on the lane. Spread out, the halo carries the colour; crowded, the stems show which date each stacked mark belongs to. Cheapest to ship: pure DOM, the current site gains two divs per mark.',
-    rails: 'Style 2 — Cluster rails. Marks that would overlap collapse into one rail with a count badge; thin leaders connect each mark back to its real date on the baseline. Built for density: the worst weeks read as a single object instead of a smear, and hovering the column lists what is inside. Single marks render almost like today.',
+    rails: 'Style 2 — Cluster rails. Marks that would overlap collapse into one rail; thin leaders connect each mark back to its real date on the baseline. Built for density: the worst weeks read as a single object instead of a smear, and hovering the column lists what is inside. Single marks render almost like today.',
     aurora: 'Style 3 — Aurora. Canvas-rendered: every mark breathes, threat signals pulse rings outward, defensive steps carry an orbiting shimmer, not-yet-happened events are dashed hollow rings. Stacking is spring physics, so zooming and panning glide instead of jump, key events throw a light beam, and clicking fires a ripple. The showpiece; costs a render loop.',
   };
 
@@ -238,10 +236,9 @@
       // Show the five biggest, badge the rest; hover the column to read the full list.
       const show = c.ids.slice().sort((a, b) => SIZE[EVENTS[b].impact] - SIZE[EVENTS[a].impact]).slice(0, 5);
       const top = bs - 12 - (show.length - 1) * 16;
-      const colTop = Math.max(6, top - 12);
+      const colTop = Math.max(6, top - 8);
       html += `<div class="colbg ${c.cat}" style="left:${cx - w / 2}px;top:${colTop}px;width:${w}px;height:${bs - colTop + 4}px" data-c="${c.ids.join(',')}" tabindex="0" aria-label="Cluster of ${c.ids.length} ${CATS[c.cat]} events"></div>`;
-      html += `<div class="rail ${c.cat}" style="left:${cx - 1}px;top:${Math.max(colTop + 10, top)}px;height:${bs - Math.max(colTop + 10, top)}px"></div>`;
-      html += `<div class="badge ${c.cat}" style="left:${cx}px;top:${Math.max(4, top - 12)}px">${c.ids.length}</div>`;
+      html += `<div class="rail ${c.cat}" style="left:${cx - 1}px;top:${Math.max(4, top - 2)}px;height:${bs - Math.max(4, top - 2)}px"></div>`;
       show.forEach((i, k) => {
         const e = EVENTS[i], p = P[i], s = Math.min(p.s, 13), y = Math.max(10, bs - 12 - k * 16);
         svg += `<path class="lead" d="M ${cx} ${y + s / 2 + 1} Q ${(cx + p.x) / 2} ${(y + bs) / 2} ${p.x} ${bs - 1}"/><circle class="lead tick" cx="${p.x}" cy="${bs}" r="1.4"/>`;
@@ -276,7 +273,7 @@
   };
   function renderAurora() {
     targets = placed();
-    cv.style.display = ''; layer.style.display = 'none'; lines.style.display = 'none';
+    cv.style.display = 'block'; layer.style.display = 'none'; lines.style.display = 'none';
   }
   function lane(cat) {
     const y = BASE[cat], W = plot.clientWidth;
@@ -335,7 +332,7 @@
     EVENTS.forEach((e, i) => {
       const t = targets && targets[i], st = state[i];
       const tx = t ? t.x : -9e3, ty = t ? t.y : -9e3;
-      if (st.cx === undefined) { st.cx = tx; st.cy = ty; }
+      if (st.cx === undefined || (st.cx < -100 && tx > -100)) { st.cx = tx; st.cy = ty; }
       st.cx += (tx - st.cx) * .18; st.cy += (ty - st.cy) * .14;
       if (t) { const d = Math.hypot(mx - st.cx, my - st.cy); if (d < hd) { hd = d; hv = i; } }
     });
