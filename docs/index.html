@@ -364,7 +364,7 @@
     readout.hidden = false;
     readout.style.left = Math.min(Math.max(x, 90), plot.clientWidth - 90) + 'px';
     readout.style.top = y + 'px';
-    readout.textContent = `${fmt(p[0], { day: 'numeric', month: 'short', year: 'numeric' })} · ${bd.fmt(p[1])}`;
+    readout.textContent = `${fmt(p[0], { day: 'numeric', month: 'short', year: 'numeric' })} · ${bd.fmt(p[1])}${p[2] ? ` · ${p[2]}` : ''}`;
   });
   plot.addEventListener('mouseleave', () => { readout.hidden = rdot.hidden = true; });
   let drag = null;
