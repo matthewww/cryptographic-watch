@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The December 2026 encryption warning: a timeline</title>
+<meta name="description" content="Timeline of the December 2026 warning on RSA and elliptic curve cryptography, with the history behind it.">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --rule: #e7e7e7;
+    --axis: #c2c2c2;
+    --ring: rgba(11,11,11,0.10);
+    --research: #257de0;
+    --policy: #f47230;
+    --bitcoin: #00b894;
+    --critical: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface: #191919;
+      --ink: #efefef;
+      --ink-2: #9c9c9c;
+      --rule: #303030;
+      --axis: #474747;
+      --ring: rgba(255,255,255,0.10);
+      --research: #338ced;
+      --policy: #e76624;
+      --bitcoin: #00a888;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --rule: #303030;
+    --axis: #474747;
+    --ring: rgba(255,255,255,0.10);
+    --research: #338ced;
+    --policy: #e76624;
+    --bitcoin: #00a888;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: inherit; text-underline-offset: 2px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  .lede { color: var(--ink-2); margin: 0; max-width: 62ch; }
+  .updated { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  #theme {
+    flex: none; font: inherit; font-size: 13px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 8px;
+    padding: 6px 10px; cursor: pointer;
+  }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 28px 0; }
+  .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; }
+  .tile .value { font-size: 30px; font-weight: 650; line-height: 1.1; }
+  .tile .label { color: var(--ink-2); font-size: 13px; margin-top: 6px; }
+  @media (max-width: 520px) {
+    .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tile { padding: 12px; }
+    .tile .value { font-size: 20px; }
+    .tile .label { font-size: 12px; }
+    h1 { font-size: 24px; }
+  }
+
+  .known { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+  .known section { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px 18px; }
+  .known h2 { font-size: 15px; margin: 0 0 8px; }
+  .known ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .known li + li { margin-top: 4px; }
+  @media (max-width: 640px) { .known { grid-template-columns: 1fr; } }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;
+    position: sticky; top: 0; background: var(--page); padding: 10px 0; z-index: 2; }
+  .filters span { color: var(--ink-2); font-size: 13px; margin-right: 4px; }
+  .filters button {
+    font: inherit; font-size: 13px; color: var(--ink); cursor: pointer;
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 999px;
+    padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .filters button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .research .dot, .dot.research { background: var(--research); }
+  .policy .dot, .dot.policy { background: var(--policy); }
+  .bitcoin .dot, .dot.bitcoin { background: var(--bitcoin); }
+
+  .era { margin-top: 28px; }
+  .era > h2 { font-size: 18px; margin: 0 0 4px; }
+  .era > p { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+
+  ol.events { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid var(--axis); margin-left: 6px; }
+  .event { position: relative; padding: 0 0 18px; }
+  .event::before {
+    content: ""; position: absolute; left: -36px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--page);
+  }
+  .event.research::before { background: var(--research); }
+  .event.policy::before { background: var(--policy); }
+  .event.bitcoin::before { background: var(--bitcoin); }
+  .event.key::before { width: 16px; height: 16px; left: -38px; top: 4px; }
+  .event[hidden] { display: none; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-2); }
+  .meta time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+  .chip { display: inline-flex; align-items: center; gap: 5px; }
+  .flag { border: 1px solid var(--ring); border-radius: 4px; padding: 0 6px; font-size: 12px; }
+  .event h3 { font-size: 16px; margin: 2px 0 2px; }
+  .event p { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 70ch; }
+  .event .src { font-size: 13px; margin-top: 4px; }
+
+  .era.future ol.events { border-left-style: dashed; }
+
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (forced-colors: active) {
+    .event::before, .dot { forced-color-adjust: none; border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>The December 2026 encryption warning</h1>
+    <p class="lede">On 2 December the NSA and eight tech companies urged a faster move to post-quantum cryptography, and Cloudflare's CEO said to assume RSA and elliptic curves are affected. This page puts the week in the context of thirty years of cryptography.</p>
+    <p class="updated">Last updated Friday 4 December 2026, 15:15 SAST</p>
+  </div>
+  <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="value">0</div><div class="label">demonstrated attacks on RSA or elliptic curves as of 4 December</div></div>
+  <div class="tile"><div class="value">1 Jan 2027</div><div class="label">NSA's CNSA 2.0 deadline for new national security system purchases</div></div>
+  <div class="tile"><div class="value">15 Mar 2027</div><div class="label">Chrome stops trusting P-256 certificate authority keys</div></div>
+  <div class="tile"><div class="value">~20%</div><div class="label">Bitcoin's fall over the week, to about $50,400 on 4 December</div></div>
+</div>
+
+<div class="known">
+  <section>
+    <h2>Known</h2>
+    <ul>
+      <li>Three US agencies and eight companies back the NIST post-quantum standards now.</li>
+      <li>Cloudflare was briefed on something separate from Anthropic's 30 November lattice research.</li>
+      <li>Mozilla, which says it was not briefed, understands there has been a classical advance against at least one widely deployed public-key system.</li>
+      <li>Hybrid key exchange (X25519 plus ML-KEM) protects recorded traffic today.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Unknown</h2>
+    <ul>
+      <li>What the briefing covered, and which algorithms, curves or key sizes it touches.</li>
+      <li>Whether Bitcoin's curve, secp256k1, is affected.</li>
+      <li>Whether the 24 November preprint on elliptic curves holds up under review.</li>
+      <li>When any technical write-up will appear.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="filters" role="group" aria-label="Filter events by category">
+  <span>Show</span>
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-filter="research" aria-pressed="false"><span class="dot research"></span>Research &amp; attacks</button>
+  <button type="button" data-filter="policy" aria-pressed="false"><span class="dot policy"></span>Policy &amp; industry</button>
+  <button type="button" data-filter="bitcoin" aria-pressed="false"><span class="dot bitcoin"></span>Bitcoin &amp; markets</button>
+</div>
+
+<section class="era">
+  <h2>Foundations, 1994 to 2021</h2>
+  <p>The threat model, the first classical breaks, and the Bitcoin design choices that matter now.</p>
+  <ol class="events">
+    <li class="event research">
+      <div class="meta"><time>1994</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>Shor's algorithm</h3>
+      <p>Peter Shor shows a large quantum computer could factor numbers and solve discrete logarithms, the problems under RSA and elliptic curve cryptography.</p>
+      <div class="src"><a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm">Background</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Jan 2009</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Bitcoin launches on secp256k1</h3>
+      <p>Bitcoin signs every transaction with an elliptic curve. Early coins sit in outputs that show the full public key on-chain.</p>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>Dec 2009</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>RSA-768 factored</h3>
+      <p>Researchers factor a 768-bit RSA modulus with classical computers, after years of work. 2048-bit keys stay far out of reach.</p>
+      <div class="src"><a href="https://en.wikipedia.org/wiki/RSA_numbers">Background</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Aug 2013</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Repeated nonces drain Android wallets</h3>
+      <p>A flaw in Android's random number generator makes wallets reuse signing nonces. Attackers compute private keys from the signatures and steal coins, without breaking the curve.</p>
+      <div class="src"><a href="https://bitcoin.org/en/alert/2013-08-11-android">Bitcoin.org alert</a></div>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>May 2015</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>Logjam</h3>
+      <p>Researchers show precomputation lets a well-funded attacker break common 512 to 1024-bit Diffie-Hellman groups at scale.</p>
+      <div class="src"><a href="https://en.wikipedia.org/wiki/Logjam_(computer_security)">Background</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Dec 2016</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NIST opens its post-quantum competition</h3>
+      <p>NIST calls for quantum-resistant algorithm proposals. The process runs for eight years.</p>
+      <div class="src"><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST</a></div>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>Feb 2020</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>RSA-250 factored</h3>
+      <p>A classical team factors an 829-bit RSA number, the record at the time.</p>
+      <div class="src"><a href="https://en.wikipedia.org/wiki/RSA_numbers">Background</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Nov 2021</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Taproot activates</h3>
+      <p>Bitcoin's Taproot upgrade adds a new output type that carries the public key directly, widening on-chain key exposure.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="era">
+  <h2>The standards arrive, 2022 to 2025</h2>
+  <p>Two finalists fall to classical attacks, NIST picks winners, and browsers switch on hybrid key exchange.</p>
+  <ol class="events">
+    <li class="event research">
+      <div class="meta"><time>Feb 2022</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>Rainbow broken on a laptop</h3>
+      <p>Ward Beullens breaks Rainbow, a NIST signature finalist, in a weekend on a laptop. A first sign that new schemes can fall to classical maths.</p>
+      <div class="src"><a href="https://eprint.iacr.org/2022/214">IACR ePrint 2022/214</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Jul 2022</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NIST picks its first four algorithms</h3>
+      <p>Kyber for key exchange; Dilithium, Falcon and SPHINCS+ for signatures. Kyber and Dilithium later become ML-KEM and ML-DSA.</p>
+      <div class="src"><a href="https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms">NIST</a></div>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>Jul 2022</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>SIKE broken in about an hour</h3>
+      <p>Castryck and Decru break SIKE, a candidate still in NIST's process, on a single classical core.</p>
+      <div class="src"><a href="https://eprint.iacr.org/2022/975">IACR ePrint 2022/975</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Sep 2022</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NSA publishes CNSA 2.0</h3>
+      <p>The NSA sets post-quantum algorithms and deadlines for national security systems, starting with purchases from 1 January 2027.</p>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Oct 2022</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Cloudflare turns on post-quantum key exchange</h3>
+      <p>Cloudflare offers hybrid post-quantum key agreement to visitors by default.</p>
+      <div class="src"><a href="https://blog.cloudflare.com/post-quantum-for-all/">Cloudflare</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Aug 2023</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Chrome ships hybrid key exchange</h3>
+      <p>Chrome adds X25519 plus Kyber to TLS, protecting recorded traffic against future decryption.</p>
+      <div class="src"><a href="https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html">Chromium blog</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Sep 2023</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Signal adds PQXDH</h3>
+      <p>Signal adds a post-quantum key agreement to new conversations.</p>
+      <div class="src"><a href="https://signal.org/blog/pqxdh/">Signal</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Feb 2024</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Apple announces PQ3 for iMessage</h3>
+      <p>iMessage gains post-quantum key exchange with periodic rekeying.</p>
+      <div class="src"><a href="https://security.apple.com/blog/imessage-pq3/">Apple</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Aug 2024</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NIST publishes FIPS 203, 204 and 205</h3>
+      <p>ML-KEM, ML-DSA and SLH-DSA become official standards.</p>
+      <div class="src"><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Oct to Nov 2024</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Firefox and Chrome move to ML-KEM</h3>
+      <p>Firefox supports post-quantum TLS from October. Chrome switches its hybrid from Kyber to the final ML-KEM standard.</p>
+      <div class="src"><a href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html">Google Security blog</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Nov 2024</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NIST proposes retiring RSA and elliptic curves</h3>
+      <p>A NIST draft proposes deprecating quantum-vulnerable algorithms by 2030 and disallowing them by 2035.</p>
+      <div class="src"><a href="https://csrc.nist.gov/pubs/ir/8547/ipd">NIST IR 8547 draft</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Mar 2025</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NIST adds HQC as a backup</h3>
+      <p>NIST selects HQC, built on different maths from ML-KEM, as a second key exchange standard.</p>
+      <div class="src"><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Apr 2025</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>OpenSSL 3.5 ships ML-KEM by default</h3>
+      <p>The long-term support release offers X25519MLKEM768 out of the box.</p>
+      <div class="src"><a href="https://github.com/openssl/openssl/releases/tag/openssl-3.5.0">OpenSSL release</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Oct 2025</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Signal's post-quantum ratchet</h3>
+      <p>Signal announces SPQR, extending post-quantum protection to every message in a conversation.</p>
+      <div class="src"><a href="https://signal.org/blog/spqr/">Signal</a></div>
+    </li>
+  </ol>
+</section>
+
+<section class="era">
+  <h2>Build-up, 2026</h2>
+  <p>Vendors ship post-quantum support while AI-assisted cryptanalysis starts producing results.</p>
+  <ol class="events">
+    <li class="event policy">
+      <div class="meta"><time>May 2026</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Windows can issue ML-DSA certificates</h3>
+      <p>Active Directory Certificate Services on Windows Server 2025 issues ML-DSA certificates for private PKI.</p>
+      <div class="src"><a href="https://i3solutions.com/answers/post-quantum-readiness-microsoft-ad-cs/">i3solutions</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Jun to Aug 2026</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>"Quantum upgrade" scams</h3>
+      <p>Letters and emails tell wallet owners to install a quantum-resistance update and harvest their seed phrases. Ledger warns in June, the Swiss NCSC in August.</p>
+      <div class="src"><a href="https://www.bacs.admin.ch/en/26w33-en">Swiss NCSC</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>14 Jul 2026</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Windows gets hybrid TLS</h3>
+      <p>SChannel on Windows 11 and Windows Server 2025 supports X25519 plus ML-KEM, switched off by default.</p>
+      <div class="src"><a href="https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389">Microsoft</a></div>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>Jul 2026</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>An AI model attacks HAWK</h3>
+      <p>An AI lab's model finds an attack on HAWK, a candidate post-quantum signature scheme, and a faster attack on reduced-round AES.</p>
+    </li>
+    <li class="event research">
+      <div class="meta"><time>24 Nov 2026</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span><span class="flag">unreviewed</span></div>
+      <h3>Preprint claims a faster attack on elliptic curves</h3>
+      <p>Zhejiang University researchers claim a subexponential classical algorithm for discrete logs on prime-order elliptic curves. The claim depends on unverified October 2026 work. Revised 3 December.</p>
+      <div class="src"><a href="https://eprint.iacr.org/2026/3020">IACR ePrint 2026/3020</a></div>
+    </li>
+  </ol>
+</section>
+
+<section class="era">
+  <h2>The week of 30 November 2026</h2>
+  <p>Research, a government advisory, a briefing nobody will describe, and a market sell-off.</p>
+  <ol class="events">
+    <li class="event research key">
+      <div class="meta"><time>Mon 30 Nov to Tue 1 Dec</time><span class="chip"><span class="dot"></span>Research &amp; attacks</span></div>
+      <h3>Anthropic's lattice research</h3>
+      <p>Anthropic says an unreleased Claude model found a new way to attack the maths under two lattice-based standards. Outside reviewers call the threat hypothetical, and Cloudflare's cryptographers say it does not affect deployed systems.</p>
+      <div class="src"><a href="https://fortune.com/2026/12/02/days-after-anthropics-cryptography-breakthrough-the-nsa-urges-national-security-systems-to-speed-up-quantum-safe-upgrades/">Fortune</a></div>
+    </li>
+    <li class="event policy key">
+      <div class="meta"><time>Wed 2 Dec</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>NSA, CISA and ONCD advise an immediate move</h3>
+      <p>The agencies tell national security system operators to speed up post-quantum migration, citing recent discoveries. Their assessment: no immediate and widespread threat.</p>
+      <div class="src"><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record</a></div>
+    </li>
+    <li class="event policy key">
+      <div class="meta"><time>Wed 2 Dec, evening</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Eight companies back the advice; Cloudflare's CEO warns</h3>
+      <p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle sign a joint statement. Matthew Prince posts "Do not ignore this", says Cloudflare was briefed, and says to assume RSA and elliptic curves are affected.</p>
+      <div class="src"><a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">NBC News</a></div>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Wed 2 to Thu 3 Dec</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Cloudflare brings its deadline forward to 2027</h3>
+      <p>Cloudflare moves its full post-quantum migration from 2029 to 2027 and plans its first Merkle Tree Certificates for early 2027.</p>
+      <div class="src"><a href="https://securitybrief.news/story/cloudflare-brings-forward-post-quantum-target-to-2027">SecurityBrief</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Thu 3 Dec</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Bitcoin falls to a two-year low</h3>
+      <p>Bitcoin drops 11% to 12% to about $52,000, then to near $51,000. Coinbase declares a "Code Red" on post-quantum work while saying there is no immediate threat.</p>
+      <div class="src"><a href="https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000">CoinDesk</a></div>
+    </li>
+    <li class="event policy key">
+      <div class="meta"><time>Thu 3 Dec</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Chrome will distrust P-256 certificate authorities</h3>
+      <p>From 15 March 2027, Chrome stops trusting CA keys on the P-256 curve, citing evolving cryptographic guidance. Google points to P-384 or RSA 3072 as replacements.</p>
+      <div class="src"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a></div>
+    </li>
+    <li class="event policy key">
+      <div class="meta"><time>Thu 3 Dec</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Mozilla points to a classical advance</h3>
+      <p>Mozilla says it was not told the nature of the discoveries, but understands "a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem". Firefox will prefer P-384 over X25519 and P-256 where hybrid is unavailable.</p>
+      <div class="src"><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Thu 3 Dec</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Bitcoin developers commit to post-quantum signatures</h3>
+      <p>Nine developers, Pieter Wuille among them, make post-quantum signatures their top priority, with draft proposals by the end of January. They know of no concrete attack and have no inside information.</p>
+      <div class="src"><a href="https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures">Bitcoin Magazine</a></div>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>Fri 4 Dec</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Bitcoin near $50,400</h3>
+      <p>The price falls below holders' average cost basis for the first time since 2023, close to 20% down on the week.</p>
+      <div class="src"><a href="https://99bitcoins.com/news/bitcoin-realized-price-nsa-quantum">99bitcoins</a></div>
+    </li>
+  </ol>
+</section>
+
+<section class="era future">
+  <h2>Coming up</h2>
+  <p>Dates already set. Dashed line: these have not happened yet.</p>
+  <ol class="events">
+    <li class="event policy">
+      <div class="meta"><time>Coming weeks</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Mozilla's post-quantum authentication roadmap</h3>
+      <p>Promised in Mozilla's 3 December post, along with a plan for P-256 in the Web PKI.</p>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>1 Jan 2027</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>CNSA 2.0 purchasing deadline</h3>
+      <p>New equipment for US national security systems must support the NSA's post-quantum suite.</p>
+    </li>
+    <li class="event bitcoin">
+      <div class="meta"><time>End Jan 2027</time><span class="chip"><span class="dot"></span>Bitcoin &amp; markets</span></div>
+      <h3>Bitcoin post-quantum drafts due</h3>
+      <p>A signature scheme, its Script integration, and at least one new output type.</p>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>Early 2027</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>First Merkle Tree Certificates</h3>
+      <p>Cloudflare and Chrome expect the first post-quantum web certificates in this format.</p>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>15 Mar 2027</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Chrome distrusts P-256 CA keys</h3>
+      <p>Sites whose certificate chains through a P-256 CA key need a replacement before this date.</p>
+    </li>
+    <li class="event policy">
+      <div class="meta"><time>2027</time><span class="chip"><span class="dot"></span>Policy &amp; industry</span></div>
+      <h3>Cloudflare completes its migration</h3>
+      <p>Cloudflare's target for moving every RSA and elliptic curve system to post-quantum cryptography.</p>
+    </li>
+  </ol>
+</section>
+
+<footer>
+  <p>Events before 2026 come from general knowledge of the field and link to background or primary sources. Events from 2026 come from news reports and company posts as of 4 December 2026. Larger dots mark the key events of the week.</p>
+  <p>Not security or financial advice. Check the linked sources before relying on any detail.</p>
+</footer>
+
+</div>
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const events = document.querySelectorAll('.event');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    events.forEach(e => { e.hidden = f !== 'all' && !e.classList.contains(f); });
+    document.querySelectorAll('.era').forEach(era => {
+      era.hidden = !era.querySelector('.event:not([hidden])');
+    });
+  }));
+
+  const root = document.documentElement;
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = dark() ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>
