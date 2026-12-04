@@ -605,6 +605,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-11-30T15:00",
+  "label": "Mon 30 Nov",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Anthropic and OpenAI call for limits on AI development",
+  "text": "Anthropic's CEO publishes an essay proposing independent auditors with employee-like access to AI labs, and says Anthropic will delay pre-training of its next frontier model by at least six weeks. Hours later OpenAI's leaders call for evolving limits on how capable AI systems become.",
+  "src": {
+   "url": "https://siliconangle.com/2026/11/30/dario-amodei-outlines-ai-policy-suggestions-anthropics-internal-safety-efforts/",
+   "name": "SiliconANGLE"
+  }
+ },
+ {
   "iso": "2026-11-30T18:00",
   "label": "Mon 30 Nov",
   "cat": "research",
