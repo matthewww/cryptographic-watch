@@ -19,6 +19,125 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "1996-05-01",
+  "label": "1996",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Grover's algorithm",
+  "text": "Lov Grover shows a quantum computer searches unstructured space in its square root, halving the effective strength of symmetric ciphers and hashes against a large machine.",
+  "src": {
+   "url": "https://arxiv.org/abs/quant-ph/9605043",
+   "name": "arXiv"
+  }
+ },
+ {
+  "iso": "1999-08-22",
+  "label": "Aug 1999",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "RSA-155 factored",
+  "text": "A multi-country team factors the 512-bit RSA-155 challenge in about seven months of lattice-sieve work, ending any claim export-grade RSA had.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/RSA_Factoring_Challenge",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2000-10-02",
+  "label": "Oct 2000",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Rijndael selected as AES",
+  "text": "After an open three-year competition NIST picks Rijndael to replace DES, the template the post-quantum competition later follows.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2001-12-20",
+  "label": "Dec 2001",
+  "cat": "research",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Shor runs on a quantum computer",
+  "text": "A seven-qubit NMR machine at IBM factors 15 with Shor's algorithm — tiny, but the first hardware execution.",
+  "src": {
+   "url": "https://www.nature.com/articles/414883a0",
+   "name": "Nature"
+  }
+ },
+ {
+  "iso": "2003-05-01",
+  "label": "May 2003",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "TWIRL factoring machine design",
+  "text": "Shamir and Tromer show a few million dollars of custom hardware could factor 1024-bit RSA, the key size then standard.",
+  "src": {
+   "url": "https://eprint.iacr.org/2003/016",
+   "name": "IACR ePrint"
+  }
+ },
+ {
+  "iso": "2004-08-17",
+  "label": "Aug 2004",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "MD5 collisions demonstrated",
+  "text": "Wang and Yu show two messages sharing one MD5 hash; within a year the technique forges X.509 certificates.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/MD5",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2008-05-13",
+  "label": "May 2008",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Debian OpenSSL randomness bug",
+  "text": "A packaging patch guts OpenSSL's randomness for two years; millions of keys and certificates come from one of two seeds.",
+  "src": {
+   "url": "https://wiki.debian.org/SSLkeys",
+   "name": "Debian"
+  }
+ },
+ {
   "iso": "2009-01-03",
   "label": "Jan 2009",
   "cat": "bitcoin",
@@ -50,6 +169,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2012-06-06",
+  "label": "Jun 2012",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Flame forges a code-signing hash",
+  "text": "The Flame malware forged a Microsoft terminal-services certificate with a chosen-prefix MD5 collision — the first weaponised hash collision.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Flame_(malware)",
+   "name": "Background"
+  }
+ },
+ {
   "iso": "2013-08-11",
   "label": "Aug 2013",
   "cat": "bitcoin",
@@ -67,6 +203,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2013-09-05",
+  "label": "Sep 2013",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Bullrun exposed",
+  "text": "Snowden documents reveal the NSA and GCHQ spent hundreds of millions weakening encryption standards and products, and reframe every later trust statement.",
+  "src": {
+   "url": "https://www.theguardian.com/world/2013/sep/05/nsa-gchq-encryption-codes-security",
+   "name": "The Guardian"
+  }
+ },
+ {
   "iso": "2015-05-20",
   "label": "May 2015",
   "cat": "research",
@@ -80,6 +233,23 @@ window.EVENTS = [
   "text": "Researchers show precomputation lets a well-funded attacker break common 512 to 1024-bit Diffie-Hellman groups at scale.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/Logjam_(computer_security)",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2015-08-19",
+  "label": "Aug 2015",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NSA sets the first quantum deadline",
+  "text": "NSA's Information Assurance Directorate tells national security systems to plan a transition to quantum-resistant algorithms — the first government quantum warning.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Commercial_National_Security_Algorithm_Suite",
    "name": "Background"
   }
  },
@@ -101,6 +271,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2019-10-23",
+  "label": "Oct 2019",
+  "cat": "research",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Sycamore claims quantum supremacy",
+  "text": "Google reports a 53-qubit processor sampling in minutes what it estimated would take a classical supercomputer millennia, moving the risk timeline into public debate.",
+  "src": {
+   "url": "https://www.nature.com/articles/s41586-019-1666-5",
+   "name": "Nature"
+  }
+ },
+ {
   "iso": "2020-02-28",
   "label": "Feb 2020",
   "cat": "research",
@@ -114,6 +301,23 @@ window.EVENTS = [
   "text": "A classical team factors an 829-bit RSA number, the record at the time.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2021-07-20",
+  "label": "Jul 2021",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NIST narrows to Round 3 finalists",
+  "text": "Seven algorithms — all lattice or code based — advance as finalists in the post-quantum competition, the families the 2026 warning now stress-tests.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization",
    "name": "Background"
   }
  },

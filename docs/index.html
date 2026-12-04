@@ -580,6 +580,9 @@
     try { localStorage.setItem('sw-mark-style', s); } catch { }
     plot.classList.toggle('aurora', s === 'aurora');
     stylePills.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+    // The key's "not yet happened" mark is dashed hollow in aurora mode.
+    const fk = document.querySelector('.legend .future .mk path, .legend .future .mk circle');
+    if (fk) fk.style.strokeDasharray = s === 'aurora' ? '3 3' : 'none';
   }
   [['rails', 'Rails'], ['aurora', 'Aurora']].forEach(([s, label]) => {
     const b = document.createElement('button');
