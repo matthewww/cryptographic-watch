@@ -75,6 +75,12 @@
   .tip i { display: block; font-style: normal; font-size: 12px; opacity: .75; margin-top: 2px; }
   .tip[hidden] { display: none; }
 
+  .rdot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
+    z-index: 4; pointer-events: none; transform: translate(-50%, -50%); }
+  .readout { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 6px;
+    padding: 3px 8px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -10px; font-variant-numeric: tabular-nums; }
+  .readout[hidden] { display: none; }
+
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 12px; color: var(--ink-2); padding-top: 8px; }
   .legend span { display: inline-flex; gap: 5px; align-items: center; }
   .legend .mk { fill: var(--ink-2); }
@@ -111,7 +117,7 @@
     <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">SWE-bench Verified</option><option value="">None</option></select></label>
     <span class="count" id="count"></span>
   </div>
-  <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><div class="readout" id="readout" hidden></div><div class="rdot" id="rdot" hidden></div><div class="tip" id="tip" hidden></div></div>
   <div class="legend" id="legend"></div>
 </div></div>
 
@@ -136,8 +142,9 @@
   const BASE = { ai: 82, research: 162, policy: 242, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
   const SIZE = { 1: 11, 2: 15, 3: 21 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
-  const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc');
-  let dom = [...FULL], current = -1;
+  const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc'),
+    readout = document.getElementById('readout'), rdot = document.getElementById('rdot');
+  let dom = [...FULL], current = -1, readoutScale = null;
 
   // One mark, used in the chart, the list and the legend.
   function mark(sentiment, s) {
@@ -242,6 +249,7 @@
   // Backdrop: one series at a time. The log scale refits to the values in view, so a week's move is as readable as a decade's.
   function drawBtc(W, sx) {
     btc.innerHTML = '';
+    readoutScale = null;
     const bd = BACKDROPS[document.getElementById('backdrop').value];
     document.getElementById('bdName').textContent = bd ? bd.name + (bd.log ? ', log scale' : ', linear scale') : 'No backdrop';
     if (!bd) return;
@@ -254,6 +262,7 @@
     let lo = tf(Math.min(...seg.map(p => p[1]))), hi = tf(Math.max(...seg.map(p => p[1])));
     const pad = Math.max((hi - lo) * .12, bd.log ? .02 : 1); lo -= pad; hi += pad;
     const sy = p => 10 + (1 - (tf(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
+    readoutScale = { tf, lo, hi };   // the hover readout places its dot on the line with this
     const line = seg.map(([t, p], k) => `${k ? 'L' : 'M'}${sx(t).toFixed(1)} ${sy(p).toFixed(1)}`).join('');
     // Price labels: powers of ten over a wide range, evenly spaced round numbers over a narrow one.
     const span = hi - lo, inside = v => tf(v) > lo + .05 * span && tf(v) < hi - .05 * span;
@@ -331,12 +340,33 @@
   let liveTimer;
   const live = () => { plot.classList.add('live'); clearTimeout(liveTimer); liveTimer = setTimeout(() => plot.classList.remove('live'), 150); };
   plot.addEventListener('wheel', e => {
-    e.preventDefault(); live(); tip.hidden = true;
+    e.preventDefault(); live(); tip.hidden = true; readout.hidden = rdot.hidden = true;
     const f = (e.clientX - plot.getBoundingClientRect().left) / plot.clientWidth, span = dom[1] - dom[0];
     const next = Math.min(Math.max(span * Math.exp(e.deltaY * 0.0015), 2 * DAY), FULL[1] - FULL[0]);
     const anchor = dom[0] + f * span;
     setDomain(anchor - f * next, anchor + (1 - f) * next);
   }, { passive: false });
+
+  // Hover readout: wherever the cursor is over the plot, snap to the nearest
+  // point on the active backdrop line and show its date and value.
+  plot.addEventListener('mousemove', e => {
+    const bdId = document.getElementById('backdrop').value;
+    if (drag || e.target.closest('.pt') || !bdId || !readoutScale) { readout.hidden = rdot.hidden = true; return; }
+    const bd = BACKDROPS[bdId], D = bd.data;
+    const t = dom[0] + (e.clientX - plot.getBoundingClientRect().left) / plot.clientWidth * (dom[1] - dom[0]);
+    let a = 0, b = D.length - 1;   // binary search for the nearest point in time
+    while (b - a > 1) { const m = a + b >> 1; if (D[m][0] < t) a = m; else b = m; }
+    const p = t - D[a][0] <= D[b][0] - t ? D[a] : D[b];
+    const x = (p[0] - dom[0]) / (dom[1] - dom[0]) * plot.clientWidth,
+      y = 10 + (1 - (readoutScale.tf(p[1]) - readoutScale.lo) / (readoutScale.hi - readoutScale.lo)) * (PLOT_BOTTOM - 10);
+    rdot.hidden = false;
+    rdot.style.left = x + 'px'; rdot.style.top = y + 'px';
+    readout.hidden = false;
+    readout.style.left = Math.min(Math.max(x, 90), plot.clientWidth - 90) + 'px';
+    readout.style.top = y + 'px';
+    readout.textContent = `${fmt(p[0], { day: 'numeric', month: 'short', year: 'numeric' })} · ${bd.fmt(p[1])}`;
+  });
+  plot.addEventListener('mouseleave', () => { readout.hidden = rdot.hidden = true; });
   let drag = null;
   plot.addEventListener('pointerdown', e => { if (!e.target.closest('.pt')) drag = { x: e.clientX, dom: [...dom] }; });
   addEventListener('pointermove', e => {
