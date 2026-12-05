@@ -184,7 +184,7 @@
   const next = EVENTS.filter(e => e.future && e.impact >= 2).sort((a, b) => ms(a.iso) - ms(b.iso))[0];
   $('stats').innerHTML =
     `<button class="stat" data-go="sec0"><b>${week.length}</b><span>events this week, ${week.filter(e => e.sentiment === 'threat').length} threat signals</span></button>
-     <button class="stat" data-go="bitcoin"><b>${usd(last[1])}</b><span>Bitcoin at ${fmt(last[0], { day: 'numeric', month: 'short' })} close${
+     <button class="stat" data-go="bitcoin"><b>${usd(last[1])}</b><span>Bitcoin, ${fmt(last[0], { day: 'numeric', month: 'short' })} 00:00 UTC${
        base ? `, ${Math.round((last[1] / base[1] - 1) * 100)}% on the week` : ''}</span></button>` +
     (next ? `<button class="stat" data-go="next"><b>${Math.ceil((ms(next.iso) - NOW) / DAY)} days</b><span>to ${esc(next.title)}</span></button>` : '');
   $('keyList').innerHTML =
@@ -207,7 +207,7 @@
           <span><span class="meta"><time>${esc(e.label)}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
           <span class="t">${esc(e.title)}</span></span><i class="chev"></i></summary>
         <div class="body"><p>${esc(e.text)}</p>
-          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span>${price ? `<span>BTC closed ${usd(price[1])}</span>` : ''}</div>
+          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span>${price ? `<span>BTC ${usd(price[1])} at 00:00 UTC</span>` : ''}</div>
           ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
       sec.append(d); rows.push({ el: d, e, t, k, major });
     }
