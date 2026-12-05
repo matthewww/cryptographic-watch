@@ -1,0 +1,40 @@
+name: resend-notify
+
+# Manual notification sender: rebuilds nothing, calls no model — just delivers a message
+# to ntfy using the repository secret. Useful for resending or testing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        default: 'Cryptographic watch'
+      priority:
+        description: 'ntfy priority: default, high or urgent'
+        default: 'default'
+      body:
+        description: 'Notification body; markdown links allowed'
+        required: true
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send to ntfy
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          TITLE: ${{ inputs.title }}
+          PRIORITY: ${{ inputs.priority }}
+          BODY: ${{ inputs.body }}
+        run: |
+          if [ -z "$NTFY_URL" ]; then
+            echo "::error::NTFY_URL secret is not set"
+            exit 1
+          fi
+          curl -fsS \
+            -H "Title: $TITLE" \
+            -H "Priority: $PRIORITY" \
+            -H "Markdown: yes" \
+            --data-binary "$BODY" \
+            "$NTFY_URL"
