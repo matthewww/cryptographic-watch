@@ -2,7 +2,10 @@ name: situation-watch
 
 on:
   schedule:
-    - cron: '0 4,8,12,16 * * *' # 06:00, 10:00, 14:00, 18:00 SAST. GitHub cron runs in UTC and can start late.
+    # 06:19, 10:19, 14:19, 18:19 SAST. GitHub cron runs in UTC and can start late; exact-hour
+    # crons are the most congested on its shared queue and can be skipped entirely, so these
+    # sit on an odd minute. The run is stateful, so a late or skipped slot loses nothing.
+    - cron: '19 4,8,12,16 * * *'
   workflow_dispatch:
 
 permissions:
