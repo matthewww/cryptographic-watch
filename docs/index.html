@@ -148,6 +148,7 @@
   </div>
 </div>
 
+<script src="status.js"></script>
 <script src="events.js"></script>
 <script src="btc.js"></script>
 <script src="swe.js"></script>
@@ -194,12 +195,15 @@
   $('upd').textContent = 'Updated ' + new Date(TODAY).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const week = EVENTS.filter(e => e.era === ERAS[0].era);
   const last = BTC.at(-1), base = nearest(BTC, ERAS[0].dom[0], 3 * DAY);
-  const next = EVENTS.filter(e => e.future && e.impact >= 2).sort((a, b) => ms(a.iso) - ms(b.iso))[0];
+  const S = window.STATUS || {};
+  const fNote = S.findingsReleased
+    ? `released${S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : ''}${S.note ? ' · ' + esc(S.note) : ''}`
+    : (S.note ? esc(S.note) : 'not published yet');
   $('stats').innerHTML =
     `<button class="stat" data-go="sec0"><b>${week.length}</b><span>events this week, ${week.filter(e => e.sentiment === 'threat').length} threat signals</span></button>
      <button class="stat" data-go="bitcoin"><b>${usd(last[1])}</b><span>Bitcoin, ${fmt(last[0], { day: 'numeric', month: 'short' })} 00:00 UTC${
-       base ? `, ${Math.round((last[1] / base[1] - 1) * 100)}% on the week` : ''}</span></button>` +
-    (next ? `<button class="stat" data-go="next"><b>${Math.ceil((ms(next.iso) - NOW) / DAY)} days</b><span>to ${esc(next.title)}</span></button>` : '');
+       base ? `, ${Math.round((last[1] / base[1] - 1) * 100)}% on the week` : ''}</span></button>
+     <button class="stat" data-go="findings"><b>${S.findingsReleased ? 'Yes' : 'Not yet'}</b><span>technical findings ${fNote}</span></button>`;
   $('keyList').innerHTML =
     `<li>${mark('threat', 14)} Threat signal</li><li>${mark('defence', 14)} Defensive step</li><li>${mark('neutral', 14)} Neutral</li>
      <li class="future">${mark('neutral', 14)} Not yet happened</li>
@@ -314,7 +318,13 @@
   $('stats').onclick = e => {
     const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
     if (go === 'sec0') return secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const r = go === 'next' ? rows.find(r => r.e === next) : rows.find(r => r.e.cat === 'bitcoin' && !r.e.future);
+    if (go === 'findings') {
+      const r = rows.find(r => /finding|write-up|technical report/i.test(r.e.title + ' ' + r.e.text) && !r.el.hidden);
+      if (r) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const r = rows.find(r => r.e.cat === 'bitcoin' && !r.e.future);
     if (r && !r.el.hidden) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   };
 

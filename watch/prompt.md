@@ -70,4 +70,9 @@ Then update `docs/events.js` so the findings appear on the site:
 - insert chronologically among the dated events, before the first `future: true` entry.
 - the file must stay valid JavaScript — a broken `events.js` breaks the whole page. Read it back after writing.
 
-Touch no file outside `watch/` and `docs/events.js`.
+Also maintain `docs/status.js`, which holds `window.STATUS = { findingsReleased, when, note }`:
+- set `findingsReleased: true` with `when` set to the publication date, the day the technical findings behind the warning are actually published (a primary write-up, not reporting about one); until then keep `findingsReleased: false` and `when: null`
+- `note` is one short clause, e.g. `pending the Cloudflare technical write-up` or `full attack details published`
+- keep it valid JavaScript. Read it back after writing.
+
+Touch no file outside `watch/`, `docs/events.js` and `docs/status.js`.

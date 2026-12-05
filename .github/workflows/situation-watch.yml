@@ -79,7 +79,7 @@ jobs:
             rm -f watch/notify.md
             if npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
               --model "$MODEL" --max-turns 40 --verbose \
-              --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)"; then
+              --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)" "Edit(docs/status.js)"; then
               attempt_ok=0
               break
             fi
@@ -91,7 +91,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add watch/state.md docs/events.js docs/btc.js
+          git add watch/state.md docs/events.js docs/status.js docs/btc.js
           git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git push; }
 
       - name: Notify
