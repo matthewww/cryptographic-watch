@@ -106,7 +106,7 @@ jobs:
           priority=default
           head -n1 watch/notify.md | grep -q '^URGENT' && priority=urgent
           curl -fsS \
-            -H "Title: Encryption watch" \
+            -H "Title: Cryptographic watch" \
             -H "Priority: $priority" \
             -H "Markdown: yes" \
             --data-binary @watch/notify.md \

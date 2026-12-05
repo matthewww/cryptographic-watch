@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<title>Encryption Watch</title>
+<title>Cryptographic Watch</title>
 <style>
   :root {
     color-scheme: dark;
@@ -115,14 +115,14 @@
 </head>
 <body>
 <header class="hero">
-  <h1>Encryption Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
+  <h1>Cryptographic Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
   <p class="upd" id="upd"></p>
 </header>
 
 <nav class="chips" aria-label="Filter events"><div id="chips"></div></nav>
 <main id="feed"></main>
 <p class="empty" id="empty" hidden>No events match these filters.</p>
-<p class="foot">The strip at the bottom follows the feed: drag it to move through time, tap a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. SWE-bench Verified is the best published score to date. <a href="desktop.html">Desktop view ↗</a></p>
+<p class="foot">The strip at the bottom follows the feed: drag it to move through time, tap a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. <a href="desktop.html">Desktop view ↗</a></p>
 
 <div class="dock">
   <div class="seg" id="seg" role="group" aria-label="Jump to period"></div>
@@ -139,7 +139,6 @@
 <script src="status.js"></script>
 <script src="events.js"></script>
 <script src="btc.js"></script>
-<script src="swe.js"></script>
 <script>
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -152,11 +151,11 @@
 
   // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
   const ERAS = [
-    { era: 'The week of 30 November 2026', short: 'This week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')] },
+    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')] },
     { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
     { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
-    { era: 'The standards arrive, 2022 to 2025', short: '2022–25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
-    { era: 'Foundations, 1994 to 2021', short: 'Before', dom: [ms('1993-01-01'), ms('2022-06-01')] },
+    { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
+    { era: 'Foundations, 1994 to 2021', short: '93-22', dom: [ms('1993-01-01'), ms('2022-06-01')] },
   ];
 
   function mark(sentiment, s) {
@@ -172,8 +171,6 @@
   }
   const BACK = {
     btc: { label: 'BTC', data: BTC, log: true, at: t => { const p = nearest(BTC, t, 3 * DAY); return p ? 'BTC ' + usd(p[1]) : ''; } },
-    swe: { label: 'SWE-bench', data: SWE.flatMap(([t, v], k) => k ? [[t - 1, SWE[k - 1][1]], [t, v]] : [[t, v]]), log: false,
-      at: t => { const p = SWE.findLast(q => q[0] <= t); return p ? `SWE-bench ${p[1]}%` : ''; } },
     off: { label: 'No backdrop', data: null, at: () => '' },
   };
   let bdKey = 'btc', cur = 0, activeRow = null;
@@ -240,11 +237,6 @@
 
   // ---- Dock ----
   const strip = $('strip'), mini = $('mini'), play = $('play'), seg = $('seg');
-  ERAS.forEach((E, k) => {
-    const b = document.createElement('button'); b.textContent = E.short;
-    b.onclick = () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    seg.append(b);
-  });
   const tb = document.createElement('button'); tb.textContent = 'Today';
   tb.onclick = () => {
     let k = ERAS.findIndex(E => NOW >= E.dom[0] && NOW <= E.dom[1]);
@@ -256,6 +248,12 @@
     if (target) { activeRow = target; target.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); sync(); }
   };
   seg.append(tb);
+  ERAS.forEach((E, k) => {
+    if (E.era === 'Coming up') return;   // future events live at the end of the feed; Today covers the jump to now
+    const b = document.createElement('button'); b.textContent = E.short;
+    b.onclick = () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    seg.append(b);
+  });
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
   const LANE = { ai: 30, research: 40, policy: 50, bitcoin: 60 };
 
@@ -280,7 +278,7 @@
     $('bd').textContent = bd.label;
     seg.querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === cur)));
   }
-  $('bd').onclick = () => { bdKey = { btc: 'swe', swe: 'off', off: 'btc' }[bdKey]; renderStrip(); sync(); };
+  $('bd').onclick = () => { bdKey = { btc: 'off', off: 'btc' }[bdKey]; renderStrip(); sync(); };
   $('bd').onpointerdown = e => e.stopPropagation();   // a tap on the pill is not a scrub
 
   // The feed drives the strip: the first row under the sticky headers sets the period, the playhead and the readout.

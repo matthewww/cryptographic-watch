@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Encryption Watch — desktop</title>
+<title>Cryptographic Watch — desktop</title>
 <style>
   :root {
     color-scheme: dark;
@@ -120,13 +120,13 @@
 </head>
 <body>
 <div class="top">
-  <h1>Encryption Watch</h1>
+  <h1>Cryptographic Watch</h1>
   <p>Every event at its real date, over Bitcoin's price or the length of task AI models can complete. Scroll the chart to zoom, drag to pan, or pick a range. The list below dims whatever is outside the chart.</p>
 </div>
 
 <div class="lens"><div class="wrap">
   <div class="bar" id="bar">
-    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="ai">SWE-bench Verified</option><option value="">None</option></select></label>
+    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="">None</option></select></label>
     <label>Marks <span class="pillgrp" id="stylePills"></span></label>
     <span class="count" id="count"></span>
   </div>
@@ -136,12 +136,11 @@
 
 <div class="wrap">
   <div class="list" id="list"></div>
-  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show, on a log scale that refits to the range in view. SWE-bench Verified is the share of 500 human-validated GitHub issues the best released model resolves, using each lab's own headline number at launch, on a linear scale; the line holds each record until the next one beats it. Both backdrops refit to the range in view. <a href="index.html">Mobile view ↗</a></footer>
+  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show, on a log scale that refits to the range in view. <a href="index.html">Mobile view ↗</a></footer>
 </div>
 
 <script src="events.js"></script>
 <script src="btc.js"></script>
-<script src="swe.js"></script>
 <script>
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAY = 864e5, ms = s => +new Date(s);
@@ -174,10 +173,8 @@
   }
   const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
   // The frontier held its record until the next model beat it, so draw it as steps.
-  const STEPS = SWE.flatMap(([t, v], k) => k ? [[t - 1, SWE[k - 1][1]], [t, v]] : [[t, v]]);
   const BACKDROPS = {
     btc: { data: BTC, fmt: p => usd(p), name: 'Bitcoin price' },
-    ai: { data: STEPS, fmt: p => p + '%', name: 'SWE-bench Verified (best to date)', ticks: [20, 40, 60, 80, 90], log: false },
   };
   function priceAt(t) {   // nearest daily price within three days, else null
     let best = null, gap = 3 * DAY;
