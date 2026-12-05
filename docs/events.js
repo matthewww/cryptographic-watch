@@ -1,5 +1,5 @@
 window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
-window.TODAY = "2026-12-05T13:30";
+window.TODAY = "2026-12-05T16:10";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -1010,6 +1010,23 @@ window.EVENTS = [
   "src": {
    "url": "https://cirg.org/statements/1/",
    "name": "CIRG"
+  }
+ },
+ {
+  "iso": "2026-12-01",
+  "label": "Tue 1 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "unreviewed",
+  "title": "Rebuttal: the discrete-log claim is slower than brute force",
+  "text": "Ajitesh Saroha shows that as specified, the Zhejiang preprint's deterministic discrete-log algorithm never gets started on any realistic key size: one parameter keeps its recursion from opening for every prime up to 2^2^2^524279. The criticism is unconditional — it does not depend on the OpenAI assumption — and the paper notes that nothing here affects any curve used in practice. ePrint moderator approval 4 December; found in coverage on 5 December.",
+  "src": {
+   "url": "https://eprint.iacr.org/2026/3145",
+   "name": "IACR ePrint 2026/3145"
   }
  },
  {

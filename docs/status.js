@@ -4,4 +4,4 @@
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
 window.STATUS = { findingsReleased: false, when: null, note: 'pending the technical write-up',
-  added: ['2026-12-04T16:00', '2026-12-04T21:00', '2026-12-05T08:30', '2026-12-05T09:00', '2026-12-05T09:10'] };
+  added: ['2026-12-01'] };
