@@ -1282,6 +1282,40 @@ window.EVENTS = [
   "src": null
  },
  {
+  "iso": "2026-12-04T16:00",
+  "label": "Fri 4 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "unaudited",
+  "title": "A quantum-resistant Bitcoin spend on mainnet",
+  "text": "Espresso Systems confirms an unusual transaction flagged on 2 December was its \"PQSB\" method: a hash-based commitment in a standard p2wsh output that shields a coin from a revealed public key under today's rules, no fork needed. It is experimental and unaudited, with a puzzle taking seconds to solve.",
+  "src": {
+   "url": "https://forklog.com/en/espresso-tests-quantum-attack-defense-on-bitcoin-mainnet/",
+   "name": "ForkLog"
+  }
+ },
+ {
+  "iso": "2026-12-04T21:00",
+  "label": "Fri 4 Dec, evening",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "denied",
+  "title": "OpenAI denies the P=BQP rumour",
+  "text": "Martin Shkreli claims on X that OpenAI reported a \"P=BQP\" proof to US intelligence and that P-256 has a \"practical break\", adding to the market panic. Research chief Mark Chen and researcher Dan Roberts deny on X that OpenAI has proved any such result. No proof is made public; Shkreli later revises his story.",
+  "src": {
+   "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/",
+   "name": "The Decoder"
+  }
+ },
+ {
   "iso": "2026-12-05T01:00",
   "label": "Fri 4 to Sat 5 Dec",
   "cat": "bitcoin",
@@ -1292,10 +1326,61 @@ window.EVENTS = [
   "era": "The week of 30 November 2026",
   "flag": null,
   "title": "Bitcoin falls below $43,000",
-  "text": "After breaking below $50,000, Bitcoin trades as low as $42,715 on Friday evening, a level not seen since January 2024. Crypto liquidations top $2.7 billion on Thursday alone (Coinglass, via CNBC).",
+  "text": "After breaking below $50,000, Bitcoin trades as low as $42,715 on Friday evening, a level not seen since January 2024. Crypto liquidations top $2.7 billion on Thursday alone (Coinglass, via CNBC). It falls below $42,000 early on 5 December before rebounding above $44,000.",
   "src": {
    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-plunges-below-43000-as-quantum-computing-fears-mount-235705075.html",
    "name": "Yahoo Finance"
+  }
+ },
+ {
+  "iso": "2026-12-05T08:30",
+  "label": "Sat 5 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Binance and OKX pledge $10 million each",
+  "text": "Binance commits at least $10 million to post-quantum research, tools and trials and says it is moving cold-wallet assets and rotating keys to cut quantum risk, telling users they need not move funds. OKX commits $10 million and urges rivals to match.",
+  "src": {
+   "url": "https://thedefiant.io/news/security/binance-plans-cold-wallet-move-to-cut-quantum-risk",
+   "name": "The Defiant"
+  }
+ },
+ {
+  "iso": "2026-12-05T09:00",
+  "label": "Sat 5 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Italy's cyber agency joins the warnings",
+  "text": "Italy's agency for cybersecurity (ACN) urges firms to map the encryption systems they run, citing AI-driven cryptographic advances and quantum threats, two days after Germany's BSI responded to the US warning.",
+  "src": {
+   "url": "https://www.reuters.com",
+   "name": "Reuters"
+  }
+ },
+ {
+  "iso": "2026-12-05T09:10",
+  "label": "Sat 5 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "draft",
+  "title": "Bitcoin Core draft PR for PQSB locks",
+  "text": "A draft pull request adds wallet support for PQSB-segwit locks, the hash-based, forkless quantum-resistant spend Espresso Systems demonstrated on mainnet. Experimental and unaudited; no consensus change.",
+  "src": {
+   "url": "https://github.com/bitcoin/bitcoin/pull/37113",
+   "name": "Bitcoin Core PR #37113"
   }
  },
  {

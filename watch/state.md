@@ -1,6 +1,6 @@
 # Watch state
 
-Last checked: Saturday 5 December 2026 08:52 UTC
+Last checked: Saturday 5 December 2026 13:01 UTC
 
 ## Story so far
 
@@ -15,7 +15,11 @@ Last checked: Saturday 5 December 2026 08:52 UTC
 - 3 Dec: Germany's BSI urges a rapid shift to quantum-safe cryptography and approves hybrid TLS 1.3 key exchange — the first major non-US agency to follow the US warning.
 - 3 to 4 Dec: the Bitcoin Security Consortium (BlackRock, Coinbase, Strategy and others) says no public research shows a practical attack on secp256k1 and urges the US to share its findings under responsible disclosure.
 - 3 Dec: nine Bitcoin developers make post-quantum signatures their top priority, with draft proposals due by end of January 2027. Let's Encrypt says it will accelerate ML-DSA work and aims to make Merkle Tree Certificates generally available in early February 2027.
-- 4 to 5 Dec: Bitcoin breaks below $50,000, then trades as low as $42,715 on Friday evening, its lowest since January 2024 (Yahoo Finance).
+- 4 to 5 Dec: Bitcoin breaks below $50,000, then trades as low as $42,715 on Friday evening, its lowest since January 2024 (Yahoo Finance). Early on 5 Dec it falls below $42,000 (CoinDesk ticker $41,678) before rebounding above $44,000 mid-morning; liquidations top $7 billion over two days (CryptoSlate).
+- 4 Dec evening: Martin Shkreli claims on X that OpenAI reported a "P=BQP" proof to US intelligence and that P-256 has a "practical break"; the panic adds to the crash. OpenAI research chief Mark Chen and researcher Dan Roberts publicly deny on X that OpenAI has proved any such result; Shkreli later revises his story, attributing the proof to a mathematician close to OpenAI, and admits he reported a phone call. No proof has been made public.
+- 5 Dec: Binance commits at least $10 million to post-quantum research, tools and trials and says it is moving cold-wallet assets and rotating keys to cut quantum risk, telling users they need not move funds. OKX commits $10 million and urges rivals to match.
+- 2 to 5 Dec: Espresso Systems demonstrates a quantum-resistant Bitcoin spend on mainnet ("PQSB", Practical Quantum Safe Bitcoin): a hash-based commitment in a standard p2wsh output, no fork needed, experimental and unaudited. First flagged 2 Dec, confirmed by Espresso 4 Dec; a draft Bitcoin Core PR to support PQSB-segwit locks in the wallet was opened 5 Dec.
+- 4 to 5 Dec: Reuters reports the Bank of England urged lenders to upgrade quantum security as soon as possible (sources, 4 Dec) and Italy's cyber agency (ACN) urges firms to map their encryption systems as AI and quantum threats grow (5 Dec).
 - 3 to 4 Dec: the UK NCSC confirms the discovery is new, valid, separate from Anthropic's papers and affects algorithms in use. Edge follows Chrome on P-256 from 15 March 2027. NIST stands by its post-quantum standards and plans a faster deprecation timeline.
 - 3 to 4 Dec, seen but not notified (five-item limit): about 2,900 pre-2011 BTC moved in just over 24 hours (Whale Alert, via Cointelegraph); Twenty One Capital says it is moving about 88 BTC to addresses with unrevealed public keys; 4,750 Satoshi-era BTC moved on 4 Dec (Polymarket/X); Ethereum researcher Justin Drake asserts an improved classical attack on elliptic curve discrete log, unverified; Hyperliquid makes post-quantum migration a top priority with a Q1 2027 proposal; Coinbase runs a "Code Red" on post-quantum work; Gemini is reported weighing a move from Cloudflare to Amazon CloudFront.
 
@@ -23,16 +27,24 @@ Last checked: Saturday 5 December 2026 08:52 UTC
 
 - Content of the briefing, who gave it, which key sizes or curves it touches. No primary source states it. Chrome's action names P-256 only; Mozilla's wording and Schneier's source point to a classical advance on elliptic curves, likely weakening current parameters rather than exposing operational systems.
 - Whether Bitcoin's curve (secp256k1) is affected. The Bitcoin Security Consortium says no public research shows a practical attack; no agency, vendor or Bitcoin developer has said otherwise.
-- Whether ePrint 2026/3020 or the OpenAI construction it assumes is related to the briefing, and whether either survives review. Unverified reports also circulate of an "OpenAI P=BQP" claim; no primary source.
+- Whether ePrint 2026/3020 or the OpenAI construction it assumes is related to the briefing, and whether either survives review. The 4 to 5 December "OpenAI P=BQP" rumour, started by Martin Shkreli and denied by OpenAI's Mark Chen and Dan Roberts, is now closed as far as OpenAI is concerned; whether Shkreli's claim of a P-256 "practical break" refers to the same discovery the agencies flagged is unknown.
 - Whether Apple and the CA/Browser Forum follow Chrome and Edge on P-256, and whether Microsoft extends the rule beyond Edge to Windows.
 - Which algorithms the discovery the UK NCSC confirmed affects, and whether it is classical or quantum.
 - When NIST publishes its faster deprecation timeline.
 - Date of any technical write-up. Mozilla promises an authentication roadmap "in coming weeks".
+- Whether the Bank of England or Italy's ACN publish their own documents rather than reported accounts.
 
 ## Reported
 
 Newest first. Each entry: date, fact, source.
 
+- 5 Dec 2026: Bitcoin below $42,000 early on 5 Dec (lowest since early 2024; CoinDesk ticker $41,678), liquidations over $7 billion in two days, then rebound above $44,000 mid-morning [confirmed]. https://www.coindesk.com/markets/
+- 5 Dec 2026: Italy's cyber agency ACN urges firms to map their encryption systems as AI and quantum threats grow [confirmed]. https://www.reuters.com
+- 5 Dec 2026 (opened 09:10 UTC): draft Bitcoin Core PR #37113, "PoC: PQSB-segwit locks in the wallet", following Espresso's PQSB demonstration [confirmed]. https://github.com/bitcoin/bitcoin/pull/37113
+- 5 Dec 2026: Binance commits at least $10 million to post-quantum research and is moving cold-wallet assets and rotating keys; OKX commits $10 million and urges rivals to match [confirmed]. https://thedefiant.io/news/security/binance-plans-cold-wallet-move-to-cut-quantum-risk
+- 4 Dec 2026: OpenAI research chief Mark Chen and researcher Dan Roberts deny on X that OpenAI proved "P=BQP", denying Martin Shkreli's claim of a P-256 "practical break"; Shkreli later revises his story; no proof made public [confirmed]. https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/
+- 4 Dec 2026: Espresso Systems confirms the unusual mainnet transaction was its "PQSB" quantum-resistant spend demo (hash-based, standard p2wsh, unaudited); first flagged in the mempool 2 Dec [confirmed]. https://forklog.com/en/espresso-tests-quantum-attack-defense-on-bitcoin-mainnet/
+- 4 Dec 2026: Reuters exclusive: the Bank of England urged lenders to upgrade quantum security as soon as possible, sources say [single source]. https://www.reuters.com
 - 4 Dec 2026: Microsoft: Edge and WebView2 stop trusting chains with a P-256 CA key from 15 March 2027; Merkle Tree Certificates in early 2027; Edge only, not Windows [confirmed]. https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
 - 4 Dec 2026: NIST remains confident in its post-quantum standards after reviewing Anthropic's research; plans a more aggressive deprecation timeline, no date [confirmed]. https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/
 - 3 Dec 2026: UK NCSC CTO Ollie Whitehouse: "that discovery is new, and that discovery is valid"; affects algorithms in use; "not in the same ballpark" as Anthropic's papers; from a US partner; no algorithm named; NCSC timetable unchanged [confirmed]. https://therecord.media/uk-cryptography-cyber-encryption
