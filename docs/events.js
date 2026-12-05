@@ -1047,6 +1047,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-02T18:20",
+  "label": "Wed 2 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Drake: the papers slipped twice and the review group leaked",
+  "text": "Ethereum's Justin Drake says Anthropic delayed its lattice papers twice — Wednesday to Friday to Monday — that the Cryptography Incident Review Group was 'a little bit too large' and coordinated on Slack rather than Signal, and that he saw no malice, expecting a second version of the arrangement.",
+  "src": {
+   "url": "https://unchainedcrypto.com/anthropic-delayed-its-lattice-papers-twice-as-rumors-grew-ethereums-justin-drake-says/",
+   "name": "Unchained"
+  }
+ },
+ {
   "iso": "2026-12-02T20:00",
   "label": "Wed 2 Dec, evening",
   "cat": "policy",

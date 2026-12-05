@@ -27,17 +27,11 @@
   .hero { padding: calc(env(safe-area-inset-top) + 18px) 16px 6px; }
   .hero h1 { font-size: 24px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
   .hero .upd { color: var(--ink-2); font-size: 13px; margin: 4px 0 0; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-  .stat { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 7px 8px 6px; text-align: left; min-height: 60px; }
-  .stat b { display: block; font-size: 18px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat span { display: block; font-size: 11px; line-height: 1.25; color: var(--ink-2); margin-top: 3px; }
-  .key { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
-  .key summary { padding: 8px 0; }
-  .key ul { list-style: none; margin: 0; padding: 0 0 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-  .key li { display: flex; gap: 8px; align-items: center; }
-  .key .mk { fill: var(--ink-2); }
-  .key .future .mk { fill: var(--page); stroke: var(--ink-2); }
-  .key p { margin: 6px 0 0; }
+  .fnd { display: inline-flex; gap: 6px; align-items: center; vertical-align: 3px; margin-left: 8px; border-radius: 999px;
+    border: 1px solid var(--ring); background: var(--surface); padding: 3px 10px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .fnd i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); }
+  .fnd.yes { color: var(--ink); }
+  .fnd.yes i { background: var(--bitcoin); }
 
   /* Filters stay under the thumb's reach at the top edge; one row, scrolls sideways. */
   .chips { position: sticky; top: 0; z-index: 20; height: calc(var(--chips-h) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 0 0;
@@ -121,14 +115,8 @@
 </head>
 <body>
 <header class="hero">
-  <h1>Encryption Watch</h1>
+  <h1>Encryption Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
   <p class="upd" id="upd"></p>
-  <div class="stats" id="stats"></div>
-  <details class="key">
-    <summary>How to read the marks</summary>
-    <ul id="keyList"></ul>
-    <p>Shape and size are editorial judgements, not sourced facts.</p>
-  </details>
 </header>
 
 <nav class="chips" aria-label="Filter events"><div id="chips"></div></nav>
@@ -189,25 +177,18 @@
     off: { label: 'No backdrop', data: null, at: () => '' },
   };
   let bdKey = 'btc', cur = 0, activeRow = null;
-  const cats = new Set(Object.keys(CATS)); let majorOnly = false;
+  const cats = new Set(Object.keys(CATS)); let majorOnly = false, latestOnly = false;
 
   // ---- Hero ----
   $('upd').textContent = 'Updated ' + new Date(TODAY).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const week = EVENTS.filter(e => e.era === ERAS[0].era);
-  const last = BTC.at(-1), base = nearest(BTC, ERAS[0].dom[0], 3 * DAY);
   const S = window.STATUS || {};
-  const fNote = S.findingsReleased
-    ? `released${S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : ''}${S.note ? ' · ' + esc(S.note) : ''}`
-    : (S.note ? esc(S.note) : 'not published yet');
-  $('stats').innerHTML =
-    `<button class="stat" data-go="sec0"><b>${week.length}</b><span>events this week, ${week.filter(e => e.sentiment === 'threat').length} threat signals</span></button>
-     <button class="stat" data-go="bitcoin"><b>${usd(last[1])}</b><span>Bitcoin, ${fmt(last[0], { day: 'numeric', month: 'short' })} 00:00 UTC${
-       base ? `, ${Math.round((last[1] / base[1] - 1) * 100)}% on the week` : ''}</span></button>
-     <button class="stat" data-go="findings"><b>${S.findingsReleased ? 'Yes' : 'Not yet'}</b><span>technical findings ${fNote}</span></button>`;
-  $('keyList').innerHTML =
-    `<li>${mark('threat', 14)} Threat signal</li><li>${mark('defence', 14)} Defensive step</li><li>${mark('neutral', 14)} Neutral</li>
-     <li class="future">${mark('neutral', 14)} Not yet happened</li>
-     <li>${mark('neutral', SIZE[1])}${mark('neutral', SIZE[2])}${mark('neutral', SIZE[3])} Minor to major</li>`;
+  if (S.findingsReleased) {
+    $('fnd').classList.add('yes');
+    $('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
+  } else {
+    $('fndTxt').textContent = 'Findings pending';
+    $('fnd').title = S.note || 'technical findings not published yet';
+  }
 
   // ---- Feed ----
   const feed = $('feed'), rows = [], secs = [];
@@ -221,7 +202,7 @@
       const major = e.key || e.impact === 3, price = e.future ? null : nearest(BTC, t, 3 * DAY);
       d.className = `row ${e.cat}${e.future ? ' future' : ''}${major ? ' major' : ''}`; d.name = 'ev';
       d.innerHTML = `<summary><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
-          <span><span class="meta"><time>${esc(e.label)}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
+          <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
           <span class="t">${esc(e.title)}</span></span><i class="chev"></i></summary>
         <div class="body"><p>${esc(e.text)}</p>
           <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span>${price ? `<span>BTC ${usd(price[1])} at 00:00 UTC</span>` : ''}</div>
@@ -242,8 +223,13 @@
   const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
   mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); applyFilters(); };
   chips.append(mj);
+  const la = document.createElement('button'); la.className = 'chip'; la.textContent = 'Latest adds'; la.setAttribute('aria-pressed', 'false');
+  la.title = 'Only what the last watch run added';
+  la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); applyFilters(); };
+  chips.append(la);
+  const added = new Set(S.added || []);
   function applyFilters() {
-    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major));
+    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major) && (!latestOnly || added.has(r.e.iso)));
     secs.forEach((s, k) => {
       const n = rows.filter(r => r.k === k && !r.el.hidden).length;
       s.hidden = !n; s.querySelector('small').textContent = n + (n === 1 ? ' event' : ' events');
@@ -259,6 +245,17 @@
     b.onclick = () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' });
     seg.append(b);
   });
+  const tb = document.createElement('button'); tb.textContent = 'Today';
+  tb.onclick = () => {
+    let k = ERAS.findIndex(E => NOW >= E.dom[0] && NOW <= E.dom[1]);
+    if (k < 0) k = ERAS.findIndex(E => E.era === 'Build-up, 2026');
+    cur = k; renderStrip();
+    const cand = rows.filter(r => r.k === cur && !r.el.hidden);
+    const past = cand.filter(r => !r.e.future && ms(r.e.iso) <= NOW).sort((a, b) => ms(b.e.iso) - ms(a.e.iso))[0];
+    const target = past || cand.sort((a, b) => Math.abs(ms(a.e.iso) - NOW) - Math.abs(ms(b.e.iso) - NOW))[0];
+    if (target) { activeRow = target; target.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); sync(); }
+  };
+  seg.append(tb);
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
   const LANE = { ai: 30, research: 40, policy: 50, bitcoin: 60 };
 
@@ -315,17 +312,10 @@
   ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, () => strip.classList.remove('live')));
 
   // Stat tiles are shortcuts into the feed.
-  $('stats').onclick = e => {
-    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
-    if (go === 'sec0') return secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (go === 'findings') {
-      const r = rows.find(r => /finding|write-up|technical report/i.test(r.e.title + ' ' + r.e.text) && !r.el.hidden);
-      if (r) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      else secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    const r = rows.find(r => r.e.cat === 'bitcoin' && !r.e.future);
-    if (r && !r.el.hidden) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  $('fnd').onclick = () => {
+    const r = rows.find(r => /finding|write-up|technical report|lattice research/i.test(r.e.title + ' ' + r.e.text) && !r.el.hidden);
+    if (r) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
