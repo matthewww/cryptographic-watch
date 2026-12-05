@@ -16,6 +16,10 @@ Your job: decide whether the December 2026 encryption warning story has a materi
    - any published paper, CVE or demonstrated attack on RSA, elliptic curves or the lattice standards
    - actions by major vendors, browsers, certificate authorities and standards bodies
    - Bitcoin and cryptocurrency: whether secp256k1 is affected, protocol proposals, exchange and custodian statements, large price moves tied to the story
+   - Bitcoin Core developer channels, which the press often misses. Use these keyless sources for them:
+     - Delving Bitcoin (where much of the technical debate now happens): `https://delvingbitcoin.org/latest.rss`
+     - GitHub PRs and issues: `https://api.github.com/search/issues?q=repo:bitcoin/bitcoin+<keywords>&per_page=20` and the same against `repo:bitcoin-core/secp256k1`, with keywords like `post-quantum`, `PQC`, `quantum`; the unauthenticated search quota is low, so spread these out
+     - Bitcoin Optech's weekly digests, which summarise the week's notable Core PRs and list discussions: `https://bitcoinops.org/en/newsletters/`
 3. When a search result points to a primary source (an agency page, a vendor blog, a paper), fetch that page and read it before reporting the claim.
 4. Compare what you found with the "Reported" list in the state file. Drop anything already there.
 
