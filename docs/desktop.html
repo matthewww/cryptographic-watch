@@ -127,16 +127,39 @@
   .item p { margin: 0; font-size: 13px; color: var(--ink-2); }
   .item .src { font-size: 12px; margin-top: 4px; }
   footer { color: var(--ink-2); font-size: 13px; padding: 16px 0 48px; }
+
+  .grp { display: inline-flex; gap: 6px; align-items: center; }
+  .grp .lbl { font-size: 13px; color: var(--ink-2); }
+  .chip { flex: none; display: inline-flex; gap: 6px; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--ring); font-size: 13px; color: var(--ink-2); }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); opacity: .35; }
+  .chip[aria-pressed="true"] { color: var(--ink); border-color: rgba(255,255,255,.32); }
+  .chip[aria-pressed="true"] i { opacity: 1; }
+  .fnd { display: inline-flex; gap: 6px; align-items: center; vertical-align: 3px; margin-left: 10px; border-radius: 999px;
+    border: 1px solid var(--ring); background: var(--surface); padding: 3px 10px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .fnd i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); }
+  .fnd.yes { color: var(--ink); }
+  .fnd.yes i { background: var(--bitcoin); }
+  .about { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--ink-2);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 14px; max-width: 420px; padding: 18px 20px; }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  dialog h2 { font-size: 17px; margin: 0 0 10px; }
+  dialog p { font-size: 14px; line-height: 1.5; color: #c9c9c9; margin: 0 0 10px; }
+  dialog a { color: inherit; }
+  .dlgclose { display: block; width: 100%; min-height: 40px; margin-top: 4px; border-radius: 12px; background: var(--page);
+    border: 1px solid var(--ring); font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>Cryptographic Watch</h1>
-  <p>Every event at its real date, over Bitcoin's price or the length of task AI models can complete. Scroll the chart to zoom, drag to pan, or pick a range. The list below dims whatever is outside the chart.</p>
+  <h1>Cryptographic Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
+  <p>Every event at its real date, over Bitcoin's price. Scroll the chart to zoom, drag to pan, pick a range, or hit Today. The list below dims whatever is outside the chart or filtered out. <button class="about" id="about">About</button></p>
 </div>
 
 <div class="lens"><div class="wrap">
   <div class="bar" id="bar">
+    <span class="grp" id="showgrp"><span class="lbl">Show</span><span class="pillgrp" id="showPills"></span></span>
     <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="">None</option></select></label>
     <label>Marks <span class="pillgrp" id="stylePills"></span></label>
     <span class="count" id="count"></span>
@@ -150,11 +173,20 @@
   <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show, on a log scale that refits to the range in view. <a href="index.html">Mobile view ↗</a></footer>
 </div>
 
+<dialog id="aboutDlg">
+  <h2>About Cryptographic Watch</h2>
+  <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
+  <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. The chart backdrop is Bitcoin's daily 00:00 UTC price.</p>
+  <p><a href="index.html">Mobile view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
+  <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
+<script src="status.js"></script>
 <script src="events.js"></script>
 <script src="btc.js"></script>
 <script>
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DAY = 864e5, ms = s => +new Date(s);
+  const DAY = 864e5, ms = s => +new Date(s), REALNOW = Date.now();
   const FULL = [ms('1993-01-01'), ms('2028-06-01')];
   const RANGES = [
     ['33 years', FULL],
@@ -239,7 +271,7 @@
     const li = document.createElement('li');
     li.className = `item ${e.cat}${e.future ? ' future' : ''}`; li.tabIndex = 0;
     li.innerHTML = `${mark(e.sentiment, SIZE[e.impact])}<div>
-      <div class="meta"><time>${esc(e.label)}</time><span>${esc(CATS[e.cat])}</span><span>${SENT[e.sentiment]}</span>
+      <div class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${esc(CATS[e.cat])}</span><span>${SENT[e.sentiment]}</span>
         ${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</div>
       <h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>
       ${e.src ? `<div class="src"><a href="${esc(e.src.url)}" target="_blank" rel="noopener">${esc(e.src.name)}</a></div>` : ''}</div>`;
@@ -316,7 +348,7 @@
       const px = sx(t); if (px < 30 || px > W - 30) continue;
       btc.insertAdjacentHTML('beforebegin', `<div class="grid" style="left:${px}px"></div><div class="tlabel" style="left:${px}px">${label}</div>`);
     }
-    const tx = sx(ms(TODAY));
+    const tx = sx(REALNOW);
     document.getElementById('today').style.left = tx + 'px';
     document.getElementById('fz').style.left = Math.max(0, tx) + 'px';
     drawBtc(W, sx);
@@ -325,7 +357,8 @@
     const rows = { ai: [], research: [], policy: [], bitcoin: [] }, P = [];
     let visible = 0;
     EVENTS.forEach((e, i) => {
-      const px = sx(ms(e.iso)), off = px < 8 || px > W - 8;
+      const filtered = !(cats.has(e.cat) && (!majorOnly || (e.key || e.impact === 3)) && (!latestOnly || added.has(e.iso)));
+      const px = sx(ms(e.iso)), off = filtered || px < 8 || px > W - 8;
       pts[i].classList.toggle('off', off); items[i].classList.toggle('out', off);
       pts[i].classList.remove('railhidden');
       if (off) { pts[i].style.left = (px < 8 ? -30 : W + 30) + 'px'; P[i] = null; return; }
@@ -489,8 +522,36 @@
   RANGES.forEach(([name, d]) => {
     const b = document.createElement('button'); b.className = 'pill range'; b.textContent = name;
     b.onclick = () => setDomain(...d);
-    bar.insertBefore(b, bar.querySelector('label'));
+    bar.insertBefore(b, document.getElementById('showgrp'));
   });
+  const tb = document.createElement('button');
+  tb.className = 'pill'; tb.textContent = 'Today'; tb.title = 'Zoom to now and open the newest event';
+  tb.onclick = () => {
+    setDomain(REALNOW - 4 * DAY, REALNOW + 4 * DAY);
+    const latest = EVENTS.map((e, i) => i).filter(i => !EVENTS[i].future && ms(EVENTS[i].iso) <= REALNOW)
+      .sort((a, b) => ms(EVENTS[b].iso) - ms(EVENTS[a].iso))[0];
+    if (latest !== undefined) select(latest, 'key');
+  };
+  bar.insertBefore(tb, document.getElementById('showgrp'));
+
+  // Filters: lanes, majors, latest adds — the same contract as the mobile feed.
+  const cats = new Set(Object.keys(CATS));
+  let majorOnly = false, latestOnly = false;
+  const added = new Set((window.STATUS || {}).added || []);
+  const showPills = document.getElementById('showPills');
+  for (const c of Object.keys(CATS)) {
+    const b = document.createElement('button');
+    b.className = `chip ${c}`; b.innerHTML = `<i></i>${CATS[c].split(' ')[0]}`; b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => { cats.has(c) ? cats.delete(c) : cats.add(c); b.setAttribute('aria-pressed', String(cats.has(c))); layout(); };
+    showPills.append(b);
+  }
+  const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
+  mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); layout(); };
+  showPills.append(mj);
+  const la = document.createElement('button'); la.className = 'chip'; la.textContent = 'Latest adds';
+  la.title = 'Only what the last watch run added'; la.setAttribute('aria-pressed', 'false');
+  la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); layout(); };
+  showPills.append(la);
   document.getElementById('backdrop').onchange = layout;
 
   // Chart and list stay in step: picking in one highlights the other.
@@ -615,6 +676,19 @@
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="index.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', 'mobile'); } catch { } });
+  const S = window.STATUS || {};
+  if (S.findingsReleased) {
+    document.getElementById('fnd').classList.add('yes');
+    document.getElementById('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
+  } else {
+    document.getElementById('fndTxt').textContent = 'Findings pending';
+    document.getElementById('fnd').title = S.note || 'technical findings not published yet';
+  }
+  document.getElementById('fnd').onclick = () => {
+    const i = EVENTS.findIndex(e => /finding|write-up|technical report|lattice research/i.test(e.title + ' ' + e.text));
+    if (i >= 0) select(i, 'key'); else items[0]?.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.getElementById('about').onclick = () => document.getElementById('aboutDlg').showModal();
   layout();
   // The watch publishes new data several times a day; notice and reload when it does.
   setInterval(async () => {
