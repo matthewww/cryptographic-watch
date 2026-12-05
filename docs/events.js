@@ -1394,7 +1394,7 @@ window.EVENTS = [
   "era": "The week of 30 November 2026",
   "flag": "draft",
   "title": "Bitcoin Core draft PR for PQSB locks",
-  "text": "A draft pull request adds wallet support for PQSB-segwit locks, the hash-based, forkless quantum-resistant spend Espresso Systems demonstrated on mainnet. Experimental and unaudited; no consensus change.",
+  "text": "A draft pull request opened by Fabian Jahr adds wallet support for PQSB-segwit locks, the hash-based, forkless quantum-resistant spend Espresso Systems demonstrated on mainnet. Experimental and unaudited; no consensus change.",
   "src": {
    "url": "https://github.com/bitcoin/bitcoin/pull/37113",
    "name": "Bitcoin Core PR #37113"
