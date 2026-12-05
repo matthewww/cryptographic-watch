@@ -11,7 +11,7 @@ permissions:
 concurrency: situation-watch
 
 env:
-  MODEL: glm-4.7-flash # free on Z.AI's standard API; reasoning + tools, 202K ctx. Fallback: baidu/ernie-5.5-flash-preview:free on OpenRouter.
+  MODEL: glm-5.3-flash # on the OpenCode Go plan: reliable serving, 0-day retention, huge allowance at this volume
 
 jobs:
   watch:
@@ -24,15 +24,35 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check for developments
+      - name: Check the Go allowance
+        id: cap
         env:
-          # Claude Code talks to Z.AI's Anthropic-compatible endpoint.
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          USAGE_CAP: '80' # skip the run when rolling or weekly usage exceeds this percent of the allowance
+        run: |
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          u=$(curl -fsS https://opencode.ai/inference/go/v1/usage -H "Authorization: Bearer $OPENCODE_API_KEY" || true)
+          if [ -z "$u" ]; then echo "::warning::Could not read Go usage; proceeding"; exit 0; fi
+          echo "$u"
+          for m in rolling weekly; do
+            pct=$(echo "$u" | jq -r ".usage.$m.percent // 0")
+            if [ "$pct" -gt "$USAGE_CAP" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::Go $m allowance at ${pct}% (cap $USAGE_CAP%) — skipping this run"
+            fi
+          done
+
+      - name: Check for developments
+        if: steps.cap.outputs.skip != 'true'
+        env:
+          # Claude Code talks to OpenCode Go's Anthropic-compatible endpoint. Go recognizes
+          # Claude Code's own session header, so no extra configuration is needed.
           ANTHROPIC_API_KEY: '' # must be blank so AUTH_TOKEN below is used instead
-          ANTHROPIC_AUTH_TOKEN: ${{ secrets.Z_API_KEY }}
-          ANTHROPIC_BASE_URL: https://api.z.ai/api/anthropic
-          # Background tasks (summarising titles etc.) also go to Z.AI.
-          ANTHROPIC_SMALL_FAST_MODEL: glm-4.7-flash
-          ANTHROPIC_DEFAULT_HAIKU_MODEL: glm-4.7-flash
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.OPENCODE_API_KEY }}
+          ANTHROPIC_BASE_URL: https://opencode.ai/inference/go/anthropic
+          # Background tasks (summarising titles etc.) also draw on the same Go allowance.
+          ANTHROPIC_SMALL_FAST_MODEL: glm-5.3-flash
+          ANTHROPIC_DEFAULT_HAIKU_MODEL: glm-5.3-flash
         run: |
           rm -f watch/notify.md
           {
@@ -46,7 +66,7 @@ jobs:
           # arXiv, NVD), because Claude Code's built-in WebSearch is ignored by non-Claude models.
           # --verbose streams each turn to the log, so a slow run is visible instead of silent.
           # Edit(path) rules cover Write as well, per Claude Code's own warning.
-          # Two attempts: the free tier occasionally answers 529 overloaded.
+          # Two attempts: gateways occasionally answer transient errors.
           attempt_ok=1
           for attempt in 1 2; do
             rm -f watch/notify.md
@@ -56,11 +76,12 @@ jobs:
               attempt_ok=0
               break
             fi
-            [ "$attempt" = 1 ] && { echo "::warning::Check attempt failed (often a transient Z.AI overload); retrying after a pause"; sleep 90; }
+            [ "$attempt" = 1 ] && { echo "::warning::Check attempt failed (often transient); retrying after a pause"; sleep 90; }
           done
           exit $attempt_ok
 
       - name: Save state
+        if: steps.cap.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -68,7 +89,7 @@ jobs:
           git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git push; }
 
       - name: Notify
-        if: hashFiles('watch/notify.md') != ''
+        if: steps.cap.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
         run: |
