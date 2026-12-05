@@ -273,8 +273,6 @@
     mini.innerHTML = svg;
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k !== undefined && +x.dataset.k === cur)));
   }
-  $('bd').onclick = () => { bdKey = { btc: 'off', off: 'btc' }[bdKey]; renderStrip(); sync(); };
-  $('bd').onpointerdown = e => e.stopPropagation();   // a tap on the pill is not a scrub
 
   // The feed drives the strip: the first row under the sticky headers sets the period, the playhead and the readout.
   const headerBottom = () => $('chips').parentElement.getBoundingClientRect().bottom + 34;
