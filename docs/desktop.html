@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <script>
-  // The desktop twin of the feed-first page: redirect small touch devices to it, and honour
-  // a manual view switch either way.
+  // The desktop twin of the feed-first page: redirect small touch devices to it. A manual
+  // view switch wins — for 12 hours.
   (() => {
     let override = null;
-    try { override = localStorage.getItem('view-override'); } catch { }
+    try {
+      const raw = JSON.parse(localStorage.getItem('view-override') || 'null');
+      if (raw && typeof raw.v === 'string' && Date.now() - raw.t < 12 * 3600 * 1000) override = raw.v;
+      else localStorage.removeItem('view-override');
+    } catch { }
     const want = override || (matchMedia('(min-width: 761px)').matches &&
       matchMedia('(hover: hover) and (pointer: fine)').matches ? 'desktop' : 'mobile');
     if (want !== 'desktop') location.replace('index.html');
@@ -675,7 +679,7 @@
   addEventListener('resize', layout);
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="index.html"]'))
-    a.addEventListener('click', () => { try { localStorage.setItem('view-override', 'mobile'); } catch { } });
+    a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'mobile', t: Date.now() })); } catch { } });
   const S = window.STATUS || {};
   if (S.findingsReleased) {
     document.getElementById('fnd').classList.add('yes');
