@@ -1,5 +1,5 @@
 window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
-window.TODAY = "2026-12-04T19:45";
+window.TODAY = "2026-12-05T13:30";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -1149,6 +1149,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03T15:30",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "UK cyber agency: the discovery is new and valid",
+  "text": "The NCSC's chief technology officer says a discovery shared by a US partner is new, valid and affects algorithms in use, and is \"not in the same ballpark\" as Anthropic's lattice papers. He names no algorithm. The NCSC keeps its migration timetable.",
+  "src": {
+   "url": "https://therecord.media/uk-cryptography-cyber-encryption",
+   "name": "The Record"
+  }
+ },
+ {
   "iso": "2026-12-03T18:00",
   "label": "Thu 3 Dec",
   "cat": "bitcoin",
@@ -1200,6 +1217,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-04T10:00",
+  "label": "Fri 4 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Edge follows Chrome on P-256",
+  "text": "Microsoft says Edge and WebView2 will stop trusting certificate chains with a P-256 CA key from 15 March 2027, and that it is working towards Merkle Tree Certificates in early 2027.",
+  "src": {
+   "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+   "name": "Microsoft Edge Blog"
+  }
+ },
+ {
+  "iso": "2026-12-04T12:00",
+  "label": "Fri 4 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "NIST stands by its standards and plans a faster retirement",
+  "text": "NIST says it remains confident in its post-quantum standards after reviewing Anthropic's research, and plans a more aggressive timeline for retiring quantum-vulnerable algorithms. No date yet.",
+  "src": {
+   "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/",
+   "name": "CyberScoop"
+  }
+ },
+ {
   "iso": "2026-12-04T14:00",
   "label": "Fri 4 Dec",
   "cat": "bitcoin",
@@ -1240,11 +1291,11 @@ window.EVENTS = [
   "future": false,
   "era": "The week of 30 November 2026",
   "flag": null,
-  "title": "Bitcoin falls below $42,000",
-  "text": "Bitcoin breaks $50,000, its lowest since early 2024, then slides to about $41,700 with $3.6 billion in liquidations — more than 30% below the level of 3 December. Bloomberg, CNBC, CoinDesk and the New York Times tie the slide to the encryption story.",
+  "title": "Bitcoin falls below $43,000",
+  "text": "After breaking below $50,000, Bitcoin trades as low as $42,715 on Friday evening, a level not seen since January 2024. Crypto liquidations top $2.7 billion on Thursday alone (Coinglass, via CNBC).",
   "src": {
-   "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
-   "name": "CNBC"
+   "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-plunges-below-43000-as-quantum-computing-fears-mount-235705075.html",
+   "name": "Yahoo Finance"
   }
  },
  {
@@ -1316,8 +1367,8 @@ window.EVENTS = [
   "future": true,
   "era": "Coming up",
   "flag": null,
-  "title": "Chrome distrusts P-256 CA keys",
-  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date.",
+  "title": "Chrome and Edge distrust P-256 CA keys",
+  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date, or visitors see a full-page warning.",
   "src": null
  },
  {
