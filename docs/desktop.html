@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  // The desktop twin of the feed-first page: redirect small touch devices to it, and honour
+  // a manual view switch either way.
+  (() => {
+    let override = null;
+    try { override = localStorage.getItem('view-override'); } catch { }
+    const want = override || (matchMedia('(min-width: 761px)').matches &&
+      matchMedia('(hover: hover) and (pointer: fine)').matches ? 'desktop' : 'mobile');
+    if (want !== 'desktop') location.replace('index.html');
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cryptographic Watch — desktop</title>
@@ -601,6 +612,9 @@
     if (e.key === 'ArrowLeft') { select(current - 1, 'key'); e.preventDefault(); }
   });
   addEventListener('resize', layout);
+  // Remember a manual view switch so the auto-redirect does not fight it.
+  for (const a of document.querySelectorAll('a[href="index.html"]'))
+    a.addEventListener('click', () => { try { localStorage.setItem('view-override', 'mobile'); } catch { } });
   layout();
   requestAnimationFrame(frame);
 </script>

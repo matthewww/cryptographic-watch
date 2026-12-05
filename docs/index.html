@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  // Show the layout that fits: the feed-first page on phones and touch devices, the desktop
+  // chart on big fine-pointer screens. A manual view switch stores an override that wins.
+  (() => {
+    let override = null;
+    try { override = localStorage.getItem('view-override'); } catch { }
+    const want = override || (matchMedia('(min-width: 761px)').matches &&
+      matchMedia('(hover: hover) and (pointer: fine)').matches ? 'desktop' : 'mobile');
+    if (want !== 'mobile') location.replace('desktop.html');
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
@@ -334,6 +345,9 @@
     if (r) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  // Remember a manual view switch so the auto-redirect does not fight it.
+  for (const a of document.querySelectorAll('a[href="desktop.html"]'))
+    a.addEventListener('click', () => { try { localStorage.setItem('view-override', 'desktop'); } catch { } });
   $('about').onclick = () => $('aboutDlg').showModal();
 
   // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
