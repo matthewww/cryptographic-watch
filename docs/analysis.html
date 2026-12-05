@@ -84,7 +84,7 @@
   <a class="back" href="index.html">&larr; Timeline</a>
 
   <h1>What the warnings add up to</h1>
-  <p class="dek">Many people have said one piece each. This reads the pieces together to infer what Anthropic and OpenAI are not telling us.</p>
+  <p class="dek">Many people have said one piece each. Read them side by side and they point to what Anthropic and OpenAI are holding back.</p>
   <p class="updated" id="updated">Updated 5 December 2026</p>
 
   <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency, vendor or lab has named the algorithm or the curve. The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
@@ -102,7 +102,7 @@
     </li>
     <li>
       <div class="h"><span class="n">3</span><span class="ttl">Prince's "siloed" briefing</span></div>
-      <p>Cloudflare's Matthew Prince says to assume RSA <em>and</em> elliptic curves are affected, and that "there are things worse" than an RSA-2048 crack. This does not cleanly fit thread 2. Either caution, or he was told something broader. It cannot be resolved from public material.</p>
+      <p>Cloudflare's Matthew Prince says to assume RSA <em>and</em> elliptic curves are affected, and that "there are things worse" than an RSA-2048 crack. This sits awkwardly against thread 2. Either caution, or he was told something broader. Public material does not settle it.</p>
     </li>
   </ol>
 
@@ -129,12 +129,12 @@
       <p>Mozilla states classical. "AI found it" plus "the maths has always existed" means a latent technique, not new hardware, and not the lattice work.</p>
     </div>
     <div class="card">
-      <div class="top"><span class="claim">It weakens rather than instantly breaks</span><span class="cf med">Medium-high</span></div>
+      <div class="top"><span class="claim">It weakens the curves, it does not break them yet</span><span class="cf med">Medium-high</span></div>
       <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-month deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive.</p>
     </div>
     <div class="card">
       <div class="top"><span class="claim">The real reason for the secrecy is that it is rediscoverable</span><span class="cf med">Medium-high</span></div>
-      <p>Two labs' models found it <strong>separately</strong>. That convergence is the tell: the method is within reach of any frontier model pointed at the problem, so an adversary with comparable models can derive it too. That explains not publishing methods, restricting access, and adding model safeguards. They are not guarding a trick nobody else can find. They are buying time against one that is findable, which is a much shorter clock.</p>
+      <p>Two labs' models found it <strong>separately</strong>. That convergence is the tell: the method is within reach of any frontier model pointed at the problem, so an adversary with comparable models can derive it too. That explains not publishing methods, restricting access, and adding model safeguards. They are not guarding a trick nobody else can find; they are buying time against one that is, and that clock runs short.</p>
     </div>
     <div class="card">
       <div class="top"><span class="claim">RSA is probably not the primary target</span><span class="cf med">Medium</span></div>
@@ -144,21 +144,21 @@
 
   <h2>What stays dark</h2>
   <ul class="dark">
-    <li><b>The magnitude.</b> How many bits of security are lost, or how large the required computation is. This is the one number that turns "accelerate, don't panic" into either "relax" or "emergency", and it is exactly what they withhold.</li>
+    <li><b>The magnitude.</b> How many bits of security are lost, or how large the required computation is. This one number turns "accelerate, don't panic" into either "relax" or "emergency", and it is the number they withhold.</li>
     <li><b>Whether X25519 and Ed25519 are hit as hard as P-256</b>, or named only by family resemblance.</li>
     <li><b>Prince's "worse than RSA-2048" and the "siloed" briefing.</b> It does not fit the rest. No conclusion should rest on it.</li>
-    <li><b>Whether a method this findable stays secret at all.</b> If the rediscoverability reading is right, the question is not whether it leaks but when, and the first-half-2027 migration dates are everyone quietly betting on that window.</li>
+    <li><b>Whether a method this findable stays secret at all.</b> If the rediscoverability reading holds, it leaks on some timeline rather than never, and the first-half-2027 migration dates are the industry's bet on that window.</li>
   </ul>
 
   <div class="bottom">
     <h2>Bottom line</h2>
-    <p>Read through the actions rather than the words, and the most likely hidden fact is this: a frontier AI model found a new classical attack that meaningfully weakens 256-bit elliptic curves, reproducibly enough that two labs hit it independently, serious enough to retire P-256 on a 15-month clock, but short of a push-button break today.</p>
-    <p>The thing they are most careful not to say is not the curve. It is that the method is cheap to rediscover, which is why the response is secrecy plus speed rather than a published CVE.</p>
+    <p>Read through the actions rather than the words, and the most likely hidden fact is this: a frontier AI model found a new classical attack that weakens 256-bit elliptic curves, repeatable enough that two labs hit it independently, serious enough to retire P-256 on a 15-month clock, but short of a push-button break today.</p>
+    <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE.</p>
     <p class="turn">The single signal that would flip this: any credible sign that RSA, not ECC, is the real target. At that point Prince's comments move from outlier to signal.</p>
   </div>
 
   <footer>
-    A standing reading of the <a href="index.html">timeline</a>, updated as the picture firms up. Inference is labelled by confidence, not presented as fact. Sources are named inline and linked from the events they summarise.
+    A standing reading of the <a href="index.html">timeline</a>, updated as the picture firms up. Each inference carries a confidence label, not the authority of fact. Sources sit inline, linked from the events they summarise.
   </footer>
 </div>
 </body>
