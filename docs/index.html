@@ -464,6 +464,14 @@
   });
 
   applyFilters();
+  // The watch publishes new data several times a day; notice and reload when it does.
+  setInterval(async () => {
+    try {
+      const t = await (await fetch('events.js', { cache: 'no-store' })).text();
+      const m = t.match(/TODAY = "([^"]+)"/);
+      if (m && m[1] !== TODAY) location.reload();
+    } catch { }
+  }, 120000);
 </script>
 </body>
 </html>
