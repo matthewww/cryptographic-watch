@@ -32,7 +32,7 @@ jobs:
             echo "::error::NTFY_URL secret is not set"
             exit 1
           fi
-          curl -fsS \
+          curl -fsS -o /dev/null \
             -H "Title: $TITLE" \
             -H "Priority: $PRIORITY" \
             -H "Markdown: yes" \
