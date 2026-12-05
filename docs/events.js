@@ -945,6 +945,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-11-30T10:57",
+  "label": "Mon 30 Nov",
+  "cat": "research",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Kobeissi confirms the result and urges publication",
+  "text": "Applied cryptographer Nadim Kobeissi says he has obtained the cryptanalytic result Anthropic plans to publish, calls it very significant, rules out RSA and says it does not affect Bitcoin or Ethereum as deployed — and urges publication within 24 hours.",
+  "src": {
+   "url": "https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079",
+   "name": "The Block"
+  }
+ },
+ {
   "iso": "2026-11-30T12:00",
   "label": "Mon 30 Nov to Tue 1 Dec",
   "cat": "ai",
