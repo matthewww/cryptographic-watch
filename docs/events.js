@@ -1098,6 +1098,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03T12:30",
+  "label": "Thu 3 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "hearsay",
+  "title": "Schneier: a reliable source says P-256 was broken",
+  "text": "Bruce Schneier writes that the NSA guidance implies a break to elliptic curve systems, and in a later edit reports being told by a reliable source that ECC P-256 was broken. He calls it real and important but the details are unknown.",
+  "src": {
+   "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+   "name": "Schneier on Security"
+  }
+ },
+ {
   "iso": "2026-12-03T14:00",
   "label": "Thu 3 Dec",
   "cat": "policy",
@@ -1112,6 +1129,23 @@ window.EVENTS = [
   "src": {
    "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
    "name": "Mozilla"
+  }
+ },
+ {
+  "iso": "2026-12-03T15:00",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Germany's BSI follows the warning",
+  "text": "Germany's federal cybersecurity agency urges a rapid shift to quantum-safe encryption and approves hybrid TLS 1.3 key exchange, the first major non-US agency to respond to the US warning.",
+  "src": {
+   "url": "https://the-decoder.com/germanys-bsi-joins-us-agencies-in-pushing-post-quantum-encryption-and-approves-hybrid-tls-1-3-key-exchanges/",
+   "name": "The Decoder"
   }
  },
  {
@@ -1163,6 +1197,54 @@ window.EVENTS = [
   "src": {
    "url": "https://99bitcoins.com/news/bitcoin-realized-price-nsa-quantum",
    "name": "99bitcoins"
+  }
+ },
+ {
+  "iso": "2026-12-04T14:00",
+  "label": "Fri 4 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Bitcoin Security Consortium: no known attack on secp256k1",
+  "text": "The BlackRock, Coinbase and Strategy-backed group says no public research shows a practical attack on Bitcoin's curve, and urges the US government to share its findings under responsible disclosure.",
+  "src": {
+   "url": "https://blockonomi.com/bitcoin-security-consortium-responds-to-nsa-post-quantum-cryptography-guidance/",
+   "name": "Blockonomi"
+  }
+ },
+ {
+  "iso": "2026-12-04T14:30",
+  "label": "Fri 4 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Hyperliquid makes post-quantum a top priority",
+  "text": "The decentralised exchange says a post-quantum cryptography transition is a top priority and plans a technical proposal in the first quarter of 2027.",
+  "src": null
+ },
+ {
+  "iso": "2026-12-05T01:00",
+  "label": "Fri 4 to Sat 5 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Bitcoin falls below $42,000",
+  "text": "Bitcoin breaks $50,000, its lowest since early 2024, then slides to about $41,700 with $3.6 billion in liquidations — more than 30% below the level of 3 December. Bloomberg, CNBC, CoinDesk and the New York Times tie the slide to the encryption story.",
+  "src": {
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+   "name": "CNBC"
   }
  },
  {
@@ -1218,8 +1300,11 @@ window.EVENTS = [
   "era": "Coming up",
   "flag": null,
   "title": "First Merkle Tree Certificates",
-  "text": "Cloudflare and Chrome expect the first post-quantum web certificates in this format.",
-  "src": null
+  "text": "Let's Encrypt aims to make Merkle Tree Certificates generally available in early February 2027, having accelerated the work after the NSA warning. Cloudflare and Chrome expect the first post-quantum web certificates in this format.",
+  "src": {
+   "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
+   "name": "Let's Encrypt"
+  }
  },
  {
   "iso": "2027-03-15",
