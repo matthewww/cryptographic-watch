@@ -2,7 +2,7 @@
 
 A scheduled GitHub Action that checks for developments in the December 2026 encryption warning story and sends new ones to ntfy.
 
-Each run, Claude Code — routed through Z.AI's free tier to GLM-4.7-Flash — searches the news, compares what it finds with `watch/state.md`, writes `watch/notify.md` if anything material is new, and commits the updated state.
+Each run, Claude Code — routed through Z.AI's free tier to GLM-4.7-Flash — searches the news via keyless endpoints, compares what it finds with `watch/state.md`, writes `watch/notify.md` if anything material is new, adds the findings as events to `docs/events.js` (so the timeline updates itself), and commits both back.
 
 ## Setup
 

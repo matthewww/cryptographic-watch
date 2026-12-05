@@ -55,4 +55,15 @@ Then update `watch/state.md` in both cases:
 - update "Story so far" and "Open questions" where a fact changed
 - keep the file under 150 lines by merging the oldest "Reported" entries into "Story so far"
 
-Touch no file outside `watch/`.
+## Timeline
+
+Then update `docs/events.js` so the findings appear on the site:
+- it holds `window.EVENTS`, one JSON object per event. Read it first; add an object for each newly confirmed item, never for commentary or re-reporting.
+- fields, in the order the neighbours use: `iso` (`YYYY-MM-DD`), `label`, `cat`, `key`, `sentiment`, `impact`, `future` (`false` unless the date is ahead), `era`, `flag` (`null` unless the entry carries one), `title`, `text`, `src` (best primary source with `url` and `name`, or `null`).
+- `cat` is one of `ai`, `research`, `policy`, `bitcoin`; `sentiment` is `threat`, `defence` or `neutral`; `impact` 1–3; `key` only for pivotal events.
+- `era` follows the date: `Foundations, 1994 to 2021`, `The standards arrive, 2022 to 2025`, `Build-up, 2026`, `The week of 30 November 2026` for 30 November to 6 December 2026, `Coming up` for future dates.
+- `label` copies the style of nearby entries: a bare year for old items, `Mon YYYY` or `Mon DD` for recent ones.
+- insert chronologically among the dated events, before the first `future: true` entry.
+- the file must stay valid JavaScript — a broken `events.js` breaks the whole page. Read it back after writing.
+
+Touch no file outside `watch/` and `docs/events.js`.

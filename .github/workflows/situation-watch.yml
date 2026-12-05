@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # commits watch/state.md back so the next run knows what was reported
+  contents: write # commits watch/state.md and docs/events.js back so the next run knows what was reported
 
 concurrency: situation-watch
 
@@ -40,19 +40,42 @@ jobs:
             echo
             echo "Current time: $(date -u '+%A %d %B %Y %H:%M UTC')"
           } > "$RUNNER_TEMP/prompt.txt"
-          # No Bash tool and writes limited to watch/, so fetched web content cannot run commands or reach the key.
-          # Search happens through keyless endpoints in watch/prompt.md (Google News RSS, HN Algolia, arXiv), because
-          # Claude Code's built-in WebSearch is silently ignored by non-Claude models.
+          # No Bash tool and writes limited to watch/ and docs/events.js, so fetched web content
+          # cannot run commands or reach the key.
+          # Search happens through keyless endpoints in watch/prompt.md (Google News RSS, HN Algolia,
+          # arXiv, NVD), because Claude Code's built-in WebSearch is ignored by non-Claude models.
           # --verbose streams each turn to the log, so a slow run is visible instead of silent.
-          npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
-            --model "$MODEL" --max-turns 40 --verbose \
-            --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Write(watch/**)"
+          # Edit(path) rules cover Write as well, per Claude Code's own warning.
+          # Two attempts: the free tier occasionally answers 529 overloaded.
+          attempt_ok=1
+          for attempt in 1 2; do
+            rm -f watch/notify.md
+            if npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
+              --model "$MODEL" --max-turns 40 --verbose \
+              --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)"; then
+              attempt_ok=0
+              break
+            fi
+            [ "$attempt" = 1 ] && { echo "::warning::Check attempt failed (often a transient Z.AI overload); retrying after a pause"; sleep 90; }
+          done
+          exit $attempt_ok
+
+      - name: Save state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/state.md docs/events.js
+          git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git push; }
 
       - name: Notify
         if: hashFiles('watch/notify.md') != ''
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
         run: |
+          if [ -z "$NTFY_URL" ]; then
+            echo "::warning::NTFY_URL secret is not set — notification skipped, but state and timeline are already saved"
+            exit 0
+          fi
           priority=default
           head -n1 watch/notify.md | grep -q '^URGENT' && priority=urgent
           curl -fsS \
@@ -61,10 +84,3 @@ jobs:
             -H "Markdown: yes" \
             --data-binary @watch/notify.md \
             "$NTFY_URL"
-
-      - name: Save state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add watch/state.md
-          git diff --cached --quiet || { git commit -m "Update watch state"; git push; }
