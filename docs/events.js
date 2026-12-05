@@ -1,5 +1,5 @@
 window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
-window.TODAY = "2026-12-05T16:10";
+window.TODAY = "2026-12-05T18:06";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -1432,6 +1432,23 @@ window.EVENTS = [
   "src": {
    "url": "https://github.com/bitcoin/bitcoin/pull/37113",
    "name": "Bitcoin Core PR #37113"
+  }
+ },
+ {
+  "iso": "2026-12-05T17:20",
+  "label": "Sat 5 Dec",
+  "cat": "ai",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "methods withheld",
+  "title": "Anthropic and OpenAI confirm the discoveries",
+  "text": "A joint statement says researchers at both labs, while testing unreleased models, separately found weaknesses in \"some of the cryptography that protects the internet\". The weaknesses are in the underlying mathematics, have always existed, and are not an immediate threat to the public. The labs say the findings do not affect NIST's post-quantum standards, are unrelated to Anthropic's lattice papers, and were reported promptly to the US government, which referenced them in its 2 December announcement. Methods and discovery timelines will not be published, and both labs pull their own migration to the first half of 2027.",
+  "src": {
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "name": "Anthropic and OpenAI"
   }
  },
  {
