@@ -35,6 +35,7 @@
   
   .top { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
   .top h1 { font-size: 24px; line-height: 1.2; margin: 0; }
+  .top .upd { color: var(--ink-2); font-size: 13px; margin: 3px 0 0; }
   .top p { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
   
   .pill { background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
@@ -159,6 +160,7 @@
 <body>
 <div class="top">
   <h1>Cryptographic Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
+  <p class="upd" id="upd"></p>
   <p>Every event at its real date, over Bitcoin's price. Scroll the chart to zoom, drag to pan, pick a range, or hit Today. The list below dims whatever is outside the chart or filtered out. <button class="about" id="about">About</button></p>
 </div>
 
@@ -682,6 +684,8 @@
   for (const a of document.querySelectorAll('a[href="index.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'mobile', t: Date.now() })); } catch { } });
   const S = window.STATUS || {};
+  $('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
+    .toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
   if (S.findingsReleased) {
     document.getElementById('fnd').classList.add('yes');
     document.getElementById('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
