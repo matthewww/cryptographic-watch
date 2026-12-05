@@ -88,7 +88,8 @@
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; border-radius: 10px; background: var(--page); }
   .seg button { height: 40px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
   .seg button[aria-pressed="true"] { background: #3a3a3a; color: var(--ink); font-weight: 600; }
-  .strip { position: relative; height: 72px; margin-top: 8px; border-radius: 10px; background: var(--page); overflow: hidden; touch-action: none; }
+  .strip { position: relative; height: 72px; margin-top: 8px; border-radius: 10px; background: var(--page); overflow: hidden; touch-action: none;
+    transition: height .4s cubic-bezier(.2, .7, .2, 1); }
   .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .strip .area { fill: var(--ink); opacity: .08; }
   .strip .line { fill: none; stroke: var(--ink); opacity: .35; stroke-width: 1.25; stroke-linejoin: round; }
@@ -102,10 +103,20 @@
   .strip.live .play { transition: none; }
   .read { position: absolute; left: 8px; top: 4px; right: 96px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     pointer-events: none; text-shadow: 0 0 4px var(--page), 0 0 4px var(--page); font-variant-numeric: tabular-nums; }
-  .bd { position: absolute; right: 4px; top: 3px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--ring);
+  .bd { position: absolute; right: 40px; top: 3px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--ring);
     background: rgba(25,25,25,.9); font-size: 11.5px; color: var(--ink-2); }
   .bd::after { content: ""; position: absolute; inset: -10px -6px; }   /* 44px tap target around a small pill */
-  @media (prefers-reduced-motion: reduce) { .play, .row .chev { transition: none; } }
+  .exp { position: absolute; top: 4px; right: 5px; width: 27px; height: 27px; border-radius: 999px; border: 1px solid var(--ring);
+    background: rgba(25,25,25,.92); color: var(--ink-2); display: grid; place-items: center; z-index: 3; }
+  .exp::before { content: ""; position: absolute; inset: -9px; border-radius: 999px; }   /* tap target */
+  .exp::after { content: ""; width: 9px; height: 9px; border-left: 2px solid currentColor; border-top: 2px solid currentColor;
+    transform: rotate(45deg) translate(1px, 1px); transition: transform .3s; }
+  .dock.expanded .exp::after { transform: rotate(-135deg) translate(1px, 1px); }
+  .dock.expanded .strip { height: 320px; }
+  #aurora { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .dock.expanded #aurora { display: block; }
+  .dock.expanded #mini, .dock.expanded .play { display: none; }
+  @media (prefers-reduced-motion: reduce) { .play, .row .chev, .strip { transition: none; } }
 </style>
 </head>
 <body>
@@ -123,15 +134,17 @@
 <nav class="chips" aria-label="Filter events"><div id="chips"></div></nav>
 <main id="feed"></main>
 <p class="empty" id="empty" hidden>No events match these filters.</p>
-<p class="foot">Prototype. The strip at the bottom follows the feed: drag it to move through time, or tap a period to jump. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. SWE-bench Verified is the best published score to date.</p>
+<p class="foot">Prototype. The strip at the bottom follows the feed: drag it to move through time, tap a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. SWE-bench Verified is the best published score to date.</p>
 
 <div class="dock">
   <div class="seg" id="seg" role="group" aria-label="Jump to period"></div>
   <div class="strip" id="strip">
     <svg id="mini" aria-hidden="true"></svg>
+    <canvas id="aurora" aria-hidden="true"></canvas>
     <div class="play" id="play"></div>
     <div class="read" id="read"></div>
     <button class="bd" id="bd" aria-label="Change backdrop"></button>
+    <button class="exp" id="exp" aria-expanded="false" aria-label="Expand chart"></button>
   </div>
 </div>
 
@@ -283,7 +296,7 @@
   }
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; sync(); }); } }, { passive: true });
-  addEventListener('resize', () => { renderStrip(); sync(); });
+  addEventListener('resize', () => { renderStrip(); sync(); if (live) fitA(); });
 
   // The strip drives the feed: drag or tap to move to the nearest event in this period.
   function scrub(e) {
@@ -304,6 +317,119 @@
     const r = go === 'next' ? rows.find(r => r.e === next) : rows.find(r => r.e.cat === 'bitcoin' && !r.e.future);
     if (r && !r.el.hidden) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   };
+
+  // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
+  const dock = document.querySelector('.dock'), aurora = $('aurora'), actx = aurora.getContext('2d');
+  const ACOL = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136' };
+  const LANEY = { ai: .24, research: .47, policy: .70, bitcoin: .92 };
+  let live = false, raf = 0, born = 0, ripples = [];
+  function fitA() {
+    const d = devicePixelRatio || 1;
+    aurora.width = strip.clientWidth * d; aurora.height = strip.clientHeight * d;
+    actx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function placedA() {   // visible events of the current period, stacked into rows per lane
+    const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], bitcoin: [] };
+    rows.map((r, i) => i).filter(i => rows[i].k === cur && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
+      .forEach(i => {
+        const r = rows[i], x = sx(r.t), s = r.major ? 16 : 12, base = LANEY[r.e.cat] * H;
+        let row = taken[r.e.cat].findIndex(last => last <= x - s / 2 - 7);
+        if (row < 0) row = Math.min(taken[r.e.cat].length, 3);
+        taken[r.e.cat][row] = x + s / 2;
+        out.push({ r, x, y: base - row * 17, s });
+      });
+    return out;
+  }
+  function ashape(sent, r) {
+    actx.beginPath();
+    if (sent === 'threat') { actx.moveTo(0, r); actx.lineTo(-r, -r * .9); actx.lineTo(r, -r * .9); actx.closePath(); }
+    else if (sent === 'defence') { actx.moveTo(0, -r); actx.lineTo(-r, r * .9); actx.lineTo(r, r * .9); actx.closePath(); }
+    else actx.arc(0, 0, r - 1, 0, 6.2832);
+  }
+  function drawA(now) {
+    const W = strip.clientWidth, H = strip.clientHeight, [a, b] = ERAS[cur].dom, M = placedA();
+    actx.clearRect(0, 0, W, H);
+    const fade = Math.min(1, (now - born) / 450);   // the view blooms in as the dock grows
+    const bd = BACK[bdKey];
+    if (bd.data) {   // the backdrop line stays behind everything
+      const s2 = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
+      if (s2.length > 1) {
+        const tf = bd.log ? Math.log10 : v => v, vs = s2.map(p => tf(p[1]));
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; lo -= pad; hi += pad;
+        const line = s2.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 34)).toFixed(1)}`).join('');
+        actx.globalAlpha = fade;
+        actx.fillStyle = 'rgba(239,239,239,.05)';
+        actx.fill(new Path2D(line + `L${sx(s2.at(-1)[0]).toFixed(1)} ${H}L${sx(s2[0][0]).toFixed(1)} ${H}Z`));
+        actx.strokeStyle = 'rgba(239,239,239,.28)'; actx.lineWidth = 1.25;
+        actx.stroke(new Path2D(line));
+        actx.globalAlpha = 1;
+      }
+    }
+    for (const c of Object.keys(LANEY)) {   // lane guides
+      actx.globalAlpha = fade * .6;
+      actx.strokeStyle = 'rgba(239,239,239,.13)'; actx.lineWidth = 1;
+      const y = LANEY[c] * H + .5;
+      actx.beginPath(); actx.moveTo(0, y); actx.lineTo(W, y); actx.stroke();
+    }
+    if (NOW > a && NOW < b) {   // now line
+      actx.globalAlpha = fade * .5; actx.strokeStyle = 'rgba(239,239,239,.5)'; actx.setLineDash([2, 3]);
+      actx.beginPath(); actx.moveTo(sx(NOW), 18); actx.lineTo(sx(NOW), H); actx.stroke(); actx.setLineDash([]);
+    }
+    actx.globalAlpha = 1;
+    for (const m of M) {   // glowing marks, breathing softly
+      const e = m.r.e, col = ACOL[e.cat], R = (m.s / 2) * (1 + .05 * Math.sin(now / 620 + m.x * .05));
+      actx.globalCompositeOperation = 'lighter';
+      const g = actx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 3.2);
+      g.addColorStop(0, `rgba(${col},${.5 * fade})`); g.addColorStop(.4, `rgba(${col},${.16 * fade})`); g.addColorStop(1, `rgba(${col},0)`);
+      actx.fillStyle = g; actx.beginPath(); actx.arc(m.x, m.y, R * 3.2, 0, 6.2832); actx.fill();
+      actx.globalCompositeOperation = 'source-over';
+      actx.save(); actx.translate(m.x, m.y);
+      if (e.future) {
+        actx.strokeStyle = `rgba(${col},${.95 * fade})`; actx.lineWidth = 1.6;
+        actx.setLineDash([3, 3]); actx.lineDashOffset = -now / 40;
+        ashape(e.sentiment, R); actx.stroke(); actx.setLineDash([]);
+      } else {
+        actx.fillStyle = `rgba(${col},${.95 * fade})`; actx.shadowColor = `rgba(${col},.9)`; actx.shadowBlur = R * 2;
+        ashape(e.sentiment, R); actx.fill(); actx.shadowBlur = 0;
+        actx.fillStyle = `rgba(255,255,255,${.75 * fade})`;
+        actx.beginPath(); actx.arc(0, 0, Math.max(1.2, R * .32), 0, 6.2832); actx.fill();
+      }
+      actx.restore();
+      if (m.r === activeRow) {   // the event the feed is showing carries an ink ring
+        actx.strokeStyle = `rgba(239,239,239,${.85 * fade})`; actx.lineWidth = 2;
+        actx.beginPath(); actx.arc(m.x, m.y, R + 4, 0, 6.2832); actx.stroke();
+      }
+    }
+    ripples = ripples.filter(q => now - q.t0 < 900);
+    for (const q of ripples) {
+      const p = (now - q.t0) / 900;
+      actx.strokeStyle = `rgba(${q.c},${(1 - p) * .5})`; actx.lineWidth = 1.5;
+      actx.beginPath(); actx.arc(q.x, q.y, q.r * (1 + p * 2.4), 0, 6.2832); actx.stroke();
+    }
+  }
+  function loopA(now) {
+    if (!live) return;
+    if (!document.hidden) drawA(now);   // cheap battery pause when the tab is backgrounded
+    raf = requestAnimationFrame(loopA);
+  }
+  $('exp').onclick = () => {
+    live = !live;
+    dock.classList.toggle('expanded', live);
+    $('exp').setAttribute('aria-expanded', String(live));
+    if (live) { fitA(); born = performance.now(); raf = requestAnimationFrame(loopA); }
+    else { cancelAnimationFrame(raf); renderStrip(); sync(); }
+  };
+  strip.addEventListener('transitionend', e => { if (e.propertyName === 'height' && live) fitA(); });
+  aurora.addEventListener('pointerdown', e => {
+    if (!live) return;
+    const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let best = null, bd = 28;
+    for (const m of placedA()) { const d = Math.hypot(m.x - x, m.y - y); if (d < bd) { bd = d; best = m; } }
+    if (!best) return;
+    ripples.push({ x: best.x, y: best.y, c: ACOL[best.r.e.cat], r: best.s / 2 + 2, t0: performance.now() });
+    best.r.el.open = true;
+    best.r.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   applyFilters();
 </script>
