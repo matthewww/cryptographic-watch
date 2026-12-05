@@ -159,7 +159,7 @@
 <script>
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DAY = 864e5, ms = s => +new Date(s), NOW = ms(TODAY);
+  const DAY = 864e5, ms = s => +new Date(s), NOW = ms(TODAY), REALNOW = Date.now();
   const SIZE = { 1: 10, 2: 14, 3: 19 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
   const SHORT = { ai: 'AI', research: 'Research', policy: 'Policy', bitcoin: 'Bitcoin' };
@@ -256,13 +256,18 @@
   const strip = $('strip'), mini = $('mini'), play = $('play'), seg = $('seg');
   const tb = document.createElement('button'); tb.textContent = 'Today';
   tb.onclick = () => {
-    let k = ERAS.findIndex(E => NOW >= E.dom[0] && NOW <= E.dom[1]);
+    let k = ERAS.findIndex(E => REALNOW >= E.dom[0] && REALNOW <= E.dom[1]);
     if (k < 0) k = ERAS.findIndex(E => E.era === 'Build-up, 2026');
     cur = k; renderStrip();
     const cand = rows.filter(r => r.k === cur && !r.el.hidden);
-    const past = cand.filter(r => !r.e.future && ms(r.e.iso) <= NOW).sort((a, b) => ms(b.e.iso) - ms(a.e.iso))[0];
-    const target = past || cand.sort((a, b) => Math.abs(ms(a.e.iso) - NOW) - Math.abs(ms(b.e.iso) - NOW))[0];
-    if (target) { activeRow = target; target.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); sync(); }
+    const past = cand.filter(r => !r.e.future && ms(r.e.iso) <= REALNOW).sort((a, b) => ms(b.e.iso) - ms(a.e.iso))[0];
+    const target = past || cand.sort((a, b) => Math.abs(ms(a.e.iso) - REALNOW) - Math.abs(ms(b.e.iso) - REALNOW))[0];
+    if (!target) return;
+    activeRow = target;
+    target.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    play.style.transform = `translateX(${sx(target.t)}px)`;
+    const v = target.e.future ? '' : BACK.btc.at(target.t);
+    $('read').textContent = target.e.label + (v ? ' · ' + v : '');
   };
   seg.append(tb);
   ERAS.forEach((E, k) => {
@@ -286,7 +291,7 @@
         svg += `<path class="area" d="${line}L${sx(s.at(-1)[0]).toFixed(1)} ${H}L${sx(s[0][0]).toFixed(1)} ${H}Z"/><path class="line" d="${line}"/>`;
       }
     }
-    if (NOW > a && NOW < b) svg += `<line class="now" x1="${sx(NOW)}" x2="${sx(NOW)}" y1="14" y2="${H}"/>`;
+    if (REALNOW > a && REALNOW < b) svg += `<line class="now" x1="${sx(REALNOW)}" x2="${sx(REALNOW)}" y1="14" y2="${H}"/>`;
     for (const r of rows) if (r.k === cur && !r.el.hidden)
       svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${LANE[r.e.cat]}" r="${r.major ? 4 : 2.6}"/>`;
     const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
@@ -384,9 +389,9 @@
       const y = LANEY[c] * H + .5;
       actx.beginPath(); actx.moveTo(0, y); actx.lineTo(W, y); actx.stroke();
     }
-    if (NOW > a && NOW < b) {   // now line
+    if (REALNOW > a && REALNOW < b) {   // now line
       actx.globalAlpha = fade * .5; actx.strokeStyle = 'rgba(239,239,239,.5)'; actx.setLineDash([2, 3]);
-      actx.beginPath(); actx.moveTo(sx(NOW), 18); actx.lineTo(sx(NOW), H); actx.stroke(); actx.setLineDash([]);
+      actx.beginPath(); actx.moveTo(sx(REALNOW), 18); actx.lineTo(sx(REALNOW), H); actx.stroke(); actx.setLineDash([]);
     }
     actx.globalAlpha = 1;
     for (const m of M) {   // glowing marks, breathing softly
