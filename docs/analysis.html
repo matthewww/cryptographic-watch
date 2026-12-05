@@ -120,6 +120,19 @@
   </ul>
   <p style="margin-top:14px">You do not recommend RSA 3072, keep P-384, and yank P-256 trust on a 15-week clock unless the problem is specifically 256-bit elliptic curves and the fix is "bigger curve now, post-quantum later".</p>
 
+  <h2>What the code is doing</h2>
+  <p>Library maintainers changed defaults within days, and the commits are public. They move the same way: off 256-bit curves, onto P-384 and post-quantum, with RSA left alone.</p>
+  <ul class="signals">
+    <li><span>Sends <b>P-384</b> as the second default TLS key share in place of X25519, and orders P-384 and P-521 ahead of X25519 and P-256. The commit calls it "a cheap contingency mechanism".</span><span class="who">Go, 3 Dec</span></li>
+    <li><span>Adds a <b>no256ecc</b> switch that disables P-256, X25519 and Ed25519. "Neither setting excludes <b>RSA</b>."</span><span class="who">Go, 4 Dec</span></li>
+    <li><span><b>ssh-keygen</b> generates ECDSA P-384 by default in place of Ed25519. Signature preference becomes the ML-DSA-44/Ed25519 hybrid, then P-384.</span><span class="who">OpenSSH, 3 Dec</span></li>
+    <li><span>Prefers <b>P-384</b> for classical key exchange.</span><span class="who">rustls, 3 Dec</span></li>
+    <li><span>Accepts <b>ML-DSA</b> keys and signatures in its ACME front end, a first step toward issuing them.</span><span class="who">Let's Encrypt, 3 Dec</span></li>
+    <li><span>Two changes dated before the NSA advisory: Go's module checksums gain an ML-DSA-44 signature, and age generates post-quantum keys by default. The dates fit advance notice or a reaction to the lattice papers published that day.</span><span class="who">Go, age, 30 Nov</span></li>
+  </ul>
+  <p style="margin-top:14px">The maintainers who give a reason cite the NSA advisory, not private knowledge. So the commits show that the people who write these libraries read the advisory the way this page does. They do not prove a break.</p>
+  <p>Some code stays still. Bitcoin Core and its secp256k1 library show routine maintenance only, OpenSSL has not changed its default groups, and Firefox's NSS mirror shows nothing yet.</p>
+
   <h2>Best inference</h2>
   <div class="cards">
     <div class="card">

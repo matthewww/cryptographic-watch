@@ -1,5 +1,5 @@
 window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
-window.TODAY = "2026-12-05T18:06";
+window.TODAY = "2026-12-05T19:38";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -996,6 +996,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-11-30T16:27",
+  "label": "Mon 30 Nov",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "age switches to post-quantum keys by default",
+  "text": "Filippo Valsorda's file encryption tool age starts generating hybrid ML-KEM-768 + X25519 keys by default, and deprecates its classical-only functions hours later. The change lands two days before the NSA advisory.",
+  "src": {
+   "url": "https://github.com/FiloSottile/age/commit/8a6b6231",
+   "name": "age on GitHub"
+  }
+ },
+ {
   "iso": "2026-11-30T18:00",
   "label": "Mon 30 Nov",
   "cat": "research",
@@ -1010,6 +1027,23 @@ window.EVENTS = [
   "src": {
    "url": "https://cirg.org/statements/1/",
    "name": "CIRG"
+  }
+ },
+ {
+  "iso": "2026-11-30T22:41",
+  "label": "Mon 30 Nov",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Go adds an ML-DSA signature to its module checksums",
+  "text": "A change written on 30 November makes the go command require an ML-DSA-44 signature alongside Ed25519 when it checks sum.golang.org. It merges on 4 December.",
+  "src": {
+   "url": "https://github.com/golang/go/commit/9fcc512f",
+   "name": "Go on GitHub"
   }
  },
  {
@@ -1132,6 +1166,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03T08:40",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "OpenSSH makes P-384 its default key type",
+  "text": "ssh-keygen now generates ECDSA P-384 keys by default in place of Ed25519. The signature preference becomes the ML-DSA-44/Ed25519 hybrid, then P-384. A composite ML-DSA-87/P-384 key type follows on 5 December, not yet on by default.",
+  "src": {
+   "url": "https://github.com/openssh/openssh-portable/commit/5b63da24",
+   "name": "OpenSSH on GitHub"
+  }
+ },
+ {
   "iso": "2026-12-03T12:00",
   "label": "Thu 3 Dec",
   "cat": "policy",
@@ -1183,6 +1234,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03T14:31",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Go's TLS library demotes 256-bit curves",
+  "text": "Go's crypto/tls sends P-384 as its second default key share in place of X25519, and orders P-384 and P-521 ahead of X25519 and P-256. The commit calls it \"a cheap contingency mechanism\" and cites Filippo Valsorda's reading of the NSA advisory. Written 3 December, merged the next day.",
+  "src": {
+   "url": "https://github.com/golang/go/commit/9d5807a0",
+   "name": "Go on GitHub"
+  }
+ },
+ {
   "iso": "2026-12-03T15:00",
   "label": "Thu 3 Dec",
   "cat": "policy",
@@ -1197,6 +1265,23 @@ window.EVENTS = [
   "src": {
    "url": "https://the-decoder.com/germanys-bsi-joins-us-agencies-in-pushing-post-quantum-encryption-and-approves-hybrid-tls-1-3-key-exchanges/",
    "name": "The Decoder"
+  }
+ },
+ {
+  "iso": "2026-12-03T15:16",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "rustls prefers P-384",
+  "text": "The Rust TLS library rustls puts P-384 first for classical key exchange. A P-384 + ML-KEM-1024 hybrid follows on 4 December.",
+  "src": {
+   "url": "https://github.com/rustls/rustls/commit/02d17331",
+   "name": "rustls on GitHub"
   }
  },
  {
@@ -1231,6 +1316,23 @@ window.EVENTS = [
   "src": {
    "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures",
    "name": "Bitcoin Magazine"
+  }
+ },
+ {
+  "iso": "2026-12-03T20:58",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Let's Encrypt's CA software starts accepting ML-DSA",
+  "text": "Boulder, the software behind Let's Encrypt, accepts ML-DSA keys and signatures in its ACME front end so that ML-DSA certificate keys can authenticate revocations. Account keys still reject ML-DSA.",
+  "src": {
+   "url": "https://github.com/letsencrypt/boulder/commit/5898b164",
+   "name": "Boulder on GitHub"
   }
  },
  {
@@ -1347,6 +1449,23 @@ window.EVENTS = [
   "src": {
    "url": "https://forklog.com/en/espresso-tests-quantum-attack-defense-on-bitcoin-mainnet/",
    "name": "ForkLog"
+  }
+ },
+ {
+  "iso": "2026-12-04T20:32",
+  "label": "Fri 4 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Go adds an off-switch for 256-bit curves and keeps RSA",
+  "text": "Go's crypto/tls gains tlskex and tlsauth settings. The value no256ecc disables P-256, X25519 and Ed25519 for key exchange or authentication. The commit says: \"Neither setting excludes RSA.\"",
+  "src": {
+   "url": "https://github.com/golang/go/commit/1c52a60b",
+   "name": "Go on GitHub"
   }
  },
  {
