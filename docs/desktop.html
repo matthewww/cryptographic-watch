@@ -36,6 +36,9 @@
   .top { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
   .top h1 { font-size: 24px; line-height: 1.2; margin: 0; }
   .top .upd { color: var(--ink-2); font-size: 13px; margin: 3px 0 0; }
+  .headrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .headside { display: flex; align-items: center; gap: 10px; padding-top: 6px; flex: none; }
+  .sub { color: var(--ink-2); font-size: 14px; margin: 6px 0 0; }
   .top p { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
   
   .pill { background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
@@ -146,8 +149,9 @@
   .fnd i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); }
   .fnd.yes { color: var(--ink); }
   .fnd.yes i { background: var(--bitcoin); }
-  .about { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--ink-2);
-    text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .about { background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 5px 13px;
+    font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .about:hover { color: var(--ink); border-color: rgba(255,255,255,.32); }
   dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 14px; max-width: 420px; padding: 18px 20px; }
   dialog::backdrop { background: rgba(0,0,0,.55); }
   dialog h2 { font-size: 17px; margin: 0 0 10px; }
@@ -159,9 +163,17 @@
 </head>
 <body>
 <div class="top">
-  <h1>Cryptographic Watch <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></h1>
-  <p class="upd" id="upd"></p>
-  <p>Every event at its real date, over Bitcoin's price. Scroll the chart to zoom, drag to pan, pick a range, or hit Today. The list below dims whatever is outside the chart or filtered out. <button class="about" id="about">About</button></p>
+  <div class="headrow">
+    <div class="headmain">
+      <h1>Cryptographic Watch</h1>
+      <p class="upd" id="upd"></p>
+    </div>
+    <div class="headside">
+      <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button>
+      <button class="about" id="about">About</button>
+    </div>
+  </div>
+  <p class="sub">Every event at its real date, over Bitcoin's price. Zoom, drag, pick a range or hit Today — the list below dims whatever is filtered or off-screen.</p>
 </div>
 
 <div class="lens"><div class="wrap">
