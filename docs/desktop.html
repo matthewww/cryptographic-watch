@@ -25,13 +25,13 @@
     color-scheme: dark;
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --rule: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
-    --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888;
+    --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888; --repos: #8f7ad6;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: inherit; text-underline-offset: 2px; }
   button { font: inherit; color: inherit; cursor: pointer; }
-  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); }
+  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); } .repos { --c: var(--repos); }
   
   .top { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
   .top h1 { font-size: 24px; line-height: 1.2; margin: 0; }
@@ -213,10 +213,10 @@
     ['2026', [ms('2026-03-01'), ms('2027-04-15')]],
     ['The week', [ms('2026-11-29'), ms('2026-12-06')]],
   ];
-  const BASE = { ai: 82, research: 162, policy: 242, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
+  const BASE = { ai: 62, research: 127, policy: 192, repos: 257, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
   const SIZE = { 1: 11, 2: 15, 3: 21 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
-  const RGB = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136' };
+  const RGB = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136', repos: '143,122,214' };
   const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc'),
     readout = document.getElementById('readout'), rdot = document.getElementById('rdot'),
     leads = document.getElementById('leads'), railsLayer = document.getElementById('railsLayer'),
@@ -373,7 +373,7 @@
     drawBtc(W, sx);
 
     // Row-stack every visible mark in its lane, then place per mark style.
-    const rows = { ai: [], research: [], policy: [], bitcoin: [] }, P = [];
+    const rows = { ai: [], research: [], policy: [], repos: [], bitcoin: [] }, P = [];
     let visible = 0;
     EVENTS.forEach((e, i) => {
       const filtered = !(cats.has(e.cat) && (!majorOnly || (e.key || e.impact === 3)) && (!latestOnly || added.has(e.iso)));
@@ -397,7 +397,7 @@
   // ---- Cluster rails: overlapping marks collapse into a rail, leaders tie each mark back to its true date. ----
   function layoutRails(P) {
     railsLayer.innerHTML = ''; leads.innerHTML = '';
-    const per = { ai: [], research: [], policy: [], bitcoin: [] };
+    const per = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
     P.forEach((p, i) => { if (p) per[EVENTS[i].cat].push(i); });
     let railHTML = '', svg = '';
     for (const [cat, ids] of Object.entries(per)) {

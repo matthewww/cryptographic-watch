@@ -1,4 +1,4 @@
-window.CATS = { ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "Bitcoin & markets" };
+window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
 window.TODAY = "2026-12-05T19:38";
 window.EVENTS = [
  {
@@ -123,7 +123,7 @@ window.EVENTS = [
  {
   "iso": "2008-05-13",
   "label": "May 2008",
-  "cat": "research",
+  "cat": "repos",
   "key": false,
   "sentiment": "threat",
   "impact": 1,
@@ -590,7 +590,7 @@ window.EVENTS = [
  {
   "iso": "2025-04-08",
   "label": "Apr 2025",
-  "cat": "policy",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 2,
@@ -1032,7 +1032,7 @@ window.EVENTS = [
  {
   "iso": "2026-11-30T22:41",
   "label": "Mon 30 Nov",
-  "cat": "policy",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 1,
@@ -1236,7 +1236,7 @@ window.EVENTS = [
  {
   "iso": "2026-12-03T14:31",
   "label": "Thu 3 Dec",
-  "cat": "policy",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 2,
@@ -1270,7 +1270,7 @@ window.EVENTS = [
  {
   "iso": "2026-12-03T15:16",
   "label": "Thu 3 Dec",
-  "cat": "policy",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 1,
@@ -1454,7 +1454,7 @@ window.EVENTS = [
  {
   "iso": "2026-12-04T20:32",
   "label": "Fri 4 Dec",
-  "cat": "policy",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 2,
@@ -1539,7 +1539,7 @@ window.EVENTS = [
  {
   "iso": "2026-12-05T09:10",
   "label": "Sat 5 Dec",
-  "cat": "bitcoin",
+  "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 1,

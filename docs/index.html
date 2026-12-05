@@ -32,7 +32,7 @@
     color-scheme: dark;
     --page: #0b0b0b; --surface: #191919; --raised: #222; --ink: #efefef; --ink-2: #9c9c9c;
     --rule: #303030; --ring: rgba(255,255,255,0.10);
-    --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888;
+    --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888; --repos: #8f7ad6;
     --chips-h: 52px; --era-h: 34px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,7 +41,7 @@
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: inherit; }
   button { font: inherit; color: inherit; cursor: pointer; }
-  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); }
+  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); } .repos { --c: var(--repos); }
   .mk { display: block; overflow: visible; fill: var(--c); stroke: var(--page); stroke-width: 1.5; stroke-linejoin: round; }
   .future .mk { fill: var(--page); stroke: var(--c); stroke-width: 2; }
 
@@ -188,7 +188,7 @@
   const DAY = 864e5, ms = s => +new Date(s), NOW = ms(TODAY), REALNOW = Date.now();
   const SIZE = { 1: 10, 2: 14, 3: 19 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
-  const SHORT = { ai: 'AI', research: 'Research', policy: 'Policy', bitcoin: 'Bitcoin' };
+  const SHORT = { ai: 'AI', research: 'Research', policy: 'Policy', bitcoin: 'BTC', repos: 'Repos' };
   const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
   const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
 
@@ -304,7 +304,7 @@
     seg.append(b);
   });
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
-  const LANE = { ai: 30, research: 40, policy: 50, bitcoin: 60 };
+  const LANE = { ai: 22, research: 33, policy: 44, repos: 55, bitcoin: 66 };
 
   function renderStrip() {
     const [a, b] = ERAS[cur].dom, W = strip.clientWidth, H = strip.clientHeight, bd = BACK.btc;
@@ -364,8 +364,8 @@
 
   // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
   const dock = document.querySelector('.dock'), aurora = $('aurora'), actx = aurora.getContext('2d');
-  const ACOL = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136' };
-  const LANEY = { ai: .24, research: .47, policy: .70, bitcoin: .92 };
+  const ACOL = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136', repos: '143,122,214' };
+  const LANEY = { ai: .20, research: .40, policy: .60, repos: .78, bitcoin: .94 };
   let live = false, raf = 0, born = 0, ripples = [];
   function fitA() {
     const d = devicePixelRatio || 1;
@@ -373,7 +373,7 @@
     actx.setTransform(d, 0, 0, d, 0, 0);
   }
   function placedA() {   // visible events of the current period, stacked into rows per lane
-    const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], bitcoin: [] };
+    const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
     rows.map((r, i) => i).filter(i => rows[i].k === cur && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
       .forEach(i => {
         const r = rows[i], x = sx(r.t), s = r.major ? 16 : 12, base = LANEY[r.e.cat] * H;
