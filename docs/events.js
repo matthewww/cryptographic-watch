@@ -911,6 +911,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-11-21T14:14",
+  "label": "21 Nov 2026",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Chrome moves its config signing off P-256",
+  "text": "Eleven days before the NSA advisory, Google merges a change that signs Chrome's Variations configuration seed with hybrid ECDSA P-256 + ML-DSA-44 keys and sets a one-way flag that permanently distrusts the legacy P-256 key once a hybrid-signed seed is stored. The review lands on Stable within hours. Found and reported by XDA on 5 December; Google gives no public reason.",
+  "src": {
+   "url": "https://chromium-review.googlesource.com/c/chromium/src/+/8845209",
+   "name": "Gerrit change 8845209"
+  }
+ },
+ {
   "iso": "2026-11-24",
   "label": "24 Nov 2026",
   "cat": "research",
@@ -1336,6 +1353,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-04",
+  "label": "Fri 4 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "France's ANSSI assesses the lattice papers",
+  "text": "ANSSI largely shares the review group's technical conclusions: the attack on structured lattices needs more than 2^1000 quantum operations — far beyond any foreseeable machine — and has no immediate practical implication, while Anthropic's results on unstructured lattices strengthen confidence in FrodoKEM. Its migration targets, sensitive systems by end of 2030, and qualification requirements from 2027 and 2028 are unchanged. Found in coverage on 5 December.",
+  "src": {
+   "url": "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/",
+   "name": "ANSSI"
+  }
+ },
+ {
   "iso": "2026-12-04T06:00",
   "label": "Fri 4 Dec",
   "cat": "bitcoin",
@@ -1568,6 +1602,23 @@ window.EVENTS = [
   "src": {
    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
    "name": "Anthropic and OpenAI"
+  }
+ },
+ {
+  "iso": "2026-12-05T18:20",
+  "label": "Sat 5 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Espresso publishes the PQSB design",
+  "text": "Benedikt Bünz and colleagues post the full \"Practical Quantum Safe Bitcoin\" write-up on Delving Bitcoin: the hash-based commitment Espresso demonstrated on mainnet on 2 December, a standard p2wsh output that shields a coin once its public key is revealed. No fork needed, experimental and unaudited.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+   "name": "Delving Bitcoin"
   }
  },
  {
