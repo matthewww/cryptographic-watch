@@ -355,12 +355,8 @@
   strip.addEventListener('pointermove', e => { if (strip.classList.contains('live')) scrub(e); });
   ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, () => strip.classList.remove('live')));
 
-  // Stat tiles are shortcuts into the feed.
-  $('fnd').onclick = () => {
-    const r = rows.find(r => /finding|write-up|technical report|lattice research/i.test(r.e.title + ' ' + r.e.text) && !r.el.hidden);
-    if (r) { r.el.open = true; r.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    else secs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // The status pill opens our standing reading of the evidence.
+  $('fnd').onclick = () => { location.href = 'analysis.html'; };
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="desktop.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'desktop', t: Date.now() })); } catch { } });

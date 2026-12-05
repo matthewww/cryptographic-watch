@@ -705,10 +705,7 @@
     document.getElementById('fndTxt').textContent = 'Findings pending';
     document.getElementById('fnd').title = S.note || 'technical findings not published yet';
   }
-  document.getElementById('fnd').onclick = () => {
-    const i = EVENTS.findIndex(e => /finding|write-up|technical report|lattice research/i.test(e.title + ' ' + e.text));
-    if (i >= 0) select(i, 'key'); else items[0]?.scrollIntoView({ behavior: 'smooth' });
-  };
+  document.getElementById('fnd').onclick = () => { location.href = 'analysis.html'; };
   document.getElementById('about').onclick = () => document.getElementById('aboutDlg').showModal();
   layout();
   // The watch publishes new data several times a day; notice and reload when it does.
