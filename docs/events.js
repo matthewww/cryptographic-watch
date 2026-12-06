@@ -1622,6 +1622,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-06T13:13",
+  "label": "Sun 6 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "draft",
+  "title": "A third post-quantum spend-path prototype in Bitcoin Core",
+  "text": "A contributor opens a draft prototype adding an opt-in post-quantum spend path to Bitcoin Core: witness version 2 programs holding SHA256(ML-DSA-65 public key), a BIP143-style sighash committing to outputs, and signature verification delegated to OpenSSL 3.5's FIPS 204 implementation. Off by default, no consensus change in a normal build; the author calls it a prototype for discussion, not a merge request, and flags that repurposing witness v2, anyone-can-spend today, would be a consensus change, and that making OpenSSL a consensus dependency conflicts with project practice. The third post-quantum prototype in three days, and the first to sketch a new witness version.",
+  "src": {
+   "url": "https://github.com/bitcoin/bitcoin/pull/37129",
+   "name": "Bitcoin Core PR #37129"
+  }
+ },
+ {
   "iso": "2026-12-20",
   "label": "Coming weeks",
   "cat": "policy",
