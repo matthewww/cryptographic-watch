@@ -92,7 +92,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add watch/state.md docs/events.js docs/status.js docs/btc.js
-          git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git push; }
+          git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git pull --rebase --autostash origin main || true; git push; }
 
       - name: Notify
         if: steps.cap.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
