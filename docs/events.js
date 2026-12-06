@@ -1,6 +1,23 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
 window.TODAY = "2026-12-06T16:26";
-window.EVENTS = window.EVENTS = [
+window.EVENTS = window.EVENTS = window.EVENTS = [
+ {
+  "iso": "1994-04-26",
+  "label": "Apr 1994",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "RSA-129 falls to the internet",
+  "text": "About 600 volunteers in twenty countries spend eight months factoring the 129-digit challenge Rivest estimated would take 40 quadrillion years to read — the first distributed cryptanalytic computation, and the debut of the factoring frontier.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+   "name": "Background"
+  }
+ },
  {
   "iso": "1994-06-01",
   "label": "1994",
@@ -16,6 +33,40 @@ window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://en.wikipedia.org/wiki/Shor%27s_algorithm",
    "name": "Background"
+  }
+ },
+ {
+  "iso": "1995-02-01",
+  "label": "Feb 1995",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "SSL 2.0 puts encryption on the web",
+  "text": "Netscape bundles SSL 2.0 with Navigator 1.1, making encrypted web commerce possible for ordinary users — the beginning of the web-PKI that the 2026 warnings now cover.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "1996-01-11",
+  "label": "Jan 1996",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "The US drops the Zimmermann case",
+  "text": "After a three-year criminal investigation into PGP's spread across the internet, the Justice Department declines to prosecute Phil Zimmermann — a landmark in treating encryption software as speech rather than munitions.",
+  "src": {
+   "url": "https://philzimmermann.com/EN/news/PRZ_case_dropped.html",
+   "name": "philzimmermann.com"
   }
  },
  {
@@ -49,6 +100,23 @@ window.EVENTS = window.EVENTS = [
   "text": "An open, international competition to replace the ageing DES — the template of public cryptanalytic vetting that every later standard, including the post-quantum ones, follows.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "1998-07-17",
+  "label": "Jul 1998",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "A ,000 machine cracks DES",
+  "text": "The EFF's Deep Crack breaks a DES key in 56 hours, announced at Crypto '98 — proving in hardware what the AES competition had assumed on paper, and ending DES's claims to security by cost alone.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/EFF_DES_cracker",
    "name": "Background"
   }
  },
@@ -104,6 +172,23 @@ window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2002-05-26",
+  "label": "May 2002",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "FIPS 197 takes effect",
+  "text": "AES becomes mandatory for protecting US federal data up to top secret, and DES's twenty-five-year run is over.",
+  "src": {
+   "url": "https://csrc.nist.gov/publications/detail/fips/197/final",
+   "name": "NIST"
+  }
+ },
+ {
   "iso": "2003-05-01",
   "label": "May 2003",
   "cat": "research",
@@ -134,6 +219,40 @@ window.EVENTS = window.EVENTS = [
   "text": "Wang and Yu show two messages sharing one MD5 hash; within a year the technique forges X.509 certificates.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/MD5",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2005-02-16",
+  "label": "Feb 2005",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NSA announces Suite B, an all-elliptic-curve suite",
+  "text": "At the RSA Conference the NSA names elliptic curves for signatures and key exchange across secret and top-secret systems — the United States government's public bet on the curves whose endgame the 2026 warnings now describe.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Commercial_National_Security_Algorithm_Suite",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2006-06-01",
+  "label": "Jun 2006",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NIST standardizes the backdoored generator",
+  "text": "The final SP 800-90 ships with Dual_EC_DRBG included over published objections, seven years before Snowden shows who generated its constants — the standards-process failure Bullrun made undeniable.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/NIST_SP_800-90A",
    "name": "Background"
   }
  },
@@ -216,6 +335,40 @@ window.EVENTS = window.EVENTS = [
   "text": "Fail0verflow recovers the PlayStation 3 signing key because Sony reused the same ECDSA nonce on every signature — the randomness-failure class that later drains Android Bitcoin wallets.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2011-03-17",
+  "label": "Mar 2011",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Attackers reach inside RSA",
+  "text": "A breach of RSA's own network exposes SecurID token seeds protecting tens of millions of users — the security industry itself robbed, a preview of today's supply-chain worries.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/RSA_SecurID",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2011-09-23",
+  "label": "Sep 2011",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "BEAST sniffs TLS 1.0",
+  "text": "Researchers demonstrate a practical chosen-plaintext attack against TLS 1.0's CBC mode, runnable in the browser — pushing the web toward TLS 1.1 and 1.2 in the first TLS-protocol failure of the browser era.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
    "name": "Background"
   }
  },
@@ -407,6 +560,23 @@ window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2018-01-03",
+  "label": "Jan 2018",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Meltdown and Spectre",
+  "text": "Two hardware side channels let processes read each other's memory on nearly every CPU of the era — the reminder that implementations leak even when the mathematics holds.",
+  "src": {
+   "url": "https://meltdownattack.com/",
+   "name": "meltdownattack.com"
+  }
+ },
+ {
   "iso": "2019-02-14",
   "label": "Feb 2019",
   "cat": "research",
@@ -523,7 +693,7 @@ window.EVENTS = window.EVENTS = [
   }
  },
  {
-  "iso": "2022-04-23",
+  "iso": "2022-04-08",
   "label": "Apr 2022",
   "cat": "repos",
   "key": false,

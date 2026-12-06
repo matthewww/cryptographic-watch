@@ -175,7 +175,7 @@
       <button class="about" id="about">About</button>
     </div>
   </div>
-  <p class="sub">Every event at its real date, over Bitcoin's price. Zoom, drag, pick a range or hit Today — the list below dims whatever is filtered or off-screen.</p>
+  <p class="sub">Every event at its real date, over Bitcoin's price. Zoom, drag, pick a range — the list below dims whatever is filtered or off-screen.</p>
 </div>
 
 <div class="lens"><div class="wrap">
@@ -210,10 +210,10 @@
   const DAY = 864e5, ms = s => +new Date(s), REALNOW = Date.now();
   const FULL = [ms('1993-01-01'), ms('2028-06-01')];
   const RANGES = [
-    ['33 years', FULL],
     ['Since 2022', [ms('2021-12-01'), ms('2028-01-01')]],
     ['2026', [ms('2026-03-01'), ms('2027-04-15')]],
     ['The week', [ms('2026-11-29'), ms('2026-12-06')]],
+    ['All', FULL],
   ];
   const BASE = { ai: 62, research: 127, policy: 192, repos: 257, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
   const SIZE = { 1: 11, 2: 15, 3: 21 };
@@ -545,17 +545,7 @@
     b.onclick = () => setDomain(...d);
     bar.insertBefore(b, document.getElementById('showgrp'));
   });
-  const tb = document.createElement('button');
-  tb.className = 'pill'; tb.textContent = 'Today'; tb.title = 'Zoom to now and open the newest event';
-  tb.onclick = () => {
-    setDomain(REALNOW - 4 * DAY, REALNOW + 4 * DAY);
-    const latest = EVENTS.map((e, i) => i).filter(i => !EVENTS[i].future && ms(EVENTS[i].iso) <= REALNOW)
-      .sort((a, b) => ms(EVENTS[b].iso) - ms(EVENTS[a].iso))[0];
-    if (latest !== undefined) select(latest, 'key');
-  };
-  bar.insertBefore(tb, document.getElementById('showgrp'));
-
-  // Filters: lanes, majors, latest adds — the same contract as the mobile feed.
+  document.getElementById('backdrop').onchange = layout;
   const cats = new Set(Object.keys(CATS));
   let majorOnly = false, latestOnly = false;
   const added = new Set((window.STATUS || {}).added || []);
