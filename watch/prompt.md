@@ -16,6 +16,7 @@ Your job: decide whether the December 2026 encryption warning story has a materi
    - any published paper, CVE or demonstrated attack on RSA, elliptic curves or the lattice standards
    - actions by major vendors, browsers, certificate authorities and standards bodies
    - Bitcoin and cryptocurrency: whether secp256k1 is affected, protocol proposals, exchange and custodian statements, large price moves tied to the story
+   - Other major chains (Ethereum, Solana, Ripple/XRPL, Tron, TON and similar) — concrete post-quantum actions only: deployed signature schemes, protocol changes, big custodian or validator moves, major exchange statements. Roadmaps, targets and speculation go to the state file's seen-but-not-noted list, never to the timeline or notification. Keyless source: `https://ethresear.ch/latest.rss` (Ethereum research forum, where the PQ work currently happens)
    - Bitcoin Core developer channels, which the press often misses. Use these keyless sources for them:
      - Delving Bitcoin (where much of the technical debate now happens): `https://delvingbitcoin.org/latest.rss`
      - GitHub PRs and issues: `https://api.github.com/search/issues?q=repo:bitcoin/bitcoin+<keywords>&per_page=20` and the same against `repo:bitcoin-core/secp256k1`, with keywords like `post-quantum`, `PQC`, `quantum`; the unauthenticated search quota is low, so spread these out
@@ -31,9 +32,10 @@ Material:
 - a named algorithm, curve or key size confirmed affected, or cleared
 - a change in official guidance or a new deadline
 - a concrete action by a major vendor, browser, CA, standards body, exchange or custodian
+- a concrete post-quantum action by a major non-Bitcoin chain or its foundation (deployed scheme, protocol change, large validator or custodian move)
 - a Bitcoin protocol response, or a price move above 10% that reports tie to this story
 
-Not material: commentary, opinion, explainers, re-reporting of facts already in the state file, speculation about the briefing's content.
+Not material: commentary, opinion, explainers, re-reporting of facts already in the state file, speculation about the briefing's content, other chains' post-quantum roadmaps and speculation.
 
 ## Accuracy rules
 
@@ -67,7 +69,7 @@ Then update `docs/events.js` so the findings appear on the site:
 - it holds `window.EVENTS`, one JSON object per event. Read it first; add an object for each newly confirmed item, never for commentary or re-reporting.
 - always refresh `window.TODAY` at the top of the file to the current UTC time — even when you add nothing at all. The page's 'Updated' stamp and its auto-reload read it, so a quiet check must still move it.
 - fields, in the order the neighbours use: `iso` (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM` in UTC whenever the moment of day is known — prefer the exact moment for PRs, posts, statements and releases), `label`, `cat`, `key`, `sentiment`, `impact`, `future` (`false` unless the date is ahead), `era`, `flag` (`null` unless the entry carries one), `title`, `text`, `src` (best primary source with `url` and `name`, or `null`).
-- `cat` is one of `ai`, `research`, `policy`, `repos`, `bitcoin`: `ai` for model and lab events, `research` for papers, attacks and breaks, `policy` for agencies, standards bodies and guidance, `repos` for concrete code-repository actions — PRs opened, library releases and defaults, wallet implementations (OpenSSL, libsecp256k1, BoringSSL, rustls, bitcoin/bitcoin), `bitcoin` for on-chain, market, exchange and price items; `sentiment` is `threat`, `defence` or `neutral`; `impact` 1–3; `key` only for pivotal events.
+- `cat` is one of `ai`, `research`, `policy`, `repos`, `bitcoin`: `ai` for model and lab events, `research` for papers, attacks and breaks, `policy` for agencies, standards bodies and guidance, `repos` for concrete code-repository actions — PRs opened, library releases and defaults, wallet implementations (OpenSSL, libsecp256k1, BoringSSL, rustls, bitcoin/bitcoin), `bitcoin` for on-chain, market, exchange and price items. Other chains' concrete actions file by their nature (`repos` for a deployed scheme or protocol change, `research` for a proof, `policy` for a foundation or validator statement) — never into `bitcoin`. `sentiment` is `threat`, `defence` or `neutral`; `impact` 1–3; `key` only for pivotal events.
 - `era` follows the date: `Foundations, 1994 to 2021`, `The standards arrive, 2022 to 2025`, `Build-up, 2026`, `The week of 30 November 2026` for 30 November to 6 December 2026, `Coming up` for future dates.
 - `label` copies the style of nearby entries: a bare year for old items, `Mon YYYY` or `Mon DD` for recent ones.
 - insert chronologically among the dated events, before the first `future: true` entry.
