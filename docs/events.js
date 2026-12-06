@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-05T19:38";
+window.TODAY = "2026-12-06T16:26";
 window.EVENTS = [
  {
   "iso": "1994-06-01",
@@ -1619,6 +1619,23 @@ window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
    "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-06",
+  "label": "Sun 6 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "statement, not binding guidance",
+  "title": "Israel's cyber directorate joins the response",
+  "text": "Israel's National Cyber Directorate says it is accelerating national preparations for post-quantum encryption and calls on organisations across the economy to begin transitioning now, after the US agency warnings and the Anthropic/OpenAI statement. A public call rather than binding guidance: no timetable and no algorithms named, with further guidance to come. Director Yossi Karadi is running situation assessments to produce an immediate action plan for critical infrastructure, government ministries and essential organisations, and boards are told to map their encryption use, appoint transition leads and allocate resources. The first major government response published since 4 December, after the US agencies, Germany's BSI, France's ANSSI, Italy's ACN and Australia's ASD.",
+  "src": {
+   "url": "https://www.jfeed.com/news-israel/israel-urges-faster-post-quantum-encryption-shift",
+   "name": "JFeed (INCD statement; also CTech, Ynetnews, Jerusalem Post)"
   }
  },
  {
