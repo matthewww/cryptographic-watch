@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-06T16:26";
+window.TODAY = "2026-12-06T23:07";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1506,6 +1506,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-02T21:05",
+  "label": "Wed 2 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "WireGuard's creator starts work on a post-quantum v2",
+  "text": "Hours after the agency warning, Jason A. Donenfeld posts to the WireGuard mailing list that a 256-bit offline pre-shared key already reduces WireGuard's security to breaking ChaCha20, and that he has \"already begun investigating updating the protocol for a WireGuard v2\" with versioned crypto so post-quantum primitives can be swapped in later. No algorithms named, no open design process. Found in coverage on 6 December.",
+  "src": {
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "name": "WireGuard mailing list"
+  }
+ },
+ {
+  "iso": "2026-12-03",
+  "label": "Thu 3 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "testnet only",
+  "title": "Sui runs ML-DSA-65 signatures on testnet",
+  "text": "Sui's protocol version 143 enables ML-DSA-65 (NIST FIPS 204) account signatures on testnet, standalone and as multisig members — the first concrete deployment of the scheme among the major non-Bitcoin chains. Same-day press reported the launch; found in coverage on 6 December.",
+  "src": {
+   "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.2",
+   "name": "Mysten Labs release notes"
+  }
+ },
+ {
   "iso": "2026-12-03T02:00",
   "label": "Wed 2 to Thu 3 Dec",
   "cat": "policy",
@@ -1962,6 +1996,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-05T17:08",
+  "label": "Sat 5 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "NEAR switches accounts to post-quantum keys in place",
+  "text": "NEAR's mainnet lets account holders move to ML-DSA-65 (NIST FIPS 204) keys without changing the account: a third transaction-signature and access-key scheme alongside ed25519 and secp256k1, stabilised in nearcore 2.13 with public keys stored as 32-byte digests, on-chain verification via an ml_dsa_verify host function from 2.14, and post-quantum-safe universal accounts from 2.14. Found in coverage on 6 December; the first major chain with a live PQ key-rotation path.",
+  "src": {
+   "url": "https://github.com/near/nearcore/pull/17039",
+   "name": "nearcore post-quantum signatures docs"
+  }
+ },
+ {
   "iso": "2026-12-05T18:20",
   "label": "Sat 5 Dec",
   "cat": "bitcoin",
@@ -2010,6 +2061,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/bitcoin/bitcoin/pull/37129",
    "name": "Bitcoin Core PR #37129"
+  }
+ },
+ {
+  "iso": "2026-12-06T20:01",
+  "label": "Sun 6 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "Sui puts a mainnet-enabling ML-DSA-65 release out",
+  "text": "Mysten Labs publishes Sui testnet release v1.85.3 at protocol version 145, whose notes say 145 \"enables ML-DSA-65 account signatures on mainnet, standalone and in the current multisig format\" and rejects legacy-format multisigs holding an ML-DSA-65 member — the first major chain to ship a NIST post-quantum signature scheme in a mainnet-enabling protocol version.",
+  "src": {
+   "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.3",
+   "name": "Mysten Labs release notes"
+  }
+ },
+ {
+  "iso": "2026-12-06T22:28",
+  "label": "Sun 6 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "proposal",
+  "title": "Wuille sketches a post-quantum output type for Bitcoin",
+  "text": "Pieter Wuille posts \"Separate leaf types for ECC and PQC scripts\" on Delving Bitcoin, the first concrete design blueprint for a post-quantum Bitcoin output type from a Bitcoin Core maintainer. Separate ECC-world and PQC-world leaf types; per-key choice between pure hash-based (SHRINCS) signatures and a sequential SHRINCS+ECC hybrid combiner; hybrids optional rather than mandatory; every output expected to carry at least one PQC-world leaf so funds survive an elliptic-curve break, with a tripwire-gated ECC leaf and per-scheme disableable leaf types for cryptographic agility.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288",
+   "name": "Delving Bitcoin"
   }
  },
  {
