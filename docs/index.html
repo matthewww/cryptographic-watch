@@ -468,9 +468,12 @@
     dock.classList.toggle('expanded', live);
     $('exp').setAttribute('aria-expanded', String(live));
     if (live) { fitA(); born = performance.now(); raf = requestAnimationFrame(loopA); }
-    else { cancelAnimationFrame(raf); renderStrip(); sync(); }
+    else { cancelAnimationFrame(raf); }   // the mini strip re-renders once the height is back
   };
-  strip.addEventListener('transitionend', e => { if (e.propertyName === 'height' && live) fitA(); });
+  strip.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'height') return;
+    if (live) fitA(); else { renderStrip(); sync(); }   // redraw only when collapsed size is real
+  });
   aurora.addEventListener('pointerdown', e => {
     if (!live) return;
     const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
