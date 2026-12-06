@@ -663,6 +663,10 @@
     // The key's "not yet happened" mark is dashed hollow in aurora mode.
     const fk = document.querySelector('.legend .future .mk path, .legend .future .mk circle');
     if (fk) fk.style.strokeDasharray = s === 'aurora' ? '3 3' : 'none';
+    if (s === 'aurora') {
+      // snap to targets on entry — easing from stale mark positions reads as vertical skew
+      auroraState.forEach(st => { st.cx = undefined; st.cy = undefined; });
+    }
   }
   [['rails', 'Rails'], ['aurora', 'Aurora']].forEach(([s, label]) => {
     const b = document.createElement('button');

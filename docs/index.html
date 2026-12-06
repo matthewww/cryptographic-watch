@@ -469,11 +469,7 @@
     live = !live;
     dock.classList.toggle('expanded', live);
     $('exp').setAttribute('aria-expanded', String(live));
-    if (live) {
-      // snap to targets first — easing from stale collapsed-era positions makes marks trail as the dock grows
-      auroraState.forEach(st => { st.cx = undefined; st.cy = undefined; });
-      fitA(); born = performance.now(); raf = requestAnimationFrame(loopA);
-    }
+    if (live) { fitA(); born = performance.now(); raf = requestAnimationFrame(loopA); }
     else { cancelAnimationFrame(raf); }   // the mini strip re-renders once the height is back
   };
   strip.addEventListener('transitionend', e => {
