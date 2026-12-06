@@ -67,8 +67,10 @@
   .fnd.yes i { background: var(--bitcoin); }
 
   /* Filters stay under the thumb's reach at the top edge; one row, scrolls sideways. */
-  .chips { position: sticky; top: 0; z-index: 20; height: calc(var(--chips-h) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 0 0;
+  .chips { position: sticky; top: 0; z-index: 20; height: var(--chips-h);
     background: rgba(11,11,11,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  /* The status-bar clearance applies only once the bar is stuck under it, not mid-page. */
+  .chips.stuck { height: calc(var(--chips-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
   .chips div { display: flex; gap: 6px; align-items: center; height: var(--chips-h); padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
   .chips div::-webkit-scrollbar { display: none; }
   .chip { flex: none; display: inline-flex; gap: 6px; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px;
@@ -346,8 +348,19 @@
     const v = r.e.future ? '' : BACK.btc.at(r.t);
     $('read').textContent = r.e.label + (v ? ' · ' + v : '');
   }
+  const chipsBar = document.querySelector('.chips');
   let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; sync(); }); } }, { passive: true });
+  addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
+        sync();
+      });
+    }
+  }, { passive: true });
+  chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
   addEventListener('resize', () => { renderStrip(); sync(); if (live) fitA(); });
 
   // The strip drives the feed: drag or tap to move to the nearest event in this period.
