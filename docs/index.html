@@ -462,7 +462,12 @@
   }
   function loopA(now) {
     if (!live) return;
-    if (!document.hidden) drawA(now);   // cheap battery pause when the tab is backgrounded
+    if (!document.hidden) {
+      // the dock's height animates — keep the backing store matched so marks never stretch mid-transition
+      const d = devicePixelRatio || 1;
+      if (aurora.width !== Math.round(strip.clientWidth * d) || aurora.height !== Math.round(strip.clientHeight * d)) fitA();
+      drawA(now);
+    }
     raf = requestAnimationFrame(loopA);
   }
   $('exp').onclick = () => {
