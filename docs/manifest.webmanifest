@@ -1,12 +1,21 @@
 {
+  "id": "index.html",
   "name": "Cryptographic Watch",
   "short_name": "Crypto Watch",
   "description": "A self-updating timeline of the December 2026 encryption-warning story.",
   "start_url": "index.html",
+  "scope": ".",
   "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "portrait",
   "background_color": "#0b0b0b",
   "theme_color": "#0b0b0b",
   "icons": [
     { "src": "apple-touch-icon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "This week", "url": "index.html#sec0" },
+    { "name": "Analysis", "url": "analysis.html" },
+    { "name": "Desktop view", "url": "desktop.html" }
   ]
 }
