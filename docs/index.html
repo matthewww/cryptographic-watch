@@ -494,11 +494,16 @@
 
   applyFilters();
   // The watch publishes new data several times a day; notice and reload when it does.
+  // Also notice when the page code itself changed (a deploy while the app was resident).
+  let pageVersion = -1;
+  fetch('index.html', { cache: 'no-store' }).then(r => r.text()).then(t => { pageVersion = t.length; }).catch(() => { });
   setInterval(async () => {
     try {
       const t = await (await fetch('events.js', { cache: 'no-store' })).text();
       const m = t.match(/TODAY = "([^"]+)"/);
-      if (m && m[1] !== TODAY) location.reload();
+      if (m && m[1] !== TODAY) { location.reload(); return; }
+      const p = await (await fetch('index.html', { cache: 'no-store' })).text();
+      if (pageVersion >= 0 && p.length !== pageVersion) location.reload();
     } catch { }
   }, 120000);
 </script>
