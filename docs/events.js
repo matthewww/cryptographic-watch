@@ -1,6 +1,6 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
 window.TODAY = "2026-12-06T16:26";
-window.EVENTS = [
+window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-06-01",
   "label": "1994",
@@ -33,6 +33,23 @@ window.EVENTS = [
   "src": {
    "url": "https://arxiv.org/abs/quant-ph/9605043",
    "name": "arXiv"
+  }
+ },
+ {
+  "iso": "1997-01-02",
+  "label": "1997",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "NIST opens the AES competition",
+  "text": "An open, international competition to replace the ageing DES — the template of public cryptanalytic vetting that every later standard, including the post-quantum ones, follows.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
+   "name": "Background"
   }
  },
  {
@@ -121,6 +138,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2007-08-24",
+  "label": "Aug 2007",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "A backdoor in Dual_EC_DRBG is demonstrated",
+  "text": "Shumow and Ferguson show at the CRYPTO rump session that the NSA-designed random number generator effectively predicts its own output, putting a practical backdoor inside a published federal standard. Bullrun files confirm it six years later.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Dual_EC_DRBG",
+   "name": "Background"
+  }
+ },
+ {
   "iso": "2008-05-13",
   "label": "May 2008",
   "cat": "repos",
@@ -165,6 +199,23 @@ window.EVENTS = [
   "text": "Researchers factor a 768-bit RSA modulus with classical computers, after years of work. 2048-bit keys stay far out of reach.",
   "src": {
    "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2010-12-29",
+  "label": "Dec 2010",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "The PS3 signs with a fixed ECDSA nonce",
+  "text": "Fail0verflow recovers the PlayStation 3 signing key because Sony reused the same ECDSA nonce on every signature — the randomness-failure class that later drains Android Bitcoin wallets.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm",
    "name": "Background"
   }
  },
@@ -220,6 +271,40 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2014-02-07",
+  "label": "Feb 2014",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Mt. Gox collapses",
+  "text": "The largest Bitcoin exchange loses 850,000 BTC to years of unnoticed theft and files for bankruptcy — the custodian lesson behind every later proof-of-reserve and security pledge.",
+  "src": {
+   "url": "https://en.wikipedia.org/wiki/Mt._Gox",
+   "name": "Background"
+  }
+ },
+ {
+  "iso": "2015-03-03",
+  "label": "Mar 2015",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "FREAK: export-grade cryptography returns",
+  "text": "Researchers show 1990s export-crippled cipher suites are still accepted by modern browsers and servers, enabling downgrades to easily broken keys — weak cryptography comes back whenever someone keeps a switch.",
+  "src": {
+   "url": "https://freakattack.com/",
+   "name": "FREAK"
+  }
+ },
+ {
   "iso": "2015-05-20",
   "label": "May 2015",
   "cat": "research",
@@ -254,6 +339,23 @@ window.EVENTS = [
   }
  },
  {
+  "iso": "2016-07-08",
+  "label": "Jul 2016",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Cloudflare and Google trial post-quantum TLS",
+  "text": "The first hybrid post-quantum key exchange in Chrome (CECPQ1, NewHope), testing real-world PQ performance years before any standard existed.",
+  "src": {
+   "url": "https://blog.cloudflare.com/experimenting-with-post-quantum-cryptography/",
+   "name": "Cloudflare"
+  }
+ },
+ {
   "iso": "2016-12-20",
   "label": "Dec 2016",
   "cat": "policy",
@@ -268,6 +370,57 @@ window.EVENTS = [
   "src": {
    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
    "name": "NIST"
+  }
+ },
+ {
+  "iso": "2017-02-23",
+  "label": "Feb 2017",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "SHAttered: the first SHA-1 collision",
+  "text": "Google and the CWI produce two different PDFs with the same SHA-1 hash, two decades after the first theoretical weaknesses — the same staged path MD5 followed from theory to forged signatures.",
+  "src": {
+   "url": "https://shattered.io/",
+   "name": "shattered.io"
+  }
+ },
+ {
+  "iso": "2017-06-12",
+  "label": "Jun 2017",
+  "cat": "research",
+  "key": true,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "Attention is All You Need",
+  "text": "Vaswani et al. publish the transformer architecture, trading recurrence for attention. Every model later involved in this story — GPT-4, Claude, Gemini — is a descendant.",
+  "src": {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "name": "arXiv"
+  }
+ },
+ {
+  "iso": "2019-02-14",
+  "label": "Feb 2019",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "GPT-2 is held back as too dangerous to release",
+  "text": "OpenAI announces its 1.5-billion-parameter model but stages the release, citing misuse concerns — the first staged disclosure of a frontier model, rehearsing the arguments behind today's coordinated cryptography disclosures.",
+  "src": {
+   "url": "https://openai.com/index/better-language-models/",
+   "name": "OpenAI"
   }
  },
  {
@@ -302,6 +455,23 @@ window.EVENTS = [
   "src": {
    "url": "https://en.wikipedia.org/wiki/RSA_numbers",
    "name": "Background"
+  }
+ },
+ {
+  "iso": "2020-06-11",
+  "label": "Jun 2020",
+  "cat": "research",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Foundations, 1994 to 2021",
+  "flag": null,
+  "title": "GPT-3 turns scale into a capability dial",
+  "text": "OpenAI's 175-billion-parameter model shows capability rising smoothly with size, setting the scaling race in motion.",
+  "src": {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "name": "arXiv"
   }
  },
  {
@@ -350,6 +520,23 @@ window.EVENTS = [
   "src": {
    "url": "https://eprint.iacr.org/2022/214",
    "name": "IACR ePrint 2022/214"
+  }
+ },
+ {
+  "iso": "2022-04-23",
+  "label": "Apr 2022",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The standards arrive, 2022 to 2025",
+  "flag": null,
+  "title": "OpenSSH makes post-quantum key exchange the default",
+  "text": "OpenSSH 9.0 makes the sntrup761 hybrid the default key exchange for new connections, moving the world's remote logins to post-quantum by default, with no admin action.",
+  "src": {
+   "url": "https://www.openssh.com/txt/release-9.0",
+   "name": "OpenSSH"
   }
  },
  {
