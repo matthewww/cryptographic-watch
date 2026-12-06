@@ -518,7 +518,8 @@
     (auroraTargets || []).forEach((t, i) => {
       const st = auroraState[i], tx = t ? t.x : -9e3, ty = t ? t.y : -9e3;
       if (st.cx === undefined || (st.cx < -100 && tx > -100)) { st.cx = tx; st.cy = ty; }
-      st.cx += (tx - st.cx) * .18; st.cy += (ty - st.cy) * .14;
+      st.cx += (tx - st.cx) * .2;
+      st.cy = ty;   // lanes are the structure: easing y smeared marks off their lines during zooms
     });
     EVENTS.forEach((e, i) => {
       if (!auroraTargets || !auroraTargets[i]) return;
