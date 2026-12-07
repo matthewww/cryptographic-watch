@@ -7,6 +7,11 @@ on:
     # sit on an odd minute. The run is stateful, so a late or skipped slot loses nothing.
     - cron: '19 4,8,12,16 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run even past the daily ceiling'
+        type: boolean
+        default: false
 
 permissions:
   contents: write # commits watch/state.md, docs/events.js and docs/btc.js back so the next run knows what was reported
@@ -44,9 +49,35 @@ jobs:
             echo "::notice::Last check was $age min ago (under $RECENT_MIN) — skipping this slot"
           fi
 
+      # Hard ceiling: at most six real checks in any 24 hours. Past that a run warns instead of
+      # checking. A real check always rewrites watch/state.md, so its commits are the count.
+      - name: Daily ceiling
+        id: ceiling
+        if: steps.recent.outputs.skip != 'true' && inputs.force != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          MAX_PER_DAY: '6'
+        run: |
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          dates=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=watch/state.md&since=$since&per_page=100" --jq '.[].commit.committer.date') \
+            || { echo "::warning::Could not count recent checks; proceeding"; exit 0; }
+          n=$(echo "$dates" | grep -c . || true)
+          echo "$n checks in the last 24 hours (ceiling $MAX_PER_DAY)"
+          [ "$n" -lt "$MAX_PER_DAY" ] && exit 0
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+          msg="Watch ceiling reached: $n checks in 24 hours, so this $GITHUB_EVENT_NAME run did not check. If something is moving, run situation-watch by hand with force ticked."
+          echo "::warning::$msg"
+          # One notification per episode: skip it if the topic already carries one since the latest check.
+          [ -z "$NTFY_URL" ] && exit 0
+          latest=$(date -d "$(echo "$dates" | head -n1)" +%s)
+          seen=$(curl -fsS "$NTFY_URL/json?poll=1&since=$latest" | grep -c 'ceiling reached' || true)
+          [ "${seen:-0}" -gt 0 ] && { echo "Already warned since the latest check"; exit 0; }
+          curl -fsS -o /dev/null -H "Title: Cryptographic watch" -H "Priority: high" --data-binary "$msg" "$NTFY_URL" || true
+
       - name: Check the Go allowance
         id: cap
-        if: steps.recent.outputs.skip != 'true'
+        if: steps.recent.outputs.skip != 'true' && steps.ceiling.outputs.skip != 'true'
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           USAGE_CAP: '80' # skip the run when rolling or weekly usage exceeds this percent of the allowance
@@ -68,7 +99,7 @@ jobs:
         run: node watch/update-btc.mjs
 
       - name: Check for developments
-        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true'
+        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true' && steps.ceiling.outputs.skip != 'true'
         env:
           # Claude Code talks to OpenCode Go's Anthropic-compatible endpoint. Go recognizes
           # Claude Code's own session header, so no extra configuration is needed.
@@ -113,7 +144,7 @@ jobs:
           git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git pull --rebase --autostash origin main || true; git push; }
 
       - name: Notify
-        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
+        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true' && steps.ceiling.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
         run: |

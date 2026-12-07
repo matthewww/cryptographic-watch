@@ -74,6 +74,24 @@
   .dark li::before { content: "?"; position: absolute; left: 0; top: -1px; color: var(--ink-2); font-weight: 700; }
   .dark b { color: var(--ink); font-weight: 600; }
 
+  .risk { margin: -14px 0 30px; padding: 15px 16px 16px; border-radius: 14px; background: var(--surface);
+    border: 1px solid rgba(255,107,107,.35); border-left: 3px solid #ff6b6b; }
+  .risk h2 { margin: 0 0 4px; color: #ff6b6b; }
+  .risk > p { margin: 0 0 12px; font-size: 13.5px; color: #c9c9c9; }
+  .risk dl { margin: 0; display: grid; gap: 10px; }
+  .risk .row { display: grid; grid-template-columns: 112px 1fr; gap: 4px 12px; align-items: start; }
+  @media (max-width: 420px) { .risk .row { grid-template-columns: 1fr; } }
+  .risk dt { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding-top: 6px; }
+  .risk dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .risk .alg { display: inline-grid; background: var(--raised); border: 1px solid var(--ring); border-radius: 9px; padding: 5px 9px; }
+  .risk .alg b { font-size: 14px; font-weight: 650; }
+  .risk .alg small { font-size: 10.5px; color: var(--ink-2); line-height: 1.3; }
+  .risk .named dt { color: #ff6b6b; } .risk .named .alg { border-color: rgba(255,107,107,.6); } .risk .named b { color: #ff6b6b; }
+  .risk .likely dt { color: #e76624; }
+  .risk .open dt { color: #4bd6b0; } .risk .open .alg { border-color: rgba(0,168,136,.55); }
+  .risk .safe dt { color: var(--ink-2); } .risk .safe .alg b { color: #c9c9c9; font-weight: 600; }
+  .risk .map { display: inline-block; margin-top: 14px; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
   .bottom { margin-top: 20px; background: linear-gradient(180deg, #1c1c1c, #151515);
     border: 1px solid var(--ring); border-left: 3px solid var(--bitcoin); border-radius: 14px; padding: 18px 18px; }
   .bottom h2 { margin: 0 0 10px; color: var(--bitcoin); }
@@ -90,13 +108,13 @@
   <a class="back" href="index.html">&larr; Timeline</a>
 
   <h1>What the warnings add up to</h1>
-  <p class="dek">Many people have said one piece each. Read them side by side and they point to what Anthropic and OpenAI are holding back.</p>
+  <p class="dek">Inferring risk areas from the algorithms people are mentioning (and not mentioning).</p>
   <!-- Update log: newest entry open here, each older one moves into the fold below, newest first. -->
   <p class="updated" id="updated">Updated 7 December 2026</p>
   <ul class="log">
     <li>New section, "A curve finally named": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
     <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
-    <li>Linked the new algorithm map.</li>
+    <li>New "likely target" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
   </ul>
   <details class="older">
     <summary>Earlier updates</summary>
@@ -107,6 +125,19 @@
   </details>
 
   <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (see below). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
+
+  <div class="risk">
+    <h2>The likely target</h2>
+    <p>256-bit elliptic curves. The confidence labels match the cards under "Best inference".</p>
+    <dl>
+      <div class="row named"><dt>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
+      <div class="row likely"><dt>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
+      <div class="row likely"><dt>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
+      <div class="row open"><dt>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span></dd></div>
+      <div class="row safe"><dt>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
+    </dl>
+    <a class="map" href="algorithms.html">See every algorithm placed by exposure &rarr;</a>
+  </div>
 
   <h2>Three threads, not one</h2>
   <p>Most of the public confusion comes from mashing three separate things into one. Pull them apart first.</p>
@@ -154,7 +185,6 @@
   <h2>A curve finally named</h2>
   <p>On 6 December the Ethereum Foundation (Justin Drake and Antonio Sanso) said BN254 "should now be treated as insecure, including against classical, non-quantum attackers". It is the first curve a primary source has named broken in this story.</p>
   <p>Read it carefully. BN254 is a pairing curve used by SNARK systems such as Tornado Cash and RAILGUN, not a signature curve. Ethereum L1, ordinary wallets and Bitcoin are untouched, the post names no algorithm, and it does not cite the labs or the NSA. So it does not confirm that P-256 or secp256k1 is broken. It does fit the shape of the warnings: a classical advance against a real curve, disclosed with no mechanism, that a co-author says open models will reproduce within months.</p>
-  <p><a href="algorithms.html">See every algorithm placed by how exposed it is &rarr;</a></p>
 
   <h2>Best inference</h2>
   <div class="cards">
