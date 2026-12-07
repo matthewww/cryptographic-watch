@@ -252,13 +252,13 @@
     sec.innerHTML = `<h2>${esc(E.era)}<small></small></h2>`;
     for (const i of ids) {
       const e = EVENTS[i], t = ms(e.iso), d = document.createElement('details');
-      const major = e.key || e.impact === 3, price = e.future ? null : nearest(BTC, t, 3 * DAY);
+      const major = e.key || e.impact === 3;
       d.className = `row ${e.cat}${e.future ? ' future' : ''}${major ? ' major' : ''}`; d.name = 'ev';
       d.innerHTML = `<summary><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
           <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
           <span class="t">${esc(e.title)}</span></span><i class="chev"></i></summary>
         <div class="body"><p>${esc(e.text)}</p>
-          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span>${price ? `<span>BTC ${usd(price[1])} at 00:00 UTC</span>` : ''}</div>
+          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span></div>
           ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
       sec.append(d); rows.push({ el: d, e, t, k, major });
     }
