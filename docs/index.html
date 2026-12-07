@@ -201,12 +201,25 @@
   const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
   const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
 
+  // Events stored under 'Since 30 November 2026' split here into Monday-to-Sunday sections, newest first.
+  // Matched on the iso date string (UTC), since ms() reads timed isos as local time.
+  function WEEKS() {
+    const out = [], day = t => new Date(t).toISOString().slice(0, 10);
+    for (let w = ms('2026-11-30'); w <= Math.max(NOW, REALNOW); w += 7 * DAY) {
+      const from = day(w), to = day(w + 7 * DAY);
+      out.unshift({ era: 'Week of ' + fmt(w, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+        has: e => e.era === 'Since 30 November 2026' && e.iso.slice(0, 10) >= from && e.iso.slice(0, 10) < to,
+        dom: [w, w + 7 * DAY] });
+    }
+    Object.assign(out[0], { short: 'This Week', dock: true, top: true });
+    return out;
+  }
+
   // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
   const ERAS = [
     // Coming up sits first so it lands at the top of the feed; it stays hidden until Future is picked.
     { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
-    // ponytail: open-ended since the 30 Nov briefing; split into weekly sections if the story runs long.
-    { era: 'Since 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), Math.max(NOW, REALNOW) + DAY / 4], dock: true },
+    ...WEEKS(),
     { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
     { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
     { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
@@ -251,7 +264,7 @@
   const feed = $('feed'), rows = [], secs = [];
   ERAS.forEach((E, k) => {
     if (!E.era) return;   // the All overview has no feed section
-    const ids = EVENTS.map((_, i) => i).filter(i => EVENTS[i].era === E.era).sort((a, b) => ms(EVENTS[a].iso) - ms(EVENTS[b].iso));
+    const ids = EVENTS.map((_, i) => i).filter(i => E.has ? E.has(EVENTS[i]) : EVENTS[i].era === E.era).sort((a, b) => ms(EVENTS[a].iso) - ms(EVENTS[b].iso));
     if (E.era !== 'Coming up') ids.reverse();
     const sec = document.createElement('section'); sec.className = 'sec'; sec.id = 'sec' + k;
     sec.innerHTML = `<h2>${esc(E.era)}<small></small></h2>`;
@@ -303,7 +316,8 @@
     const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
     b.onclick = () => {
       showFuture = k === FUTK; applyFilters();   // the Coming up section exists only while Future is picked
-      const go = E.era ? secs[k] : showFuture ? secs[FUT] : null;
+      // This Week goes to the top of the feed, so a quiet Monday lands on last week's news rather than nowhere.
+      const go = E.top ? secs.find(s => !s.hidden) : E.era ? secs[k] : showFuture ? secs[FUT] : null;
       if (go) go.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (!E.era) { cur = k; renderStrip(); }   // overview ranges: the strip alone spans the window
     };
