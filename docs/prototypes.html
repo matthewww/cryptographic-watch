@@ -301,7 +301,7 @@
     ctx.shadowBlur = 0;
     if (e.future) {
       ctx.strokeStyle = `rgba(${RGB[e.cat]},.95)`; ctx.lineWidth = 1.6;
-      ctx.setLineDash([3, 3]); ctx.lineDashOffset = -now / 40;
+      ctx.setLineDash([3, 3]);
       ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.stroke(); ctx.restore();
       ctx.setLineDash([]);
     } else {

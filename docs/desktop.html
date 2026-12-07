@@ -479,7 +479,7 @@
     ctx.shadowBlur = 0;
     if (e.future) {
       ctx.strokeStyle = `rgba(${RGB[e.cat]},.95)`; ctx.lineWidth = 1.6;
-      ctx.setLineDash([3, 3]); ctx.lineDashOffset = -now / 40;
+      ctx.setLineDash([3, 3]);
       ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.stroke(); ctx.restore();
       ctx.setLineDash([]);
     } else {
@@ -693,7 +693,7 @@
   for (const a of document.querySelectorAll('a[href="index.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'mobile', t: Date.now() })); } catch { } });
   const S = window.STATUS || {};
-  $('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
+  document.getElementById('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
     .toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
   if (S.findingsReleased) {
     document.getElementById('fnd').classList.add('yes');

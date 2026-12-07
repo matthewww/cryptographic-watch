@@ -439,7 +439,7 @@
       actx.save(); actx.translate(m.x, m.y);
       if (e.future) {
         actx.strokeStyle = `rgba(${col},${.95 * fade})`; actx.lineWidth = 1.6;
-        actx.setLineDash([3, 3]); actx.lineDashOffset = -now / 40;
+        actx.setLineDash([3, 3]);
         ashape(e.sentiment, R); actx.stroke(); actx.setLineDash([]);
       } else {
         actx.fillStyle = `rgba(${col},${.95 * fade})`; actx.shadowColor = `rgba(${col},.9)`; actx.shadowBlur = R * 2;
