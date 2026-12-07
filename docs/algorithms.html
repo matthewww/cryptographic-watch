@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>The algorithms, mapped</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --raised: #222; --ink: #efefef; --ink-2: #9c9c9c;
+    --rule: #303030; --ring: rgba(255,255,255,0.10);
+    --broken: #ff6b6b; --pull: #e76624; --hold: #d28e05; --shor: #5a9be6; --pq: #16b596; --sym: #8a948f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 18px 80px; }
+
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2);
+    text-decoration: none; margin-bottom: 22px; }
+  h1 { font-size: 26px; line-height: 1.12; letter-spacing: -.015em; margin: 0 0 6px; }
+  .dek { font-size: 16px; color: var(--ink-2); margin: 0 0 16px; }
+  .updated { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+
+  .note { margin: 18px 0 26px; padding: 12px 14px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--ring); border-left: 3px solid var(--pull); font-size: 13.5px; color: #cdcdcd; }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  /* How-to-read legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 14px; margin: 0 0 22px; font-size: 12.5px; color: #c9c9c9; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+  /* Euler map: boxes inside boxes mean subsets. The deeper in, the more exposed. */
+  .map { display: grid; gap: 14px; }
+  .region { border: 1px solid var(--ring); border-radius: 14px; padding: 13px 14px 15px; position: relative; }
+  .region > .rlab { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .region > .rlab .tag { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  .region > .rlab .sub { font-size: 12px; color: var(--ink-2); }
+  .region > p { margin: 2px 0 11px; font-size: 13px; color: #bcbcbc; }
+
+  .shor   { border-color: rgba(90,155,230,.5);  background: rgba(90,155,230,.05); }
+  .shor   > .rlab .tag { color: var(--shor); }
+  .ecc    { border-color: rgba(231,102,36,.5);  background: rgba(231,102,36,.06); }
+  .ecc    > .rlab .tag { color: var(--pull); }
+  .factoring { border-color: rgba(90,155,230,.35); background: rgba(90,155,230,.04); }
+  .factoring > .rlab .tag { color: var(--shor); }
+  .pq     { border-color: rgba(22,181,150,.55); background: rgba(22,181,150,.07); }
+  .pq     > .rlab .tag { color: var(--pq); }
+  .sym    { border-color: rgba(138,148,143,.5); background: rgba(138,148,143,.06); }
+  .sym    > .rlab .tag { color: var(--sym); }
+
+  .subgrid { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .subgrid.two { grid-template-columns: 1fr 1fr; } }
+
+  .zone { border: 1px dashed var(--ring); border-radius: 12px; padding: 11px 12px 13px; }
+  .zone .zlab { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
+  .zone .zlab .nm { font-size: 13px; font-weight: 650; }
+  .zone .zlab .hint { font-size: 11.5px; color: var(--ink-2); }
+  .zone.hot  { border-color: rgba(255,107,107,.55); background: rgba(255,107,107,.07); }
+  .zone.hot  .nm { color: var(--broken); }
+  .zone.pull { border-color: rgba(231,102,36,.5); }
+  .zone.pull .nm { color: var(--pull); }
+  .zone.hold { border-color: rgba(210,142,5,.5); }
+  .zone.hold .nm { color: var(--hold); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { display: inline-grid; gap: 1px; background: var(--raised); border: 1px solid var(--ring);
+    border-radius: 9px; padding: 6px 10px; }
+  .chip b { font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+  .chip small { font-size: 10.5px; color: var(--ink-2); line-height: 1.3; }
+  .chip.flag { border-color: rgba(255,107,107,.6); box-shadow: inset 0 0 0 1px rgba(255,107,107,.25); }
+  .chip.flag b { color: var(--broken); }
+  .chip.btc { border-color: rgba(0,168,136,.55); }
+  .chip.btc small { color: #58c9ae; }
+
+  .arrow { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 0;
+    font-size: 12.5px; color: var(--ink-2); }
+  .arrow b { color: var(--pq); font-weight: 650; }
+
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-2); }
+  footer a { text-decoration: underline; text-underline-offset: 2px; }
+  .more { font-size: 13.5px; margin: 26px 0 0; }
+  .more a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Timeline</a>
+
+  <h1>The algorithms, mapped</h1>
+  <p class="dek">Every cipher and curve named in the warnings, placed by how exposed it is. Boxes inside boxes mean subsets: the deeper in, the closer to the fire.</p>
+  <p class="updated">Updated 7 December 2026</p>
+
+  <div class="note"><b>This is the picture the public record implies, not a confirmed one.</b> No lab or agency has named the broken algorithm, named a signature curve, or shown a mechanism. The one disclosed name so far is a pairing curve, BN254. Placements below follow the defensive moves and statements; they would shift if credible word put RSA, not elliptic curves, at the centre.</div>
+
+  <div class="legend">
+    <span><i style="background:var(--broken)"></i>Named insecure</span>
+    <span><i style="background:var(--pull)"></i>Being pulled now</span>
+    <span><i style="background:var(--hold)"></i>Interim stopgap</span>
+    <span><i style="background:var(--shor)"></i>Quantum-only threat</span>
+    <span><i style="background:var(--pq)"></i>Post-quantum</span>
+    <span><i style="background:var(--sym)"></i>Only weakened</span>
+  </div>
+
+  <div class="map">
+
+    <!-- OUTER: everything a quantum computer breaks -->
+    <div class="region shor">
+      <div class="rlab"><span class="tag">Breakable by a large quantum computer</span><span class="sub">Shor's algorithm &middot; all public-key maths below</span></div>
+      <p>A working quantum computer of the right size ends all of this at once. That machine does not exist yet. What changed in November is a reported <em>classical</em> advance, and it points at one corner of this set, not all of it.</p>
+
+      <!-- INNER: the elliptic-curve / pairing concern -->
+      <div class="region ecc">
+        <div class="rlab"><span class="tag">Elliptic-curve &amp; pairing discrete log</span><span class="sub">the November 2026 classical concern</span></div>
+        <p>Every arrow in the record points here: NSA, Chrome, Mozilla, Schneier and Valsorda all read the target as 256-bit elliptic curves, and call the advance "classical". Larger curves are kept only as a stopgap.</p>
+
+        <div class="subgrid two">
+          <div class="zone hot">
+            <div class="zlab"><span class="nm">256-bit curves</span><span class="hint">pulled now</span></div>
+            <div class="chips">
+              <span class="chip flag"><b>BN254</b><small>pairing &middot; named insecure, 6 Dec</small></span>
+              <span class="chip btc"><b>secp256k1</b><small>Bitcoin &middot; not named, the open question</small></span>
+              <span class="chip"><b>P-256</b><small>TLS, CA keys</small></span>
+              <span class="chip"><b>X25519</b><small>TLS, Signal</small></span>
+              <span class="chip"><b>Ed25519</b><small>SSH, signing</small></span>
+              <span class="chip"><b>BLS12-381</b><small>pairing &middot; not named</small></span>
+            </div>
+          </div>
+          <div class="zone hold">
+            <div class="zlab"><span class="nm">Larger curves</span><span class="hint">interim stopgap</span></div>
+            <div class="chips">
+              <span class="chip"><b>P-384</b><small>new default in Go, OpenSSH, rustls</small></span>
+              <span class="chip"><b>P-521</b><small>kept ahead of 256-bit</small></span>
+              <span class="chip"><b>Ed448</b><small>larger Edwards curve</small></span>
+            </div>
+            <p style="margin:10px 0 0;font-size:12px;color:var(--ink-2)">Same family, still Shor-breakable. A bridge, not a destination.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- still inside Shor, but outside the ECC concern -->
+      <div class="region factoring">
+        <div class="rlab"><span class="tag">Factoring &amp; finite-field log</span><span class="sub">quantum-only threat &middot; reportedly intact</span></div>
+        <p>Inside the quantum blast radius but, so far, outside the classical one. No library has touched these; NSA even keeps RSA-3072 as a stopgap. Cloudflare's Prince is the lone voice saying to assume RSA is affected too.</p>
+        <div class="chips">
+          <span class="chip"><b>RSA-2048</b><small>today's default</small></span>
+          <span class="chip"><b>RSA-3072</b><small>NSA stopgap</small></span>
+          <span class="chip"><b>Diffie-Hellman</b><small>finite-field</small></span>
+          <span class="chip"><b>DSA</b><small>finite-field</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTSIDE: post-quantum -->
+    <div class="region pq">
+      <div class="rlab"><span class="tag">Post-quantum</span><span class="sub">resists both Shor and the classical result</span></div>
+      <p>The destination. Built on lattices and hashes, not discrete log. Anthropic's lattice paper is asymptotic, not practical, and NCSC calls it "not in the same ballpark", so these stand. Sui and NEAR are already shipping ML-DSA-65; Bitcoin Core has prototype locks.</p>
+      <div class="chips">
+        <span class="chip"><b>ML-KEM</b><small>Kyber &middot; FIPS 203</small></span>
+        <span class="chip"><b>ML-DSA</b><small>Dilithium &middot; FIPS 204</small></span>
+        <span class="chip"><b>SLH-DSA</b><small>SPHINCS+ &middot; hash-based</small></span>
+        <span class="chip"><b>Falcon</b><small>lattice signature</small></span>
+        <span class="chip"><b>FrodoKEM</b><small>conservative lattice</small></span>
+      </div>
+    </div>
+
+    <!-- OUTSIDE: symmetric / hash -->
+    <div class="region sym">
+      <div class="rlab"><span class="tag">Symmetric ciphers &amp; hashes</span><span class="sub">only weakened &middot; double the key</span></div>
+      <p>Not public-key, not in the break. A quantum computer only halves the effective strength (Grover), so AES-256 and SHA-384 stay comfortable; AES-128 drops to a 64-bit margin. SHA-1 is already broken by classical collisions and should be gone regardless.</p>
+      <div class="chips">
+        <span class="chip"><b>AES-256</b><small>fine</small></span>
+        <span class="chip"><b>SHA-256 / 384</b><small>Bitcoin uses SHA-256</small></span>
+        <span class="chip"><b>SHA-3</b><small>Keccak</small></span>
+        <span class="chip"><b>ChaCha20-Poly1305</b><small>fine</small></span>
+        <span class="chip"><b>AES-128</b><small>64-bit margin left</small></span>
+      </div>
+    </div>
+
+    <div class="arrow">move off the red &rarr; <b>bigger curve now, post-quantum next</b></div>
+
+  </div>
+
+  <p class="more">Why these placements, and what the labs are holding back: <a href="analysis.html">What the warnings add up to &rarr;</a></p>
+
+  <footer>
+    A reading of public statements and library commits as of 7 December 2026. Families and threat model are standard; the specific placements are inference, since no mechanism has been published. Not security advice.
+  </footer>
+</div>
+</body>
+</html>
