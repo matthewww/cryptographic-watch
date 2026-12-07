@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-07T13:40";
+window.TODAY = "2026-12-07T15:42";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1540,6 +1540,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03",
+  "label": "Thu 3 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "no new deadline",
+  "title": "New York's financial regulator tells firms to weigh quantum risk",
+  "text": "New York's Department of Financial Services, the regulator of the state's banks and financial firms, issues an industry letter urging regulated entities to review the NSA's 2 December advisory, use the asset inventories required by the Part 500 cybersecurity regulation to speed cryptographic inventory and service updates, and treat the advances as a material change in annual risk assessments, encryption policies and third-party diligence. No deadline is set and the letter does not amend Part 500 — the first US financial regulator to respond in this story. Found in coverage on 7 December, in a Sidley Austin client alert.",
+  "src": {
+   "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-transitioning-to-post-quantum-cryptography",
+   "name": "New York DFS"
+  }
+ },
+ {
   "iso": "2026-12-03T02:00",
   "label": "Wed 2 to Thu 3 Dec",
   "cat": "policy",
@@ -2180,6 +2197,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQ2dCemZfRmtrNEI5NWhtOUYteERBRE1vS0xJTGhYbjJtTnpKM3hCMThublMzNTQ3cUtUdnRPb3dpV2FnbnlCeE05QU9VQTlmT3k0S2dLRUx6bk83MTlHYVBWUHNnM2Rpeno3Z3NSS09OdjBkVGhDQlJkU2tDcy1sVWFQNjRZNVRtaW9UckdDOF9laFZFTUhoaVNnNzZRQmZab25qcVZlNFZFZTVhZVk4TUlrY1J5ZUZkTVJrNmhJNGk5dFM5?oc=5",
    "name": "Reuters (via Google News)"
+  }
+ },
+ {
+  "iso": "2026-12-07T15:08",
+  "label": "Mon 7 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": "statement",
+  "title": "Bitcoin Security Consortium backs post-quantum signatures",
+  "text": "The nine-firm group — Anchorage Digital, ARK Invest, BlackRock, Block, Blockstream, Coinbase, Fidelity Digital Assets, Galaxy and Strategy — posts on X that it backs the nine developers' 3 December plan making post-quantum signatures Bitcoin's top priority: it will help fund, review and test the proposals and commit engineering and cryptography resources toward an expeditious ecosystem-wide rollout. Its second statement of the week; the first, on 4 December, said no public result shows a practical attack on secp256k1. The group does not direct the protocol or endorse specific designs. The timestamp is decoded from the X post ID; first coverage 15:17 UTC.",
+  "src": {
+   "url": "https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum",
+   "name": "Bitcoin Magazine (also Crypto Briefing)"
   }
  },
  {
