@@ -36,6 +36,20 @@
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 
+  /* The picture: real nested circles. Inside means subset; the red core is the fire. */
+  .euler { margin: 0 auto 8px; max-width: 520px; }
+  .euler svg { display: block; width: 100%; height: auto; }
+  .euler text { font-family: inherit; text-anchor: middle; fill: var(--ink); }
+  .euler .lab { font-size: 12.5px; font-weight: 650; }
+  .euler .cap { font-size: 9px; font-weight: 700; letter-spacing: .09em; }
+  .euler .sub { font-size: 9.5px; fill: var(--ink-2); font-style: italic; }
+  .euler .dim { fill: var(--ink-2); }
+  .euler .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.22); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .euler .pulse { animation: none; opacity: 0; } }
+  figcaption { font-size: 12.5px; color: var(--ink-2); text-align: center; margin: 6px 0 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 34px 0 14px; font-weight: 600; }
+
   /* Euler map: boxes inside boxes mean subsets. The deeper in, the more exposed. */
   .map { display: grid; gap: 14px; }
   .region { border: 1px solid var(--ring); border-radius: 14px; padding: 13px 14px 15px; position: relative; }
@@ -94,7 +108,7 @@
   <a class="back" href="index.html">&larr; Timeline</a>
 
   <h1>The algorithms, mapped</h1>
-  <p class="dek">Every cipher and curve named in the warnings, placed by how exposed it is. Boxes inside boxes mean subsets: the deeper in, the closer to the fire.</p>
+  <p class="dek">Every cipher and curve named in the warnings, placed by how exposed it is. A circle inside a circle is a subset: the deeper in, the closer to the fire.</p>
   <p class="updated">Updated 7 December 2026</p>
 
   <div class="note"><b>This is the picture the public record implies, not a confirmed one.</b> No lab or agency has named the broken algorithm, named a signature curve, or shown a mechanism. The one disclosed name so far is a pairing curve, BN254. Placements below follow the defensive moves and statements; they would shift if credible word put RSA, not elliptic curves, at the centre.</div>
@@ -108,6 +122,65 @@
     <span><i style="background:var(--sym)"></i>Only weakened</span>
   </div>
 
+  <figure class="euler">
+    <svg viewBox="0 0 400 650" role="img" aria-label="Nested circles. The largest holds everything a quantum computer breaks. Inside it sits the elliptic-curve circle, the reported classical concern, and inside that a red core of 256-bit curves: BN254, secp256k1, P-256, X25519, Ed25519 and BLS12-381. P-384, P-521 and Ed448 sit in the elliptic-curve circle outside the core. RSA, Diffie-Hellman and DSA sit in the quantum circle outside the elliptic-curve circle. Two separate circles hold the post-quantum algorithms and the symmetric ciphers and hashes.">
+      <!-- quantum-breakable -->
+      <circle cx="200" cy="205" r="190" fill="rgba(90,155,230,.08)" stroke="#5a9be6" stroke-width="1.5"/>
+      <text class="cap" x="200" y="41" style="fill:var(--shor)">QUANTUM-BREAKABLE</text>
+      <text class="sub" x="200" y="366">Shor's algorithm ends all of these</text>
+      <!-- elliptic curves -->
+      <circle cx="160" cy="190" r="135" fill="rgba(231,102,36,.13)" stroke="#e76624" stroke-width="1.5"/>
+      <text class="cap" x="160" y="80" style="fill:var(--pull)">ELLIPTIC CURVES</text>
+      <text class="sub" x="160" y="298">the reported classical advance</text>
+      <!-- 256-bit core -->
+      <circle class="pulse" cx="125" cy="183" r="80" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <circle cx="125" cy="183" r="80" fill="rgba(255,107,107,.2)" stroke="#ff6b6b" stroke-width="2"/>
+      <text class="cap" x="125" y="123" style="fill:var(--broken)">256-BIT</text>
+      <rect x="90" y="129" width="70" height="18" rx="9" fill="#ff6b6b"/>
+      <text class="lab" x="125" y="142.5" style="fill:#200808">BN254</text>
+      <rect x="83" y="151" width="84" height="18" rx="9" fill="none" stroke="#16b596" stroke-width="1.5"/>
+      <text class="lab" x="125" y="164.5">secp256k1</text>
+      <text class="lab" x="125" y="186">P-256</text>
+      <text class="lab" x="125" y="204">X25519</text>
+      <text class="lab" x="125" y="222">Ed25519</text>
+      <text class="lab" x="125" y="240">BLS12-381</text>
+      <!-- larger curves -->
+      <text class="cap" x="246" y="151" style="fill:var(--hold)">STOPGAP</text>
+      <text class="lab" x="246" y="171">P-384</text>
+      <text class="lab" x="246" y="190">P-521</text>
+      <text class="lab" x="246" y="209">Ed448</text>
+      <!-- factoring -->
+      <text class="cap" x="333" y="153" style="fill:var(--shor)">QUANTUM-ONLY</text>
+      <text class="lab" x="333" y="173">RSA-2048</text>
+      <text class="lab" x="333" y="192">RSA-3072</text>
+      <text class="lab" x="333" y="211">DH</text>
+      <text class="lab" x="333" y="230">DSA</text>
+      <!-- migrate -->
+      <path d="M108 400V444M102 437l6 8 6-8" fill="none" stroke="#16b596" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="427" style="text-anchor:start;font-size:10.5px;fill:#58c9ae">bigger curve now, post-quantum next</text>
+      <!-- post-quantum -->
+      <circle cx="108" cy="545" r="92" fill="rgba(22,181,150,.13)" stroke="#16b596" stroke-width="1.5"/>
+      <text class="cap" x="108" y="484" style="fill:var(--pq)">POST-QUANTUM</text>
+      <text class="lab" x="108" y="507">ML-KEM</text>
+      <text class="lab" x="108" y="526">ML-DSA</text>
+      <text class="lab" x="108" y="545">SLH-DSA</text>
+      <text class="lab" x="108" y="564">Falcon</text>
+      <text class="lab" x="108" y="583">FrodoKEM</text>
+      <text class="sub" x="108" y="607">safe from both</text>
+      <!-- symmetric -->
+      <circle cx="296" cy="545" r="92" fill="rgba(138,148,143,.1)" stroke="#8a948f" stroke-width="1.5"/>
+      <text class="cap" x="296" y="484" style="fill:var(--sym)">SYMMETRIC &amp; HASH</text>
+      <text class="lab" x="296" y="507">AES-256</text>
+      <text class="lab" x="296" y="526">SHA-256 / 384</text>
+      <text class="lab" x="296" y="545">SHA-3</text>
+      <text class="lab" x="296" y="564">ChaCha20</text>
+      <text class="lab dim" x="296" y="583">AES-128</text>
+      <text class="sub" x="296" y="607">only weakened</text>
+    </svg>
+    <figcaption>Red pill: the one curve a primary source has named insecure. Teal outline: Bitcoin's curve, not named.</figcaption>
+  </figure>
+
+  <h2>In detail</h2>
   <div class="map">
 
     <!-- OUTER: everything a quantum computer breaks -->
