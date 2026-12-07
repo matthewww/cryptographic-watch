@@ -203,13 +203,15 @@
 
   // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
   const ERAS = [
-    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')] },
+    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')], dock: true },
     { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
     { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
     { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
     { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
-    // Overview: no feed section of its own — the strip shows the whole timeline at once.
-    { era: null, short: 'All', dom: [ms('1993-01-01'), ms('2028-06-01')] },
+    // Overview ranges for the dock — no feed section of their own; the strip plots every in-range event and clips the rest.
+    { era: null, short: 'Year', dom: [NOW - 365 * DAY, NOW + 3 * DAY], over: true, dock: true },
+    { era: null, short: 'All', dom: [ms('1993-01-01'), ms('2028-06-01')], over: true, dock: true },
+    { era: null, short: 'Future', dom: [ms('2026-11-29'), ms('2028-01-15')], over: true, dock: true },
   ];
 
   function mark(sentiment, s) {
@@ -294,11 +296,11 @@
   // ---- Dock ----
   const strip = $('strip'), mini = $('mini'), play = $('play'), seg = $('seg');
   ERAS.forEach((E, k) => {
-    if (E.era === 'Coming up') return;   // future events live at the end of the feed
+    if (!E.dock) return;   // only the four selector ranges get a dock button
     const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
     b.onclick = E.era
-      ? () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' })
-      : () => { cur = k; renderStrip(); };   // All: the strip alone spans the whole timeline
+      ? () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' })   // This Week: jump to its feed section
+      : () => { cur = k; renderStrip(); };   // overview ranges: the strip alone spans the window
     seg.append(b);
   });
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
@@ -317,7 +319,7 @@
       }
     }
     if (REALNOW > a && REALNOW < b) svg += `<line class="now" x1="${sx(REALNOW)}" x2="${sx(REALNOW)}" y1="14" y2="${H}"/>`;
-    for (const r of rows) if ((cur === ERAS.length - 1 || r.k === cur) && !r.el.hidden)
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden)
       svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${LANE[r.e.cat]}" r="${r.major ? 4 : 2.6}"/>`;
     const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
     svg += `<text x="6" y="${H - 4}">${fmt(a + span * .02, o)}</text><text x="${W - 6}" y="${H - 4}" text-anchor="end">${fmt(b - span * .02, o)}</text>`;
@@ -357,7 +359,7 @@
     const box = strip.getBoundingClientRect(), [a, b] = ERAS[cur].dom;
     const t = a + Math.min(Math.max((e.clientX - box.left) / box.width, 0), 1) * (b - a);
     let best = null, gap = Infinity;
-    for (const r of rows) if ((cur === ERAS.length - 1 || r.k === cur) && !r.el.hidden && Math.abs(r.t - t) < gap) { gap = Math.abs(r.t - t); best = r; }
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden && Math.abs(r.t - t) < gap) { gap = Math.abs(r.t - t); best = r; }
     if (best && best !== activeRow) { activeRow = best; best.el.scrollIntoView({ block: 'start' }); }
   }
   strip.addEventListener('pointerdown', e => { strip.setPointerCapture(e.pointerId); strip.classList.add('live'); scrub(e); });
@@ -383,7 +385,7 @@
   }
   function placedA() {   // visible events of the current period, stacked into rows per lane
     const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
-    rows.map((r, i) => i).filter(i => (cur === ERAS.length - 1 || rows[i].k === cur) && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
+    rows.map((r, i) => i).filter(i => (ERAS[cur].over || rows[i].k === cur) && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
       .forEach(i => {
         const r = rows[i], x = sx(r.t), s = r.major ? 16 : 12, base = LANEY[r.e.cat] * H;
         let row = taken[r.e.cat].findIndex(last => last <= x - s / 2 - 7);
