@@ -27,8 +27,26 @@ jobs:
         with:
           node-version: 22
 
+      # The sentinel can start this workflow between slots. A fixed slot that lands soon after
+      # such a run has nothing new to find, so it steps aside. Manual and sentinel runs never skip.
+      - name: Skip a scheduled slot that follows a recent check
+        id: recent
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECENT_MIN: '90'
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=watch/state.md&per_page=1" --jq '.[0].commit.committer.date' || true)
+          [ -z "$last" ] && exit 0
+          age=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
+          if [ "$age" -lt "$RECENT_MIN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Last check was $age min ago (under $RECENT_MIN) — skipping this slot"
+          fi
+
       - name: Check the Go allowance
         id: cap
+        if: steps.recent.outputs.skip != 'true'
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           USAGE_CAP: '80' # skip the run when rolling or weekly usage exceeds this percent of the allowance
@@ -50,7 +68,7 @@ jobs:
         run: node watch/update-btc.mjs
 
       - name: Check for developments
-        if: steps.cap.outputs.skip != 'true'
+        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true'
         env:
           # Claude Code talks to OpenCode Go's Anthropic-compatible endpoint. Go recognizes
           # Claude Code's own session header, so no extra configuration is needed.
@@ -95,7 +113,7 @@ jobs:
           git diff --cached --quiet || { git commit -m "Update watch state and timeline"; git pull --rebase --autostash origin main || true; git push; }
 
       - name: Notify
-        if: steps.cap.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
+        if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true' && hashFiles('watch/notify.md') != ''
         env:
           NTFY_URL: ${{ secrets.NTFY_URL }}
         run: |
