@@ -311,7 +311,7 @@
       const s = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
       if (s.length > 1) {
         const tf = bd.log ? Math.log10 : v => v, vs = s.map(p => tf(p[1]));
-        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; lo -= pad; hi += pad;
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
         const line = s.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 18)).toFixed(1)}`).join('');
         svg += `<path class="area" d="${line}L${sx(s.at(-1)[0]).toFixed(1)} ${H}L${sx(s[0][0]).toFixed(1)} ${H}Z"/><path class="line" d="${line}"/>`;
       }
@@ -408,7 +408,7 @@
       const s2 = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
       if (s2.length > 1) {
         const tf = bd.log ? Math.log10 : v => v, vs = s2.map(p => tf(p[1]));
-        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; lo -= pad; hi += pad;
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
         const line = s2.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 34)).toFixed(1)}`).join('');
         actx.globalAlpha = fade;
         actx.fillStyle = 'rgba(239,239,239,.05)';

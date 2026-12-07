@@ -86,9 +86,9 @@
 
   <h1>What the warnings add up to</h1>
   <p class="dek">Many people have said one piece each. Read them side by side and they point to what Anthropic and OpenAI are holding back.</p>
-  <p class="updated" id="updated">Updated 5 December 2026</p>
+  <p class="updated" id="updated">Updated 7 December 2026</p>
 
-  <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency, vendor or lab has named the algorithm or the curve. The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
+  <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (see below). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
 
   <h2>Three threads, not one</h2>
   <p>Most of the public confusion comes from mashing three separate things into one. Pull them apart first.</p>
@@ -133,6 +133,10 @@
   <p style="margin-top:14px">The maintainers who give a reason cite the NSA advisory, not private knowledge. So the commits show that the people who write these libraries read the advisory the way this page does. They do not prove a break.</p>
   <p>Some code stays still. Bitcoin Core and its secp256k1 library show routine maintenance only, OpenSSL has not changed its default groups, and Firefox's NSS mirror shows nothing yet.</p>
 
+  <h2>A curve finally named</h2>
+  <p>On 6 December the Ethereum Foundation (Justin Drake and Antonio Sanso) said BN254 "should now be treated as insecure, including against classical, non-quantum attackers". It is the first curve a primary source has named broken in this story.</p>
+  <p>Read it carefully. BN254 is a pairing curve used by SNARK systems such as Tornado Cash and RAILGUN, not a signature curve. Ethereum L1, ordinary wallets and Bitcoin are untouched, the post names no algorithm, and it does not cite the labs or the NSA. So it does not confirm that P-256 or secp256k1 is broken. It does fit the shape of the warnings: a classical advance against a real curve, disclosed with no mechanism, that a co-author says open models will reproduce within months.</p>
+
   <h2>Best inference</h2>
   <div class="cards">
     <div class="card">
@@ -174,11 +178,11 @@
     </div>
     <div class="card">
       <div class="top"><span class="claim">Bitcoin: a different curve, the same family</span><span class="cf med">Unconfirmed</span></div>
-      <p>Bitcoin signs with secp256k1, which none of the warnings name. It has the same size and structure as the flagged curves, so a general attack would probably reach it. No public research shows a practical attack on it.</p>
+      <p>Bitcoin signs with secp256k1, which none of the warnings name. It has the same size and structure as the flagged signature curves, so a general attack would probably reach it. No public research shows a practical attack on it, and BN254, the one curve named so far, is a different kind.</p>
     </div>
     <div class="card">
       <div class="top"><span class="claim">Bitcoin: exposure depends on whether your public key is visible</span></div>
-      <p>Standard addresses publish only a hash of the key, and a curve break does not touch the hash. Three kinds of coin show the key itself: early pay-to-public-key outputs, any address already spent from, and Taproot outputs. Published estimates put those at roughly a quarter to a third of supply.</p>
+      <p>Standard addresses publish only a hash of the key, and a curve break does not touch the hash. Three kinds of coin show the key itself: early pay-to-public-key outputs, any address already spent from, and Taproot outputs. A Bitcoin developer analysis (Delving Bitcoin, 6 December) puts those at about 7.16 million BTC, 35.6% of the set.</p>
     </div>
     <div class="card">
       <div class="top"><span class="claim">Bitcoin: moving to safety reveals the key</span></div>
