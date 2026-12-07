@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-07T13:04";
+window.TODAY = "2026-12-07T13:40";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1761,6 +1761,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-04",
+  "label": "Fri 4 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": null,
+  "title": "India's CERT-In tells organisations to move to quantum-safe encryption",
+  "text": "India's cyber emergency response team issues a critical advisory on quantum cryptography and AI risks: organisations are told to map their cryptographic assets, identify encryption gaps and fast-track the shift to quantum-safe encryption, joining Germany's BSI, France's ANSSI, Italy's ACN and Australia's ASD. The advisory was issued around 4 December (first coverage 17:12 UTC that day); found in coverage on 7 December.",
+  "src": {
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZ0s4cTd2OUNsaVpaRGFsbnZiZlc3RjVpbUJPN2Zkb29MZmRlR1Q5ZmotdExjeHZpRHl5UTJuS1FJX0FsbXA2Sk92NjNLR1Z6VkxxV1lOTnNQMTlCNjRwWDZoOV9iWmRrQXFSZGxGM2dLLXlUSDFnTDNLYWlDRWMzeTBwLVlyMk54Sm8wdWFaVzZ2bW51cEhWNXpOZjNQSzM2cXJ4V0tRcFlnOHA3RVptTUNyYzkwVDIxUm1naFJpVWoyZzhhVkJqY280YUNaZENmSklacDJ3WnRodVV3bDJ4VHV0eWs5ZldFUjc4?oc=5",
+   "name": "Moneycontrol (CERT-In advisory)"
+  }
+ },
+ {
   "iso": "2026-12-04T06:00",
   "label": "Fri 4 Dec",
   "cat": "bitcoin",
@@ -2115,6 +2132,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-06T20:29",
+  "label": "Sun 6 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "single source",
+  "title": "NSA told the AI labs to halt cryptography research",
+  "text": "A Reuters exclusive, on two unnamed sources: the NSA asked OpenAI, Anthropic and Google to pause AI-enabled cryptography research — Anthropic stopped in October, Google and OpenAI in November, before the 2 December government warning. The agency is weighing security clearances for such work, a first look at any new AI code-breaking discovery, and limits on commercial models' ability to find crypto weaknesses — the toughest restrictions attempted since the early 1990s. Experts call the plan unworkable; the labs' 5 December statement restricted access and added safeguards but opposed a forced halt (\"American labs are not the only research labs\"). Found in full on 7 December; Bloomberg re-reported at 22:29 UTC.",
+  "src": {
+   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+   "name": "Reuters"
+  }
+ },
+ {
   "iso": "2026-12-06T22:28",
   "label": "Sun 6 Dec",
   "cat": "bitcoin",
@@ -2129,6 +2163,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288",
    "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-07",
+  "label": "Mon 7 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Build-up, 2026",
+  "flag": null,
+  "title": "Germany's BaFin urges financial firms to prepare for quantum risks",
+  "text": "Germany's financial watchdog BaFin urges financial firms to prepare for quantum-computing risks, reported by Reuters. Whether the warning cites the December discoveries is not established from the headline alone; BaFin had already set a 2030 encryption target in November coverage. First wire copies appeared around 11:48–13:18 UTC.",
+  "src": {
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQ2dCemZfRmtrNEI5NWhtOUYteERBRE1vS0xJTGhYbjJtTnpKM3hCMThublMzNTQ3cUtUdnRPb3dpV2FnbnlCeE05QU9VQTlmT3k0S2dLRUx6bk83MTlHYVBWUHNnM2Rpeno3Z3NSS09OdjBkVGhDQlJkU2tDcy1sVWFQNjRZNVRtaW9UckdDOF9laFZFTUhoaVNnNzZRQmZab25qcVZlNFZFZTVhZVk4TUlrY1J5ZUZkTVJrNmhJNGk5dFM5?oc=5",
+   "name": "Reuters (via Google News)"
   }
  },
  {
