@@ -205,7 +205,8 @@
   const ERAS = [
     // Coming up sits first so it lands at the top of the feed; it stays hidden until Future is picked.
     { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
-    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')], dock: true },
+    // ponytail: open-ended since the 30 Nov briefing; split into weekly sections if the story runs long.
+    { era: 'Since 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), Math.max(NOW, REALNOW) + DAY / 4], dock: true },
     { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
     { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
     { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
