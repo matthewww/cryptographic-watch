@@ -32,10 +32,12 @@ jobs:
           URGENT_MIN_OUTLETS: '2' # same, for headlines with urgent wording
           HN_MIN_POINTS: '100'
           BTC_MOVE_PCT: '4'       # over about three hours
+          REASONS_FILE: ${{ runner.temp }}/reasons.txt
         run: node watch/sentinel.mjs
 
+      # The main run is told what woke it, so it assesses those items first.
       - name: Start the main watch
         if: steps.poll.outputs.trigger == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run situation-watch.yml --repo "$GITHUB_REPOSITORY"
+        run: gh workflow run situation-watch.yml --repo "$GITHUB_REPOSITORY" -f reason="$(head -c 3000 "$RUNNER_TEMP/reasons.txt")"

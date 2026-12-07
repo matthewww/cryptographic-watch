@@ -93,6 +93,7 @@ async function main() {
   if (!reasons.length) return console.log('quiet: no trigger');
   console.log('TRIGGER\n- ' + reasons.join('\n- '));
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'trigger=true\n');
+  if (process.env.REASONS_FILE) fs.writeFileSync(process.env.REASONS_FILE, reasons.join('\n'));   // handed to the main run
 }
 
 if (process.argv.includes('--selftest')) {
