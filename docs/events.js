@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-06T23:07";
+window.TODAY = "2026-12-07T07:29";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2061,6 +2061,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/bitcoin/bitcoin/pull/37129",
    "name": "Bitcoin Core PR #37129"
+  }
+ },
+ {
+  "iso": "2026-12-06T14:12",
+  "label": "Sun 6 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "research basis not published",
+  "title": "Ethereum Foundation declares BN254 insecure",
+  "text": "Justin Drake and Antonio Sanso publish a security warning saying BN254, the pairing curve behind Tornado Cash, RAILGUN and Privacy Pools, \"should now be treated as insecure, including against classical, non-quantum attackers\" — the first curve named affected by a primary source in this story. Ethereum L1 and ordinary wallets are said to be unaffected; Tornado Cash users are told to calmly withdraw over the coming weeks (about 306,000 ETH, ~$444 million, in the mixer's pools, unpatchable because the curve is immutably hardcoded). Drake ties the risk to the AI labs' cryptanalytic discoveries; no research result is named. Found in coverage on 7 December: The Block reports a 9:12 a.m. ET warning and the first HN submission is 14:13 UTC, so the post went up midday 6 Dec but was missed by earlier checks.",
+  "src": {
+   "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+   "name": "Ethereum Foundation blog"
   }
  },
  {
