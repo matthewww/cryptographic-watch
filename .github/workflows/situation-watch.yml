@@ -24,7 +24,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -99,6 +99,7 @@ jobs:
         run: node watch/update-btc.mjs
 
       - name: Check for developments
+        timeout-minutes: 45 # leaves the job time to save partial work
         if: steps.cap.outputs.skip != 'true' && steps.recent.outputs.skip != 'true' && steps.ceiling.outputs.skip != 'true'
         env:
           # Claude Code talks to OpenCode Go's Anthropic-compatible endpoint. Go recognizes
@@ -120,24 +121,40 @@ jobs:
           # cannot run commands or reach the key.
           # Search happens through keyless endpoints in watch/prompt.md (Google News RSS, HN Algolia,
           # arXiv, NVD), because Claude Code's built-in WebSearch is ignored by non-Claude models.
-          # --verbose streams each turn to the log, so a slow run is visible instead of silent.
+          # stream-json logs each tool call as it happens, so a slow run is visible instead of silent
+          # (plain -p output stays empty until the very end). The raw stream is kept for the result.
           # Edit(path) rules cover Write as well, per Claude Code's own warning.
-          # Two attempts: gateways occasionally answer transient errors.
-          attempt_ok=1
+          # Retry only gateway errors. Running out of turns is not transient: a busy news day needs
+          # more fetches, so what the run already wrote is kept, saved and notified.
+          ok=1
           for attempt in 1 2; do
             rm -f watch/notify.md
-            if npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
-              --model "$MODEL" --max-turns 40 --verbose \
-              --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)" "Edit(docs/status.js)"; then
-              attempt_ok=0
-              break
-            fi
+            npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
+              --model "$MODEL" --max-turns 80 --output-format stream-json --verbose \
+              --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)" "Edit(docs/status.js)" \
+              | tee "$RUNNER_TEMP/run.jsonl" \
+              | jq -Rrc --unbuffered 'fromjson? | select(.type=="assistant") | .message.content[]? | select(.type=="tool_use") | "\(.name) \(.input.url // .input.file_path // "")"' \
+              || true
+            result=$(jq -Rr 'fromjson? | select(.type=="result") | .subtype' "$RUNNER_TEMP/run.jsonl" | tail -n1)
+            echo "Result: ${result:-none}"
+            [ "$result" = success ] && { ok=0; break; }
+            [ "$result" = error_max_turns ] && { echo "::warning::Ran out of turns; keeping what it wrote"; ok=0; break; }
             [ "$attempt" = 1 ] && { echo "::warning::Check attempt failed (often transient); retrying after a pause"; sleep 90; }
           done
-          exit $attempt_ok
+          exit $ok
 
+      # Runs even after a failed or timed-out check, so partial work is not lost, but only
+      # while the timeline and status files still parse; otherwise this run's edits are dropped.
       - name: Save state
+        if: always()
         run: |
+          if ! node -e "
+            const vm = require('vm'), fs = require('fs'), c = { window: {} };
+            for (const f of ['docs/events.js', 'docs/status.js']) vm.runInNewContext(fs.readFileSync(f, 'utf8'), c);
+            if (!Array.isArray(c.window.EVENTS) || !c.window.EVENTS.length) throw new Error('no events');"; then
+            echo "::warning::Timeline or status no longer parses; dropping this run's edits to them and to the state"
+            git checkout -- docs/events.js docs/status.js watch/state.md
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add watch/state.md docs/events.js docs/status.js docs/btc.js
