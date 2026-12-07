@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-07T07:29";
+window.TODAY = "2026-12-07T13:04";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2095,6 +2095,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.3",
    "name": "Mysten Labs release notes"
+  }
+ },
+ {
+  "iso": "2026-12-06T20:13",
+  "label": "Sun 6 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "The week of 30 November 2026",
+  "flag": "statement, hedged",
+  "title": "Vitalik: Ethereum's validator curve is no longer comfortably safe",
+  "text": "In X posts explaining the same-day BN254 warning, Buterin says the signature system Ethereum validators use (BLS12-381) has dropped from \"comfortably safe\" to \"maybe within nation-state reach\", and that whisper networks which were \"early and correct\" on previous revelations point strongly toward elliptic curves being significantly weakened — \"not laptop-attackable but also no longer 128-bit\" — consistent with the labs' 5 December statement. Stacked with BN254's ~78 bits it \"might drop to ~60 bits\" (his speculation). The Ethereum post-quantum consensus roadmap has been \"reworked over the past five weeks\"; hash-based cryptography is the answer. Cryptographer Ian Miers says it \"matches what I am hearing\" (third-hand); Ledger's CTO disputes the bit estimates. The second curve named in this story, after BN254 — a statement, not a confirmed break, and no research result is named. The exact time of the X posts is unknown; this timestamp is The Block's report.",
+  "src": {
+   "url": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
+   "name": "The Block"
   }
  },
  {
