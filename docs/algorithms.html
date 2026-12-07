@@ -202,7 +202,7 @@
               <span class="chip"><b>P-256</b><small>TLS, CA keys</small></span>
               <span class="chip"><b>X25519</b><small>TLS, Signal</small></span>
               <span class="chip"><b>Ed25519</b><small>SSH, signing</small></span>
-              <span class="chip"><b>BLS12-381</b><small>pairing &middot; not named</small></span>
+              <span class="chip"><b>BLS12-381</b><small>pairing &middot; Buterin: "no longer comfortably safe"</small></span>
             </div>
           </div>
           <div class="zone hold">
@@ -220,7 +220,7 @@
       <!-- still inside Shor, but outside the ECC concern -->
       <div class="region factoring">
         <div class="rlab"><span class="tag">Factoring &amp; finite-field log</span><span class="sub">quantum-only threat &middot; reportedly intact</span></div>
-        <p>Inside the quantum blast radius but, so far, outside the classical one. No library has touched these; NSA even keeps RSA-3072 as a stopgap. Cloudflare's Prince is the lone voice saying to assume RSA is affected too.</p>
+        <p>Inside the quantum blast radius but, so far, outside the classical one. No library has touched these; NSA even keeps RSA-3072 as a stopgap. Cloudflare's Prince is the lone voice saying to assume RSA is affected too; a Financial Times report, cited by Al Jazeera, says the labs' flaws do not relate to RSA.</p>
         <div class="chips">
           <span class="chip"><b>RSA-2048</b><small>today's default</small></span>
           <span class="chip"><b>RSA-3072</b><small>NSA stopgap</small></span>

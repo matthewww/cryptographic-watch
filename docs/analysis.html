@@ -115,6 +115,8 @@
     <li>New section, "A curve finally named": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
     <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
     <li>New "likely target" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
+    <li>New section, "How long they have known": Reuters says the labs paused cryptography work at the NSA's request, Anthropic since October. The rediscoverability card rises to High.</li>
+    <li>RSA card rises to Medium-high. Vitalik Buterin's "no longer comfortably safe" verdict on BLS12-381 added to the named-curve section.</li>
   </ul>
   <details class="older">
     <summary>Earlier updates</summary>
@@ -133,7 +135,7 @@
       <div class="row named"><dt>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
       <div class="row likely"><dt>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
       <div class="row likely"><dt>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
-      <div class="row open"><dt>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span></dd></div>
+      <div class="row open"><dt>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span><span class="alg"><b>BLS12-381</b><small>Ethereum validators &middot; Buterin: "no longer comfortably safe"</small></span></dd></div>
       <div class="row safe"><dt>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
     </dl>
     <a class="map" href="algorithms.html">See every algorithm placed by exposure &rarr;</a>
@@ -166,6 +168,7 @@
     <li><span>"I just heard from a reliable source that <b>ECC P-256 was broken</b>." Detail unknown, claim unverified.</span><span class="who">Schneier, 3 Dec</span></li>
     <li><span>Reads the advisory as implicating <b>P-256 and Ed25519</b>, not RSA.</span><span class="who">Valsorda</span></li>
     <li><span>NIST post-quantum standards unaffected; the discovery unrelated to the lattice papers; methods will not be published.</span><span class="who">Joint statement, 5 Dec</span></li>
+    <li><span>Asked the three labs to pause AI cryptography research; weighing security clearances, a <b>first look</b> at any significant finding, and limits on what <b>commercial models</b> can find.</span><span class="who">NSA, per Reuters, 6 Dec</span></li>
   </ul>
   <p style="margin-top:14px">You do not recommend RSA 3072, keep P-384, and yank P-256 trust on a 15-week clock unless the problem is specifically 256-bit elliptic curves and the fix is "bigger curve now, post-quantum later".</p>
 
@@ -185,6 +188,12 @@
   <h2>A curve finally named</h2>
   <p>On 6 December the Ethereum Foundation (Justin Drake and Antonio Sanso) said BN254 "should now be treated as insecure, including against classical, non-quantum attackers". It is the first curve a primary source has named broken in this story.</p>
   <p>Read it carefully. BN254 is a pairing curve used by SNARK systems such as Tornado Cash and RAILGUN, not a signature curve. Ethereum L1, ordinary wallets and Bitcoin are untouched, the post names no algorithm, and it does not cite the labs or the NSA. So it does not confirm that P-256 or secp256k1 is broken. It does fit the shape of the warnings: a classical advance against a real curve, disclosed with no mechanism, that a co-author says open models will reproduce within months.</p>
+  <p>The same evening Vitalik Buterin said BLS12-381, the curve Ethereum validators sign with, has gone from "comfortably safe" to "maybe within nation-state reach". He relays "whisper networks" pointing to elliptic curves "having been significantly weakened": "not laptop-attackable but also no longer 128-bit". That is a hedged, third-hand account, and he says the people with direct knowledge have not spoken. Ian Miers says it "matches what I am hearing"; Ledger's CTO Charles Guillemet calls the bit estimates unreviewed (The Block).</p>
+
+  <h2>How long they have known</h2>
+  <p>Reuters, on two unnamed sources, says Google, OpenAI and Anthropic paused AI-powered cryptography research at the NSA's request: Anthropic "since October", Google "in November". The New York Times reported the OpenAI and Anthropic pauses on 3 December. None of the four parties commented.</p>
+  <p>Set that against the public dates. On 16 October Anthropic's red team published that Claude had traced the NIST curve seeds to an old random-number generator, and said plainly: "This is not a cryptographic break, new attack, or weakness". Chrome swapped its own P-256 signing key around 21 November. The government spoke on 2 December, the labs on 5 December.</p>
+  <p><strong>Inference (medium):</strong> the discovery was in hand by October at the latest, about two months before anyone said a word. The 2 December date and the 15-week deadlines look planned, not reactive, and Chrome's quiet key swap reads as advance notice.</p>
 
   <h2>Best inference</h2>
   <div class="cards">
@@ -198,15 +207,15 @@
     </div>
     <div class="card">
       <div class="top"><span class="claim">It weakens the curves, it does not break them yet</span><span class="cf med">Medium-high</span></div>
-      <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive.</p>
+      <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive. Buterin's whisper-network figure, "not laptop-attackable but also no longer 128-bit", describes exactly this, though it is third-hand.</p>
     </div>
     <div class="card">
-      <div class="top"><span class="claim">The real reason for the secrecy is that it is rediscoverable</span><span class="cf med">Medium-high</span></div>
-      <p>Two labs found it <strong>separately</strong>, each while testing its own unreleased models. That convergence is the tell: the method is within reach of any frontier model pointed at the problem, so an adversary with comparable models can derive it too. That explains not publishing methods, restricting access, and adding model safeguards. They are not guarding a trick nobody else can find; they are buying time against one that is, and that clock runs short.</p>
+      <div class="top"><span class="claim">The real reason for the secrecy is that it is rediscoverable</span><span class="cf hi">High</span></div>
+      <p>Two labs found it <strong>separately</strong>, each while testing its own unreleased models. That convergence is the tell: the method is within reach of any frontier model pointed at the problem, so an adversary with comparable models can derive it too. That explains not publishing methods, restricting access, and adding model safeguards. The NSA now acts on the same reading: Reuters says it wants limits on what <strong>commercial</strong> models can find, and the labs answer that "American labs are not the only research labs". They are not guarding a trick nobody else can find; they are buying time against one that is, and that clock runs short.</p>
     </div>
     <div class="card">
-      <div class="top"><span class="claim">RSA is probably not the primary target</span><span class="cf med">Medium</span></div>
-      <p>The agency guidance treats larger RSA as a refuge. Prince's RSA caution reads as precaution or his separate briefing, not the core discovery.</p>
+      <div class="top"><span class="claim">RSA is probably not the primary target</span><span class="cf med">Medium-high</span></div>
+      <p>The agency guidance treats larger RSA as a refuge, and Go's new off-switch says "Neither setting excludes RSA." Former NSA cybersecurity director Rob Joyce says there was no RSA break, and Al Jazeera cites a Financial Times report that the flaws do not relate to RSA (not checked against the FT itself). Prince's RSA caution reads as precaution or his separate briefing, not the core discovery.</p>
     </div>
   </div>
 
@@ -245,13 +254,13 @@
     <li><b>Whether it reaches secp256k1.</b> Nobody with knowledge of the discovery has said either way.</li>
     <li><b>Whether X25519 and Ed25519 are hit as hard as P-256</b>, or named only by family resemblance.</li>
     <li><b>Prince's "worse than RSA-2048" and the "siloed" briefing.</b> It does not fit the rest. No conclusion should rest on it.</li>
-    <li><b>Whether a method this findable stays secret at all.</b> If the rediscoverability reading holds, it leaks on some timeline rather than never, and the first-half-2027 migration dates are the industry's bet on that window.</li>
+    <li><b>Whether a method this findable stays secret at all.</b> If the rediscoverability reading holds, it leaks on some timeline rather than never, and the first-half-2027 migration dates are the industry's bet on that window. The NSA's reported push to limit commercial models is an attempt to stretch it.</li>
   </ul>
 
   <div class="bottom">
     <h2>Bottom line</h2>
     <p>Read through the actions rather than the words, and the most likely hidden fact is this: researchers testing frontier AI models found a new classical attack that weakens 256-bit elliptic curves, repeatable enough that two labs hit it independently, serious enough to retire P-256 on a 15-week clock, but short of a push-button break today.</p>
-    <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE.</p>
+    <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE, and why the NSA reportedly wants a hand on what commercial models can find.</p>
     <p class="turn">The single signal that would flip this: any credible sign that RSA, not ECC, is the real target. At that point Prince's comments move from outlier to signal.</p>
   </div>
 

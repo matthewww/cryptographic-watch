@@ -6,10 +6,10 @@ A distilled, machine-readable summary for auditing code and configuration. It fo
 
 ## Current reading
 
-- In late November 2026 Anthropic and OpenAI said researchers at both labs separately found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models. They have not named the algorithm or published a method. NIST post-quantum standards are not affected.
+- On 5 December 2026 Anthropic and OpenAI said researchers at both labs separately found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models. They have not named the algorithm or published a method. NIST post-quantum standards are not affected. Reuters reports the labs paused this research at the NSA's request, Anthropic since October, so the finding is at least two months old.
 - Agencies, browsers and library maintainers all act as if the target is **256-bit elliptic curves** (P-256 first, very likely X25519 and Ed25519), weakened by a **classical** (non-quantum) advance. Confidence: high, by inference.
 - The fixes are on deadlines, not emergency revocation: it reads as a cut in security margin that forces migration, not a push-button break today. Confidence: medium-high.
-- RSA is probably not the target. Agencies keep RSA-3072 as a stopgap. Confidence: medium.
+- RSA is probably not the target. Agencies keep RSA-3072 as a stopgap, and a Financial Times report (cited by Al Jazeera) says the flaws do not relate to RSA. Confidence: medium-high.
 - The one curve a primary source has named insecure is **BN254**, a pairing curve used by SNARK systems (Ethereum Foundation, 6 December 2026), "including against classical, non-quantum attackers".
 - The method is likely rediscoverable by other frontier models, so assume the window before it is public or reproduced is months, not years.
 
@@ -24,9 +24,9 @@ What would change this guidance: credible word that RSA is the real target, a pu
 | X25519 (Curve25519 ECDH) | Likely, same security level | High (inferred) | Use hybrid X25519MLKEM768 for key exchange; P-384 where hybrid is unavailable |
 | Ed25519 (EdDSA) | Likely, same security level | High (inferred) | Move signing keys to P-384 (ES384) or RSA-3072; plan ML-DSA |
 | secp256k1 (Bitcoin, Ethereum accounts) | Open question, named by nobody | Unconfirmed | Avoid public-key and address reuse; track chain migration proposals |
-| BLS12-381 | Same family as BN254, not named | Unconfirmed | Watch; no action beyond inventory |
+| BLS12-381 | Same family as BN254; Vitalik Buterin calls it "no longer comfortably safe" (hedged, 6 December 2026) | Unconfirmed | Inventory; follow your protocol's post-quantum plan (Ethereum is accelerating its) |
 | P-384, P-521, Ed448 | Interim stopgap | Standard | Preferred classical choice now; still breakable by a large quantum computer |
-| RSA-2048 | Quantum-only threat | Medium | Fine for existing short-lived use; use 3072+ for new long-lived keys |
+| RSA-2048 | Quantum-only threat | Medium-high | Fine for existing short-lived use; use 3072+ for new long-lived keys |
 | RSA-3072 and larger | Interim stopgap | Standard | Acceptable classical refuge |
 | Finite-field DH, DSA | Quantum-only threat | Standard | DSA is deprecated anyway; prefer ECDHE P-384 or hybrid |
 | ML-KEM (Kyber, FIPS 203) | Post-quantum target | Standard | Adopt in hybrid key exchange now |
@@ -58,6 +58,7 @@ What would change this guidance: credible word that RSA is the real target, a pu
 - The same capability finds ordinary bugs and leaked secrets faster. Treat secret scanning, dependency patching speed and short credential lifetimes as part of crypto hygiene.
 - Do not rely on obscurity or on "nobody will find it": rotate exposed keys, remove secrets from history, and assume recorded traffic will be read later.
 - Track security advisories from your crypto libraries and platform vendors on a fast path; library defaults moved within days in December 2026 (Go, OpenSSH, rustls).
+- Do not plan around AI-assisted cryptanalysis staying available. The NSA is reportedly weighing security clearances for such work and limits on what commercial models can find (Reuters, 6 December 2026).
 
 ## What to search for
 
@@ -96,4 +97,5 @@ Patterns are case-insensitive starting points. Confirm each hit by reading the c
 
 ## Change log
 
+- 7 December 2026, evening: RSA confidence raised to medium-high; BLS12-381 note; the finding dated to October at the latest; NSA research limits under AI-era risks; corrected the joint statement's date.
 - 7 December 2026: first version.
