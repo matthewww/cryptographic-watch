@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-07T15:42";
+window.TODAY = "2026-12-07T22:45";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1557,6 +1557,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-03",
+  "label": "Thu 3 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Stripe commits to post-quantum key exchange by year end",
+  "text": "Stripe's head of security writes that the payments company expects to support post-quantum key exchange algorithms for compatible clients across its customer-facing dashboard and API by 31 December 2026, that many internal systems already use post-quantum cryptography, and that adoption is expanding across payments, treasury, AI and crypto services. No algorithm named, no indication of any impact on its systems. Found in coverage on 7 December.",
+  "src": {
+   "url": "https://stripe.com/blog/pqc",
+   "name": "Stripe"
+  }
+ },
+ {
   "iso": "2026-12-03T02:00",
   "label": "Wed 2 to Thu 3 Dec",
   "cat": "policy",
@@ -2214,6 +2231,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum",
    "name": "Bitcoin Magazine (also Crypto Briefing)"
+  }
+ },
+ {
+  "iso": "2026-12-07T16:00",
+  "label": "Mon 7 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Coinbase funds post-quantum Bitcoin signatures",
+  "text": "Coinbase donates $1 million plus engineering support to Localhost Research, the Bay Area nonprofit whose post-quantum cryptography group — led by Stanford's Dan Boneh and Benedikt Bünz — proposed the NAEST hash-and-AES signature scheme for Bitcoin on 30 November (about 7,210-byte signatures against Bitcoin's 64-byte Schnorr). Coinbase engineers and cryptographers including Yehuda Lindell will collaborate with Localhost; the CISO says the funding accelerates work that mostly predates the warnings. The first consortium-member contribution announced since the nine developers' 3 December plan.",
+  "src": {
+   "url": "https://www.coinbase.com/blog/coinbase-donates-1-million-to-localhost-research",
+   "name": "Coinbase"
+  }
+ },
+ {
+  "iso": "2026-12-07T16:35",
+  "label": "Mon 7 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proof of concept",
+  "title": "Avalanche publishes a working ML-DSA verification precompile",
+  "text": "Ava Labs posts a working proof-of-concept for native post-quantum signature verification in the EVM: an ML-DSA (NIST FIPS 204) precompile covering all three security levels, with an ERC-1271 isValidSignature hook for smart-contract wallets and optional on-chain public-key storage referenced by a 20-byte address. A phased roadmap follows covering TLS certificates, P-Chain and X-Chain transaction signing and interchain messaging, with SLH-DSA planned. Code is public for review in libevm PR #329; nothing activated on mainnet.",
+  "src": {
+   "url": "https://www.avalanche.com/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
+   "name": "Ava Labs"
   }
  },
  {
