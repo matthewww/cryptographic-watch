@@ -203,8 +203,9 @@
 
   // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
   const ERAS = [
-    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')], dock: true },
+    // Coming up sits first so it lands at the top of the feed; it stays hidden until Future is picked.
     { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
+    { era: 'The week of 30 November 2026', short: 'This Week', dom: [ms('2026-11-29'), ms('2026-12-06T12:00')], dock: true },
     { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
     { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
     { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
@@ -229,7 +230,8 @@
     btc: { label: 'BTC', data: BTC, log: true, at: t => { const p = nearest(BTC, t, 3 * DAY); return p ? 'BTC ' + usd(p[1]) : ''; } },
     off: { label: 'No backdrop', data: null, at: () => '' },
   };
-  let cur = 0, activeRow = null;
+  const FUT = ERAS.findIndex(E => E.era === 'Coming up'), FUTK = ERAS.findIndex(E => E.short === 'Future');
+  let cur = 1, activeRow = null, showFuture = false;
   const cats = new Set(Object.keys(CATS)); let majorOnly = false, latestOnly = false;
 
   // ---- Hero ----
@@ -284,7 +286,7 @@
   chips.append(la);
   const added = new Set(S.added || []);
   function applyFilters() {
-    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major) && (!latestOnly || added.has(r.e.iso)));
+    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major) && (!latestOnly || added.has(r.e.iso)) && (r.k !== FUT || showFuture));
     secs.forEach((s, k) => {
       const n = rows.filter(r => r.k === k && !r.el.hidden).length;
       s.hidden = !n; s.querySelector('small').textContent = n + (n === 1 ? ' event' : ' events');
@@ -298,9 +300,12 @@
   ERAS.forEach((E, k) => {
     if (!E.dock) return;   // only the four selector ranges get a dock button
     const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
-    b.onclick = E.era
-      ? () => secs[k].scrollIntoView({ behavior: 'smooth', block: 'start' })   // This Week: jump to its feed section
-      : () => { cur = k; renderStrip(); };   // overview ranges: the strip alone spans the window
+    b.onclick = () => {
+      showFuture = k === FUTK; applyFilters();   // the Coming up section exists only while Future is picked
+      const go = E.era ? secs[k] : showFuture ? secs[FUT] : null;
+      if (go) go.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!E.era) { cur = k; renderStrip(); }   // overview ranges: the strip alone spans the window
+    };
     seg.append(b);
   });
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
@@ -333,7 +338,8 @@
     const top = headerBottom();
     const r = rows.find(r => !r.el.hidden && r.el.getBoundingClientRect().bottom > top + 6);
     if (!r) return;
-    if (r.k !== cur) { cur = r.k; renderStrip(); }
+    const k = r.k === FUT ? FUTK : r.k;   // reading Coming up keeps the Future range on the strip
+    if (k !== cur) { cur = k; renderStrip(); }
     activeRow = r;
     play.style.transform = `translateX(${sx(r.t)}px)`;
     const v = r.e.future ? '' : BACK.btc.at(r.t);

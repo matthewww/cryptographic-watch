@@ -26,6 +26,11 @@
   h1 { font-size: 26px; line-height: 1.12; letter-spacing: -.015em; margin: 0 0 6px; }
   .dek { font-size: 16px; color: var(--ink-2); margin: 0 0 16px; }
   .updated { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+  .log { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #c3c3c3; }
+  .log li { margin: 2px 0; }
+  .older { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .older summary { cursor: pointer; }
+  .older .updated { margin-top: 10px; }
 
   .note { margin: 18px 0 30px; padding: 12px 14px; border-radius: 12px; background: var(--surface);
     border: 1px solid var(--ring); border-left: 3px solid var(--ai); font-size: 13.5px; color: #cdcdcd; }
@@ -86,7 +91,20 @@
 
   <h1>What the warnings add up to</h1>
   <p class="dek">Many people have said one piece each. Read them side by side and they point to what Anthropic and OpenAI are holding back.</p>
+  <!-- Update log: newest entry open here, each older one moves into the fold below, newest first. -->
   <p class="updated" id="updated">Updated 7 December 2026</p>
+  <ul class="log">
+    <li>New section, "A curve finally named": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
+    <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
+    <li>Linked the new algorithm map.</li>
+  </ul>
+  <details class="older">
+    <summary>Earlier updates</summary>
+    <p class="updated">5 December 2026</p>
+    <ul class="log">
+      <li>First version: the three threads, the defensive moves, the library commits, and the inference cards.</li>
+    </ul>
+  </details>
 
   <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (see below). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
 
