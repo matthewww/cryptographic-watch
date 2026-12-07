@@ -340,7 +340,7 @@
     const seg = D.slice(a, b + 1); if (seg.length < 2) return none();
     const tf = bd.log ? Math.log10 : v => v;   // Bitcoin price is log-scaled; a 0-100% score is not.
     let lo = tf(Math.min(...seg.map(p => p[1]))), hi = tf(Math.max(...seg.map(p => p[1])));
-    const pad = Math.max((hi - lo) * .12, bd.log ? .02 : 1); lo -= pad; hi += pad;
+    const pad = Math.max((hi - lo) * .12, bd.log ? .02 : 1); hi += pad;   // pad the top only, so the low sits on the baseline
     const sy = p => 10 + (1 - (tf(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
     readoutScale = { tf, lo, hi };   // the hover readout places its dot on the line with this
     const line = seg.map(([t, p], k) => `${k ? 'L' : 'M'}${sx(t).toFixed(1)} ${sy(p).toFixed(1)}`).join('');
