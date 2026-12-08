@@ -149,20 +149,17 @@
   body { max-width: 1100px; font-size: 15px; }
   .hero { padding: 24px 24px 12px; }
   .hero h1 { font: 600 26px/1.15 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.015em;
-    background: linear-gradient(90deg, #f2f2f2 0%, #c9d3e0 55%, #8fa3bd 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    background: linear-gradient(180deg, #f7f7f7 15%, #b4c1d3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
     width: fit-content; }
   .hero .upd { font-size: 13px; }
   .fnd { font-size: 12px; padding: 4px 11px; }
-  .about { display: none; }
-  /* The About text sits in the header instead of a dialog. */
-  .hero #aboutDlg { display: block; position: static; max-width: none; width: 100%; margin: 14px 0 0; padding: 12px 16px;
-    background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; }
-  .hero #aboutDlg p:last-of-type { margin: 0; }
+  /* The About text sits in a header panel instead of a dialog. */
+  .intro { margin: 14px 0 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; }
+  .intro p { font-size: 14px; color: var(--ink-2); margin: 0 0 4px; }
+  .intro p:last-child { margin: 0; }
   /* Major only sits with Latest additions on the right. */
   .chip.latest { margin-left: 0; }
   .chips div > .chip:nth-last-child(2) { margin-left: auto; }
-  .hero #aboutDlg :is(h2, .dlgclose) { display: none; }
-  .hero #aboutDlg p { font-size: 14px; color: var(--ink-2); margin: 0 0 4px; }
   .dock { width: min(100%, 1100px); padding: 10px 24px 12px; }
   .seg { width: 420px; }
   .seg button { height: 32px; }
@@ -205,13 +202,11 @@
     <h1>Cryptographic Watch</h1>
     <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button>
   </div>
-  <div class="uprow"><p class="upd" id="upd"></p><button class="about" id="about">About</button></div>
-  <dialog id="aboutDlg">
-    <h2>About Cryptographic Watch</h2>
+  <div class="uprow"><p class="upd" id="upd"></p></div>
+  <div class="intro">
     <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
     <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
-    <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
-  </dialog>
+  </div>
 </header>
 
 <div class="dock">
@@ -486,7 +481,6 @@
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="desktop.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'desktop', t: Date.now() })); } catch { } });
-  $('about').onclick = () => $('aboutDlg').showModal();
 
   // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
   const dock = document.querySelector('.dock'), aurora = $('aurora'), actx = aurora.getContext('2d');
