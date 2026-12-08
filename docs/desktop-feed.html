@@ -150,17 +150,22 @@
   .fnd { font-size: 12px; padding: 4px 11px; }
   .about { display: none; }
   /* The About text sits in the header instead of a dialog. */
-  .hero #aboutDlg { display: block; position: static; max-width: 80ch; margin: 8px 0 0; padding: 0; border: 0; background: none; }
+  .hero #aboutDlg { display: block; position: static; max-width: none; width: 100%; margin: 14px 0 0; padding: 12px 16px;
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; }
+  .hero #aboutDlg p:last-of-type { margin: 0; }
+  /* Major only sits with Latest additions on the right. */
+  .chip.latest { margin-left: 0; }
+  .chips div > .chip:nth-last-child(2) { margin-left: auto; }
   .hero #aboutDlg :is(h2, .dlgclose) { display: none; }
   .hero #aboutDlg p { font-size: 14px; color: var(--ink-2); margin: 0 0 4px; }
   .dock { width: min(100%, 1100px); padding: 10px 24px 12px; }
   .seg { width: 420px; }
   .seg button { height: 32px; }
   .seg button:hover { color: var(--ink); }
-  .strip { height: 160px; cursor: crosshair; }
+  .strip { height: 160px; cursor: grab; }
+  .strip.live { cursor: grabbing; }
+  .strip .exp { cursor: pointer; }
   .dock.expanded .strip { height: 380px; }
-  .dock::after { content: "Scroll to zoom · shift-scroll to pan · double-click to reset"; position: absolute; right: 24px; top: 19px;
-    font-size: 12px; color: var(--ink-2); }
   .strip .tip { position: absolute; z-index: 4; pointer-events: none; transform: translate(-50%, -100%); margin-top: -10px;
     background: var(--ink); color: var(--page); border-radius: 8px; padding: 5px 10px; font-size: 13px; max-width: 300px; }
   .strip .tip b { display: block; font-size: 11.5px; opacity: .7; }
@@ -327,7 +332,7 @@
   const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
   mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); applyFilters(); };
   chips.append(mj);
-  const la = document.createElement('button'); la.className = 'chip latest'; la.textContent = 'Latest adds'; la.setAttribute('aria-pressed', 'false');
+  const la = document.createElement('button'); la.className = 'chip latest'; la.textContent = 'Latest additions'; la.setAttribute('aria-pressed', 'false');
   la.title = 'Only what the last watch run added';
   la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); applyFilters(); };
   chips.append(la);
@@ -419,26 +424,37 @@
     for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden && Math.abs(r.t - t) < gap) { gap = Math.abs(r.t - t); best = r; }
     if (best && best !== activeRow) { activeRow = best; best.el.scrollIntoView({ block: 'start' }); }
   }
-  strip.addEventListener('pointerdown', e => { strip.setPointerCapture(e.pointerId); strip.classList.add('live'); scrub(e); });
-  strip.addEventListener('pointermove', e => { if (strip.classList.contains('live')) scrub(e); });
-  ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, () => strip.classList.remove('live')));
-
-  // Desktop: wheel zooms around the pointer, sideways wheel or shift-wheel pans, double-click resets.
+  // Desktop: drag grabs and pans the timeline, a click without movement jumps the feed, wheel zooms
+  // around the pointer (sideways trackpad swipes pan), double-click resets.
   const ALL = ERAS.find(E => E.short === 'All').dom0;
   const movePlay = () => { if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`; };   // not sync(): that re-picks the period from the feed
+  function setDom(a, w) {
+    a = Math.min(Math.max(a, ALL[0]), ALL[1] - w);   // stay inside 1993 to 2028
+    ERAS[cur].dom = [a, a + w];
+    renderStrip(); movePlay(); hideTip();
+  }
+  let grab = null;
+  strip.addEventListener('pointerdown', e => {
+    if (e.target.closest('.exp')) return;   // capturing here would steal the expand button's click
+    strip.setPointerCapture(e.pointerId); strip.classList.add('live');
+    grab = { x: e.clientX, dom: ERAS[cur].dom.slice(), moved: false };
+  });
+  strip.addEventListener('pointermove', e => {
+    if (!grab) return;
+    const dx = e.clientX - grab.x;
+    if (Math.abs(dx) > 3) grab.moved = true;
+    if (grab.moved) { const span = grab.dom[1] - grab.dom[0]; setDom(grab.dom[0] - dx / strip.clientWidth * span, span); }
+  });
+  ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, e => {
+    if (grab && !grab.moved && n === 'pointerup') live ? pickA(e) : scrub(e);
+    grab = null; strip.classList.remove('live');
+  }));
   strip.addEventListener('wheel', e => {
     e.preventDefault();
     const box = strip.getBoundingClientRect(), D = ERAS[cur].dom, span = D[1] - D[0];
-    const f = (e.clientX - box.left) / box.width, pan = e.shiftKey ? e.deltaY : e.deltaX;
-    let a, b;
-    if (Math.abs(pan) > Math.abs(e.shiftKey ? 0 : e.deltaY)) { a = D[0] + pan / box.width * span; b = a + span; }
-    else {
-      const next = Math.min(Math.max(span * Math.exp(e.deltaY * .0015), DAY / 4), ALL[1] - ALL[0]), at = D[0] + f * span;
-      a = at - f * next; b = at + (1 - f) * next;
-    }
-    const w = b - a; a = Math.min(Math.max(a, ALL[0]), ALL[1] - w);   // stay inside 1993 to 2028
-    ERAS[cur].dom = [a, a + w];
-    renderStrip(); movePlay(); hideTip();
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return setDom(D[0] + e.deltaX / box.width * span, span);
+    const f = (e.clientX - box.left) / box.width, next = Math.min(Math.max(span * Math.exp(e.deltaY * .0015), DAY / 4), ALL[1] - ALL[0]);
+    setDom(D[0] + f * span - f * next, next);
   }, { passive: false });
   strip.addEventListener('dblclick', () => { ERAS[cur].dom = ERAS[cur].dom0.slice(); renderStrip(); movePlay(); });
 
@@ -577,7 +593,7 @@
     if (e.propertyName !== 'height') return;
     if (live) fitA(); else { renderStrip(); sync(); }   // redraw only when collapsed size is real
   });
-  aurora.addEventListener('pointerdown', e => {
+  function pickA(e) {   // called from the strip's pointerup, so a drag never triggers it
     if (!live) return;
     const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
     let best = null, bd = 28;
@@ -586,7 +602,7 @@
     ripples.push({ x: best.x, y: best.y, c: ACOL[best.r.e.cat], r: best.s / 2 + 2, t0: performance.now() });
     best.r.el.open = true;
     best.r.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }
 
   applyFilters();
   // The watch publishes new data several times a day; notice and reload when it does.
