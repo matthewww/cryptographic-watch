@@ -161,11 +161,15 @@
   /* Major only sits with Latest additions on the right. */
   .chip.latest { margin-left: 0; }
   .chips div > .chip:nth-last-child(2) { margin-left: auto; }
-  .dock { width: min(100%, 1100px); padding: 10px 24px 12px; }
-  .seg { width: 420px; }
-  .seg button { height: 32px; }
-  .seg button:hover { color: var(--ink); }
-  .strip { height: 160px; cursor: grab; }
+  /* Desktop dock: compact text tabs and a tight frame, not thumb-sized controls. */
+  .dock { width: min(100%, 1100px); padding: 6px 24px 10px; background: rgba(14,14,14,.94); }
+  .seg { display: flex; gap: 2px; width: auto; padding: 0; background: none; border-radius: 0; }
+  .seg button { height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12px; }
+  .seg button:hover { color: var(--ink); background: var(--surface); }
+  .seg button[aria-pressed="true"] { background: var(--raised); font-weight: 600; }
+  .strip { height: 160px; margin-top: 6px; border-radius: 6px; cursor: grab; }
+  .exp { width: 22px; height: 22px; top: 5px; right: 5px; }
+  .exp::after { width: 7px; height: 7px; }
   .strip.live { cursor: grabbing; }
   .strip .exp { cursor: pointer; }
   .dock.expanded .strip { height: 380px; }
@@ -386,6 +390,7 @@
     const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
     svg += `<text x="6" y="${H - 4}">${fmt(a + span * .02, o)}</text><text x="${W - 6}" y="${H - 4}" text-anchor="end">${fmt(b - span * .02, o)}</text>`;
     mini.innerHTML = svg;
+    if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`;   // keep the playhead on its event when the range changes
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k !== undefined && +x.dataset.k === cur)));
   }
 

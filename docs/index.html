@@ -344,6 +344,7 @@
     const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
     svg += `<text x="6" y="${H - 4}">${fmt(a + span * .02, o)}</text><text x="${W - 6}" y="${H - 4}" text-anchor="end">${fmt(b - span * .02, o)}</text>`;
     mini.innerHTML = svg;
+    if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`;   // keep the playhead on its event when the range changes
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k !== undefined && +x.dataset.k === cur)));
   }
 
