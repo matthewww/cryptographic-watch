@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-07T22:45";
+window.TODAY = "2026-12-08T05:10";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2265,6 +2265,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.avalanche.com/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
    "name": "Ava Labs"
+  }
+ },
+ {
+  "iso": "2026-12-07T22:53",
+  "label": "Mon 7 Dec",
+  "cat": "bitcoin",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal",
+  "title": "The nine developers publish a joint post-quantum design",
+  "text": "Antoine Poinsot posts \"Design for a Bitcoin cryptography upgrade\" on Delving Bitcoin, co-signed by the group behind the 3 December commitment (Pieter Wuille, Tim Ruffing, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch and Andrew), saying \"confidence in one of these assumptions, secp256k1's ECDLP, seems to be eroding today\" — the group's first public tie between the December discoveries and Bitcoin's own curve. The design: a new output type committing to a Tapscript-like Merkle tree of scripts, no hardfork needed; post-quantum leaves signed with SHRINCS, a hash-based scheme whose security rests only on SHA-256 (up to 5,777-byte signatures, or 548 bytes on an optimised stateful path), pure or hybridised with P-521; ECC leaves use P-521, the largest standardised prime-field curve, not secp256k1; and a consensus tripwire lets a later soft fork disable ECC leaves. ML-DSA and the other NIST schemes are rejected as too young on this timeline. The group intends to produce BIP drafts with code. First press coverage around 00:15 UTC on 8 December; legacy coins, including Satoshi-era ones, are not addressed, and several replies argue secp256k1 should stay as a hybrid option.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+   "name": "Delving Bitcoin"
   }
  },
  {
