@@ -157,8 +157,14 @@
   .seg { width: 420px; }
   .seg button { height: 32px; }
   .seg button:hover { color: var(--ink); }
-  .strip { height: 110px; cursor: crosshair; }
-  .dock.expanded .strip { height: 340px; }
+  .strip { height: 160px; cursor: crosshair; }
+  .dock.expanded .strip { height: 380px; }
+  .dock::after { content: "Scroll to zoom · shift-scroll to pan · double-click to reset"; position: absolute; right: 24px; top: 19px;
+    font-size: 12px; color: var(--ink-2); }
+  .strip .tip { position: absolute; z-index: 4; pointer-events: none; transform: translate(-50%, -100%); margin-top: -10px;
+    background: var(--ink); color: var(--page); border-radius: 8px; padding: 5px 10px; font-size: 13px; max-width: 300px; }
+  .strip .tip b { display: block; font-size: 11.5px; opacity: .7; }
+  .strip .tip[hidden] { display: none; }
   .strip text { font-size: 11px; }
   .chips div { padding: 0 24px; }
   .chip { font-size: 13px; height: 30px; }
@@ -180,7 +186,7 @@
     color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--ring); }
   .srcbtn:hover { text-decoration-color: var(--ink); }
   .row .body .srcbtn { display: inline-block; margin-top: 6px; }
-  .foot { padding: 24px 24px 200px; font-size: 13px; }
+  .foot { padding: 24px 24px 260px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -342,6 +348,7 @@
     if (!E.dock) return;   // only the four selector ranges get a dock button
     const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
     b.onclick = () => {
+      for (const P of ERAS) P.dom = P.dom0.slice();   // picking a period clears any zoom
       showFuture = k === FUTK; applyFilters();   // the Coming up section exists only while Future is picked
       // This Week goes to the top of the feed, so a quiet Monday lands on last week's news rather than nowhere.
       const go = E.top ? secs.find(s => !s.hidden) : E.era ? secs[k] : showFuture ? secs[FUT] : null;
@@ -352,6 +359,8 @@
   });
   const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
   const LANE = { ai: 22, research: 33, policy: 44, repos: 55, bitcoin: 66 };
+  const laneY = c => (LANE[c] * strip.clientHeight / 76).toFixed(1);   // lanes spread with the taller desktop strip
+  ERAS.forEach(E => E.dom0 = E.dom.slice());
 
   function renderStrip() {
     const [a, b] = ERAS[cur].dom, W = strip.clientWidth, H = strip.clientHeight, bd = BACK.btc;
@@ -367,7 +376,7 @@
     }
     if (REALNOW > a && REALNOW < b) svg += `<line class="now" x1="${sx(REALNOW)}" x2="${sx(REALNOW)}" y1="14" y2="${H}"/>`;
     for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden)
-      svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${LANE[r.e.cat]}" r="${r.major ? 4 : 2.6}"/>`;
+      svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${laneY(r.e.cat)}" r="${r.major ? 5 : 3.4}"/>`;
     const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
     svg += `<text x="6" y="${H - 4}">${fmt(a + span * .02, o)}</text><text x="${W - 6}" y="${H - 4}" text-anchor="end">${fmt(b - span * .02, o)}</text>`;
     mini.innerHTML = svg;
@@ -413,6 +422,43 @@
   strip.addEventListener('pointerdown', e => { strip.setPointerCapture(e.pointerId); strip.classList.add('live'); scrub(e); });
   strip.addEventListener('pointermove', e => { if (strip.classList.contains('live')) scrub(e); });
   ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, () => strip.classList.remove('live')));
+
+  // Desktop: wheel zooms around the pointer, sideways wheel or shift-wheel pans, double-click resets.
+  const ALL = ERAS.find(E => E.short === 'All').dom0;
+  const movePlay = () => { if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`; };   // not sync(): that re-picks the period from the feed
+  strip.addEventListener('wheel', e => {
+    e.preventDefault();
+    const box = strip.getBoundingClientRect(), D = ERAS[cur].dom, span = D[1] - D[0];
+    const f = (e.clientX - box.left) / box.width, pan = e.shiftKey ? e.deltaY : e.deltaX;
+    let a, b;
+    if (Math.abs(pan) > Math.abs(e.shiftKey ? 0 : e.deltaY)) { a = D[0] + pan / box.width * span; b = a + span; }
+    else {
+      const next = Math.min(Math.max(span * Math.exp(e.deltaY * .0015), DAY / 4), ALL[1] - ALL[0]), at = D[0] + f * span;
+      a = at - f * next; b = at + (1 - f) * next;
+    }
+    const w = b - a; a = Math.min(Math.max(a, ALL[0]), ALL[1] - w);   // stay inside 1993 to 2028
+    ERAS[cur].dom = [a, a + w];
+    renderStrip(); movePlay(); hideTip();
+  }, { passive: false });
+  strip.addEventListener('dblclick', () => { ERAS[cur].dom = ERAS[cur].dom0.slice(); renderStrip(); movePlay(); });
+
+  // Hover a dot to read it; click still jumps the feed there.
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; strip.append(tip);
+  const hideTip = () => { tip.hidden = true; };
+  strip.addEventListener('pointermove', e => {
+    if (strip.classList.contains('live') || live) return hideTip();
+    const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let best = null, gap = 12;
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden) {
+      const d = Math.hypot(sx(r.t) - x, laneY(r.e.cat) - y); if (d < gap) { gap = d; best = r; }
+    }
+    if (!best) return hideTip();
+    tip.innerHTML = `<b>${esc(best.e.label)}</b>${esc(best.e.title)}`;
+    tip.hidden = false;
+    tip.style.left = Math.min(Math.max(sx(best.t), 150), box.width - 150) + 'px';
+    tip.style.top = laneY(best.e.cat) + 'px';
+  });
+  strip.addEventListener('pointerleave', hideTip);
 
   // The status pill opens our standing reading of the evidence.
   $('fnd').onclick = () => { location.href = 'analysis.html'; };
