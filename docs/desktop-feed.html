@@ -140,16 +140,14 @@
   .dock.expanded #mini, .dock.expanded .play { display: none; }
   @media (prefers-reduced-motion: reduce) { .play, .row .chev, .strip { transition: none; } }
 
-  /* ---- Desktop: one wide column, the chart docked at the top instead of under the thumb ---- */
-  :root { --dock-h: 186px; --chips-h: 50px; --era-h: 38px; }
-  body:has(.dock.expanded) { --dock-h: 426px; }
+  /* ---- Desktop: one wide column, the chart docked along the bottom as on mobile ---- */
+  :root { --dock-h: 0px; --chips-h: 50px; --era-h: 38px; }
   body { max-width: 820px; font-size: 17px; }
   .hero { padding: 28px 24px 14px; }
   .hero h1 { font-size: 26px; }
   .hero .upd { font-size: 14px; }
   .fnd { font-size: 12.5px; padding: 5px 12px; }
-  .dock { position: sticky; top: 0; left: auto; bottom: auto; transform: none; width: auto; height: var(--dock-h);
-    padding: 10px 24px; border-top: 0; border-bottom: 1px solid var(--rule); background: rgba(11,11,11,.92); }
+  .dock { width: min(100%, 820px); padding: 10px 24px 12px; }
   .seg { width: 420px; }
   .seg button { height: 32px; }
   .seg button:hover { color: var(--ink); }
@@ -174,7 +172,7 @@
   .row .body p { font-size: 16px; line-height: 1.55; max-width: 64ch; }
   .srcbtn { display: inline-flex; padding: 0 18px; min-height: 38px; font-size: 14px; }
   .srcbtn:hover { border-color: rgba(255,255,255,.32); }
-  .foot { padding: 24px 24px 60px; font-size: 13px; }
+  .foot { padding: 24px 24px 220px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -208,7 +206,7 @@
   <p><a href="desktop.html">Desktop view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
   <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
 </dialog>
-<p class="foot">The strip at the top follows the feed: drag it to move through time, pick a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. <a href="desktop.html">Current desktop view ↗</a></p>
+<p class="foot">The strip at the bottom follows the feed: drag it to move through time, pick a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. <a href="desktop.html">Current desktop view ↗</a></p>
 
 <script src="status.js"></script>
 <script src="events.js"></script>
