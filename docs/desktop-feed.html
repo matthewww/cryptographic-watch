@@ -199,6 +199,7 @@
     color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--ring); }
   .srcbtn:hover { text-decoration-color: var(--ink); }
   .row .body .srcbtn { display: inline-block; margin-top: 6px; }
+  .row .body p + p { margin-top: 8px; }
   .foot { padding: 24px 24px 260px; font-size: 13px; }
 </style>
 </head>
@@ -323,7 +324,7 @@
       d.innerHTML = `<div class="sum"><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
           <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
           <span class="t">${esc(e.title)}</span></span></div>
-        <div class="body"><p>${esc(e.text)}</p>
+        <div class="body">${paras(e.text)}
           <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span></div>
           ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
       sec.append(d); rows.push({ el: d, e, t, k, major });
@@ -376,6 +377,18 @@
   const LANE = { ai: 22, research: 33, policy: 44, repos: 55, bitcoin: 66 };
   const laneY = c => (LANE[c] * strip.clientHeight / 76).toFixed(1);   // lanes spread with the taller desktop strip
   ERAS.forEach(E => E.dom0 = E.dom.slice());
+
+  // Long items read better as two paragraphs: break at the sentence end nearest the middle.
+  // ponytail: heuristic split; have the watch write "\n\n" breaks if this misjudges abbreviations.
+  function paras(text) {
+    if (text.length < 400) return `<p>${esc(text)}</p>`;
+    const ends = [...text.matchAll(/[.!?]["”')]?\s+(?=["“(]?[A-Z0-9])/g)]
+      .map(m => m.index + m[0].length)
+      .filter(i => !/\b(?:[A-Z]|Dr|Mr|Ms|St|No|vs|U\.S|e\.g|i\.e)\.\s+$/.test(text.slice(Math.max(0, i - 6), i)));
+    if (!ends.length) return `<p>${esc(text)}</p>`;
+    const cut = ends.reduce((b, i) => Math.abs(i - text.length / 2) < Math.abs(b - text.length / 2) ? i : b);
+    return `<p>${esc(text.slice(0, cut).trim())}</p><p>${esc(text.slice(cut).trim())}</p>`;
+  }
 
   // Axis dates, as on the old desktop chart: years, then months, then days as the range narrows.
   function ticks(a, b) {
