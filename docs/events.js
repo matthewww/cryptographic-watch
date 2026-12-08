@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-08T05:10";
+window.TODAY = "2026-12-08T07:55";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2098,6 +2098,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-06",
+  "label": "Sun 6 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Binance moves $15 billion of Bitcoin to fresh wallets",
+  "text": "Galaxy Research traces about 340,526 BTC moving from nine old cold-storage addresses into eight new SegWit addresses whose public keys had never appeared on-chain — a 0.1 BTC test on 5 December, then eight large transfers on 6 December, one address holding about 248,597 BTC. SegWit addresses hide the public key until first spend, so the protection lasts only until each withdrawal. Binance calls them planned internal transfers, says there is no public evidence of a quantum computer breaking Bitcoin's signatures, and concedes full quantum resistance would need protocol changes. The sweep makes concrete the cold-wallet move promised on 5 December, and is also part of the security overhaul after October's record $6.3 billion hack attributed to North Korea — a background fact established only on 8 December, when full coverage surfaced.",
+  "src": {
+   "url": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
+   "name": "Decrypt"
+  }
+ },
+ {
   "iso": "2026-12-06T13:13",
   "label": "Sun 6 Dec",
   "cat": "repos",
@@ -2282,6 +2299,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
    "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Hugging Face rotates its SSH host keys to post-quantum",
+  "text": "The machine-learning platform announces a rotation of SSH host keys for hf.co, ssh.hf.space and ssh.hf.jobs on 9 December at 09:00 UTC, with each new key set including a post-quantum host key: hybrid ML-KEM-768 + X25519 key exchange — live on its servers since 3 December and the OpenSSH 10.x default — and ssh-mldsa44-ed25519 signatures (ML-DSA-44 plus Ed25519, needing OpenSSH 10.6+). Users have been able to add ML-DSA-44 keys since 7 December; ssh-rsa with SHA-1 and ssh-dss are refused, while Ed25519, ECDSA and RSA keep working. The post cites the labs' 5 December joint statement, and users must clear old known_hosts entries since UpdateHostKeys is not supported.",
+  "src": {
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "name": "Hugging Face"
   }
  },
  {
