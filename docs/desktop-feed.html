@@ -488,17 +488,18 @@
   const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; strip.append(tip);
   const hideTip = () => { tip.hidden = true; };
   strip.addEventListener('pointermove', e => {
-    if (strip.classList.contains('live') || live) return hideTip();
+    if (strip.classList.contains('live')) return hideTip();
     const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-    let best = null, gap = 12;
-    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden) {
-      const d = Math.hypot(sx(r.t) - x, laneY(r.e.cat) - y); if (d < gap) { gap = d; best = r; }
-    }
+    // Marks as drawn: the expanded view stacks them per lane, the strip puts one dot per lane line.
+    const marks = live ? placedA().map(m => ({ r: m.r, x: m.x, y: m.y, top: m.y - m.s / 2 - 2 }))
+      : rows.filter(r => (ERAS[cur].over || r.k === cur) && !r.el.hidden).map(r => ({ r, x: sx(r.t), y: +laneY(r.e.cat), top: +laneY(r.e.cat) }));
+    let best = null, gap = live ? 14 : 12;
+    for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if (d < gap) { gap = d; best = m; } }
     if (!best) return hideTip();
-    tip.innerHTML = `<b>${esc(best.e.label)}</b>${esc(best.e.title)}`;
+    tip.innerHTML = `<b>${esc(best.r.e.label)} · ${esc(CATS[best.r.e.cat])}</b>${esc(best.r.e.title)}`;
     tip.hidden = false;
-    tip.style.left = Math.min(Math.max(sx(best.t), 150), box.width - 150) + 'px';
-    tip.style.top = laneY(best.e.cat) + 'px';
+    tip.style.left = Math.min(Math.max(best.x, 150), box.width - 150) + 'px';
+    tip.style.top = best.top + 'px';
   });
   strip.addEventListener('pointerleave', hideTip);
 
