@@ -154,10 +154,10 @@
   .hero .upd { font-size: 12px; margin: 0; }
   .stat { display: flex; align-items: center; gap: 12px; }
   .fnd { font-size: 12px; padding: 4px 11px; }
-  /* The About text sits in a header panel instead of a dialog. */
-  .intro { margin: 12px 0 0; padding: 20px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; }
-  .intro p { font-size: 14px; color: var(--ink-2); margin: 0 0 4px; }
-  .intro p:last-child { margin: 0; }
+  .about { margin: 0; font-size: 12px; }
+  .about:hover { color: var(--ink); }
+  dialog { max-width: 460px; padding: 20px 22px; }
+  dialog p { font-size: 14px; }
   /* Major only sits with Latest additions on the right. */
   .chip.latest { margin-left: 0; }
   .chips div > .chip:nth-last-child(2) { margin-left: auto; }
@@ -206,14 +206,18 @@
 <header class="hero">
   <div class="brand">
     <h1>Cryptographic Watch</h1>
-    <div class="stat"><p class="upd" id="upd"></p>
+    <div class="stat"><p class="upd" id="upd"></p><button class="about" id="about">About</button>
       <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></div>
   </div>
-  <div class="intro">
-    <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
-    <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
-  </div>
 </header>
+
+<dialog id="aboutDlg">
+  <h2>About Cryptographic Watch</h2>
+  <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
+  <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found.</p>
+  <p><a href="desktop.html">Old desktop view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
+  <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
 
 <div class="dock">
   <div class="seg" id="seg" role="group" aria-label="Jump to period"></div>
@@ -505,6 +509,7 @@
 
   // The status pill opens our standing reading of the evidence.
   $('fnd').onclick = () => { location.href = 'analysis.html'; };
+  $('about').onclick = () => $('aboutDlg').showModal();
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="desktop.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'desktop', t: Date.now() })); } catch { } });
