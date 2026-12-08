@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- POC: the mobile feed laid out for desktop. Same script as index.html; only the CSS block at the end of <style> and the dock's place in the markup differ. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crypto Watch">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash-393x852.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash-430x932.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash-390x844.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash-428x926.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash-414x896.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash-375x667.png">
+<title>Cryptographic Watch (desktop feed POC)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --raised: #222; --ink: #efefef; --ink-2: #9c9c9c;
+    --rule: #303030; --ring: rgba(255,255,255,0.10);
+    --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888; --repos: #8f7ad6;
+    --chips-h: 52px; --era-h: 34px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; max-width: 430px; background: var(--page); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); } .repos { --c: var(--repos); }
+  .mk { display: block; overflow: visible; fill: var(--c); stroke: var(--page); stroke-width: 1.5; stroke-linejoin: round; }
+  .future .mk { fill: var(--page); stroke: var(--c); stroke-width: 2; }
+
+  /* Hero: what a glance should tell you. Scrolls away. */
+  .hero { padding: calc(env(safe-area-inset-top) + 18px) 16px 6px; }
+  .hero h1 { font-size: 20px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hero .upd { color: var(--ink-2); font-size: 13px; margin: 4px 0 0; }
+  .uprow { display: flex; align-items: baseline; gap: 10px; }
+  .about { margin-left: auto; background: none; border: 0; padding: 4px 2px; font-size: 12.5px; color: var(--ink-2);
+    text-decoration: underline; text-underline-offset: 2px; }
+  .fnd { display: inline-flex; gap: 5px; align-items: center; border-radius: 999px; flex: none;
+    border: 1px solid var(--ring); background: var(--surface); padding: 3px 9px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .fnd i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); }
+  .fnd.yes { color: var(--ink); }
+  .fnd.yes i { background: var(--bitcoin); }
+
+  /* Filters stay under the thumb's reach at the top edge; one row, scrolls sideways. */
+  .chips { position: sticky; top: 0; z-index: 20; height: var(--chips-h);
+    background: rgba(11,11,11,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  /* The status-bar clearance applies only once the bar is stuck under it, not mid-page. */
+  .chips.stuck { height: calc(var(--chips-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .chips div { display: flex; gap: 6px; align-items: center; height: var(--chips-h); padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .chips div::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; gap: 6px; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--ring); font-size: 13px; color: var(--ink-2); }
+  .chip.latest { margin-left: auto; }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); opacity: .35; }
+  .chip[aria-pressed="true"] { color: var(--ink); border-color: rgba(255,255,255,.32); }
+  .chip[aria-pressed="true"] i { opacity: 1; }
+
+  /* Feed: one column, newest first, a rail down the left carrying the marks. */
+  .sec { position: relative; scroll-margin-top: calc(var(--chips-h) + env(safe-area-inset-top)); }
+  .sec::before { content: ""; position: absolute; left: 31px; top: var(--era-h); bottom: 0; width: 2px; background: var(--rule); }
+  .sec h2 { position: sticky; top: calc(var(--chips-h) + env(safe-area-inset-top)); z-index: 10; margin: 0; height: var(--era-h); padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    background: rgba(11,11,11,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .sec h2 small { font-weight: 400; color: var(--ink-2); }
+  .row { position: relative; scroll-margin-top: calc(var(--chips-h) + var(--era-h) + env(safe-area-inset-top)); }
+  .row summary { list-style: none; display: grid; grid-template-columns: 32px 1fr 18px; gap: 10px; align-items: start;
+    padding: 11px 14px 11px 16px; min-height: 56px; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row .m { display: grid; place-items: center; height: 24px; position: relative; z-index: 1; }
+  .row .meta { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+  .row time { color: var(--c); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row .flag { border: 1px solid var(--ring); border-radius: 4px; padding: 0 5px; font-size: 11.5px; }
+  .row .t { display: block; font-size: 16px; line-height: 1.3; margin-top: 1px; }
+  .row.major .t { font-weight: 650; font-size: 17px; }
+  .row .chev { width: 8px; height: 8px; margin-top: 9px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2);
+    transform: rotate(45deg); opacity: .6; transition: transform .2s; }
+  .row[open] .chev { transform: rotate(-135deg); margin-top: 13px; }
+  .row[open] { background: var(--surface); }
+  .row[open]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+  .row .body { padding: 0 16px 16px 58px; }
+  .row .body p { margin: 0; font-size: 15px; color: #c9c9c9; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tags span { font-size: 12.5px; color: var(--ink-2); background: var(--raised); border-radius: 6px; padding: 3px 8px; }
+  .srcbtn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: 12px;
+    background: var(--raised); border: 1px solid var(--ring); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .empty { padding: 28px 16px; color: var(--ink-2); font-size: 14px; }
+  .foot { padding: 20px 16px calc(150px + env(safe-area-inset-bottom)); color: var(--ink-2); font-size: 12.5px; }
+
+  dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 14px;
+    max-width: min(88vw, 360px); padding: 16px 18px; }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  dialog h2 { font-size: 16px; margin: 0 0 10px; }
+  dialog p { font-size: 13.5px; line-height: 1.45; color: #c9c9c9; margin: 0 0 10px; }
+  dialog a { color: inherit; }
+  .dlgclose { display: block; width: 100%; min-height: 40px; margin-top: 4px; border-radius: 12px; background: var(--raised);
+    border: 1px solid var(--ring); font-weight: 600; }
+
+  /* Dock: the chart becomes a scrubber in the thumb zone. It follows the feed, and dragging it moves the feed. */
+  .dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 430px); z-index: 30;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    background: rgba(20,20,20,.88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--rule); }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; border-radius: 10px; background: var(--page); }
+  .seg button { height: 40px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: #3a3a3a; color: var(--ink); font-weight: 600; }
+  .strip { position: relative; height: 72px; margin-top: 8px; border-radius: 10px; background: var(--page); overflow: hidden; touch-action: none;
+    transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+  .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .strip .area { fill: var(--ink); opacity: .08; }
+  .strip .line { fill: none; stroke: var(--ink); opacity: .35; stroke-width: 1.25; stroke-linejoin: round; }
+  .strip .now { stroke: var(--ink); opacity: .5; stroke-dasharray: 2 3; }
+  .strip circle { fill: var(--c); }
+  .strip circle.future { fill: var(--page); stroke: var(--c); stroke-width: 1.5; }
+  .strip text { fill: var(--ink-2); font-size: 10.5px; }
+  .play { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px;
+    transition: transform .18s ease-out; pointer-events: none; }
+  .play::before { content: ""; position: absolute; left: -5px; top: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .strip.live .play { transition: none; }
+  .read { position: absolute; left: 8px; top: 4px; right: 96px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    pointer-events: none; text-shadow: 0 0 4px var(--page), 0 0 4px var(--page); font-variant-numeric: tabular-nums; }
+  .exp { position: absolute; top: 4px; right: 5px; width: 27px; height: 27px; border-radius: 999px; border: 1px solid var(--ring);
+    background: rgba(25,25,25,.92); color: var(--ink-2); display: grid; place-items: center; z-index: 3; }
+  .exp::before { content: ""; position: absolute; inset: -9px; border-radius: 999px; }   /* tap target */
+  .exp::after { content: ""; width: 9px; height: 9px; border-left: 2px solid currentColor; border-top: 2px solid currentColor;
+    transform: rotate(45deg) translate(1px, 1px); transition: transform .3s; }
+  .dock.expanded .exp::after { transform: rotate(-135deg) translate(1px, 1px); }
+  .dock.expanded .strip { height: 320px; }
+  #aurora { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .dock.expanded #aurora { display: block; }
+  .dock.expanded #mini, .dock.expanded .play { display: none; }
+  @media (prefers-reduced-motion: reduce) { .play, .row .chev, .strip { transition: none; } }
+
+  /* ---- Desktop: one wide column, the chart docked at the top instead of under the thumb ---- */
+  :root { --dock-h: 186px; --chips-h: 50px; --era-h: 38px; }
+  body:has(.dock.expanded) { --dock-h: 426px; }
+  body { max-width: 820px; font-size: 17px; }
+  .hero { padding: 28px 24px 14px; }
+  .hero h1 { font-size: 26px; }
+  .hero .upd { font-size: 14px; }
+  .fnd { font-size: 12.5px; padding: 5px 12px; }
+  .dock { position: sticky; top: 0; left: auto; bottom: auto; transform: none; width: auto; height: var(--dock-h);
+    padding: 10px 24px; border-top: 0; border-bottom: 1px solid var(--rule); background: rgba(11,11,11,.92); }
+  .seg { width: 420px; }
+  .seg button { height: 32px; }
+  .seg button:hover { color: var(--ink); }
+  .strip { height: 124px; cursor: crosshair; }
+  .dock.expanded .strip { height: 364px; }
+  .strip text { font-size: 11.5px; }
+  .read { font-size: 13px; }
+  .chips { top: var(--dock-h); }
+  .chips div { padding: 0 24px; }
+  .chip:hover { color: var(--ink); }
+  .sec { scroll-margin-top: calc(var(--dock-h) + var(--chips-h)); }
+  .sec::before { left: 43px; }
+  .sec h2 { top: calc(var(--dock-h) + var(--chips-h)); padding: 0 24px; font-size: 14px; }
+  .row { scroll-margin-top: calc(var(--dock-h) + var(--chips-h) + var(--era-h)); }
+  .row summary { grid-template-columns: 40px 1fr 18px; gap: 12px; padding: 13px 24px; cursor: pointer; }
+  .row summary:hover { background: var(--surface); }
+  .row .m .mk { transform: scale(1.35); }
+  .row .meta { font-size: 13px; }
+  .row .t { font-size: 17px; }
+  .row.major .t { font-size: 18.5px; }
+  .row .body { padding: 2px 24px 20px 76px; }
+  .row .body p { font-size: 16px; line-height: 1.55; max-width: 64ch; }
+  .srcbtn { display: inline-flex; padding: 0 18px; min-height: 38px; font-size: 14px; }
+  .srcbtn:hover { border-color: rgba(255,255,255,.32); }
+  .foot { padding: 24px 24px 60px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <h1>Cryptographic Watch</h1>
+    <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button>
+  </div>
+  <div class="uprow"><p class="upd" id="upd"></p><button class="about" id="about">About</button></div>
+</header>
+
+<div class="dock">
+  <div class="seg" id="seg" role="group" aria-label="Jump to period"></div>
+  <div class="strip" id="strip">
+    <svg id="mini" aria-hidden="true"></svg>
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <div class="play" id="play"></div>
+    <div class="read" id="read"></div>
+    <button class="exp" id="exp" aria-expanded="false" aria-label="Expand chart"></button>
+  </div>
+</div>
+
+<nav class="chips" aria-label="Filter events"><div id="chips"></div></nav>
+<main id="feed"></main>
+<p class="empty" id="empty" hidden>No events match these filters.</p>
+
+<dialog id="aboutDlg">
+  <h2>About Cryptographic Watch</h2>
+  <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
+  <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. The chart backdrop is Bitcoin's daily 00:00 UTC price.</p>
+  <p><a href="desktop.html">Desktop view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
+  <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+<p class="foot">The strip at the top follows the feed: drag it to move through time, pick a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. <a href="desktop.html">Current desktop view ↗</a></p>
+
+<script src="status.js"></script>
+<script src="events.js"></script>
+<script src="btc.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const DAY = 864e5, ms = s => +new Date(s), NOW = ms(TODAY), REALNOW = Date.now();
+  const SIZE = { 1: 10, 2: 14, 3: 19 };
+  const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
+  const SHORT = { ai: 'AI', research: 'Research', policy: 'Policy', bitcoin: 'BTC', repos: 'Repos' };
+  const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
+  const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
+
+  // Events stored under 'Since 30 November 2026' split here into Monday-to-Sunday sections, newest first.
+  // Matched on the iso date string (UTC), since ms() reads timed isos as local time.
+  function WEEKS() {
+    const out = [], day = t => new Date(t).toISOString().slice(0, 10);
+    for (let w = ms('2026-11-30'); w <= Math.max(NOW, REALNOW); w += 7 * DAY) {
+      const from = day(w), to = day(w + 7 * DAY);
+      out.unshift({ era: 'Week of ' + fmt(w, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+        has: e => e.era === 'Since 30 November 2026' && e.iso.slice(0, 10) >= from && e.iso.slice(0, 10) < to,
+        dom: [w, w + 7 * DAY] });
+    }
+    Object.assign(out[0], { short: 'This Week', dock: true, top: true });
+    return out;
+  }
+
+  // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
+  const ERAS = [
+    // Coming up sits first so it lands at the top of the feed; it stays hidden until Future is picked.
+    { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
+    ...WEEKS(),
+    { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
+    { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
+    { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
+    // Overview ranges for the dock — no feed section of their own; the strip plots every in-range event and clips the rest.
+    { era: null, short: 'Year', dom: [NOW - 365 * DAY, NOW + 3 * DAY], over: true, dock: true },
+    { era: null, short: 'All', dom: [ms('1993-01-01'), ms('2028-06-01')], over: true, dock: true },
+    { era: null, short: 'Future', dom: [ms('2026-11-29'), ms('2028-01-15')], over: true, dock: true },
+  ];
+
+  function mark(sentiment, s) {
+    const d = sentiment === 'defence' ? `M${s / 2} 1L${s - 1} ${s - 1}L1 ${s - 1}Z`
+            : sentiment === 'threat' ? `M1 1L${s - 1} 1L${s / 2} ${s - 1}Z` : null;
+    return `<svg class="mk" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${
+      d ? `<path d="${d}"/>` : `<circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 1.5}"/>`}</svg>`;
+  }
+  function nearest(D, t, maxGap) {   // value of the closest point in time, or null if none within maxGap
+    let best = null, gap = maxGap;
+    for (const p of D) { const g = Math.abs(p[0] - t); if (g <= gap) { gap = g; best = p; } }
+    return best;
+  }
+  const BACK = {
+    btc: { label: 'BTC', data: BTC, log: true, at: t => { const p = nearest(BTC, t, 3 * DAY); return p ? 'BTC ' + usd(p[1]) : ''; } },
+    off: { label: 'No backdrop', data: null, at: () => '' },
+  };
+  const FUT = ERAS.findIndex(E => E.era === 'Coming up'), FUTK = ERAS.findIndex(E => E.short === 'Future');
+  let cur = 1, activeRow = null, showFuture = false;
+  const cats = new Set(Object.keys(CATS)); let majorOnly = false, latestOnly = false;
+
+  // ---- Hero ----
+  $('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
+    .toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  const S = window.STATUS || {};
+  if (S.findingsReleased) {
+    $('fnd').classList.add('yes');
+    $('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
+  } else {
+    $('fndTxt').textContent = 'Findings pending';
+    $('fnd').title = S.note || 'technical findings not published yet';
+  }
+
+  // ---- Feed ----
+  const feed = $('feed'), rows = [], secs = [];
+  ERAS.forEach((E, k) => {
+    if (!E.era) return;   // the All overview has no feed section
+    const ids = EVENTS.map((_, i) => i).filter(i => E.has ? E.has(EVENTS[i]) : EVENTS[i].era === E.era).sort((a, b) => ms(EVENTS[a].iso) - ms(EVENTS[b].iso));
+    if (E.era !== 'Coming up') ids.reverse();
+    const sec = document.createElement('section'); sec.className = 'sec'; sec.id = 'sec' + k;
+    sec.innerHTML = `<h2>${esc(E.era)}<small></small></h2>`;
+    for (const i of ids) {
+      const e = EVENTS[i], t = ms(e.iso), d = document.createElement('details');
+      const major = e.key || e.impact === 3;
+      d.className = `row ${e.cat}${e.future ? ' future' : ''}${major ? ' major' : ''}`; d.name = 'ev';
+      d.innerHTML = `<summary><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
+          <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
+          <span class="t">${esc(e.title)}</span></span><i class="chev"></i></summary>
+        <div class="body"><p>${esc(e.text)}</p>
+          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span></div>
+          ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
+      sec.append(d); rows.push({ el: d, e, t, k, major });
+    }
+    feed.append(sec); secs.push(sec);
+  });
+  console.assert(rows.length === EVENTS.length, 'every event should be in exactly one period');
+
+  // ---- Filters ----
+  const chips = $('chips');
+  for (const c of Object.keys(CATS)) {
+    const b = document.createElement('button'); b.className = `chip ${c}`; b.innerHTML = `<i></i>${SHORT[c]}`; b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => { cats.has(c) ? cats.delete(c) : cats.add(c); b.setAttribute('aria-pressed', String(cats.has(c))); applyFilters(); };
+    chips.append(b);
+  }
+  const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
+  mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); applyFilters(); };
+  chips.append(mj);
+  const la = document.createElement('button'); la.className = 'chip latest'; la.textContent = 'Latest adds'; la.setAttribute('aria-pressed', 'false');
+  la.title = 'Only what the last watch run added';
+  la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); applyFilters(); };
+  chips.append(la);
+  const added = new Set(S.added || []);
+  function applyFilters() {
+    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major) && (!latestOnly || added.has(r.e.iso)) && (r.k !== FUT || showFuture));
+    secs.forEach((s, k) => {
+      const n = rows.filter(r => r.k === k && !r.el.hidden).length;
+      s.hidden = !n; s.querySelector('small').textContent = n + (n === 1 ? ' event' : ' events');
+    });
+    $('empty').hidden = rows.some(r => !r.el.hidden);
+    renderStrip(); sync();
+  }
+
+  // ---- Dock ----
+  const strip = $('strip'), mini = $('mini'), play = $('play'), seg = $('seg');
+  ERAS.forEach((E, k) => {
+    if (!E.dock) return;   // only the four selector ranges get a dock button
+    const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
+    b.onclick = () => {
+      showFuture = k === FUTK; applyFilters();   // the Coming up section exists only while Future is picked
+      // This Week goes to the top of the feed, so a quiet Monday lands on last week's news rather than nowhere.
+      const go = E.top ? secs.find(s => !s.hidden) : E.era ? secs[k] : showFuture ? secs[FUT] : null;
+      if (go) go.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!E.era) { cur = k; renderStrip(); }   // overview ranges: the strip alone spans the window
+    };
+    seg.append(b);
+  });
+  const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
+  const LANE = { ai: 22, research: 33, policy: 44, repos: 55, bitcoin: 66 };
+
+  function renderStrip() {
+    const [a, b] = ERAS[cur].dom, W = strip.clientWidth, H = strip.clientHeight, bd = BACK.btc;
+    let svg = '';
+    if (bd.data) {
+      const s = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
+      if (s.length > 1) {
+        const tf = bd.log ? Math.log10 : v => v, vs = s.map(p => tf(p[1]));
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
+        const line = s.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 18)).toFixed(1)}`).join('');
+        svg += `<path class="area" d="${line}L${sx(s.at(-1)[0]).toFixed(1)} ${H}L${sx(s[0][0]).toFixed(1)} ${H}Z"/><path class="line" d="${line}"/>`;
+      }
+    }
+    if (REALNOW > a && REALNOW < b) svg += `<line class="now" x1="${sx(REALNOW)}" x2="${sx(REALNOW)}" y1="14" y2="${H}"/>`;
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden)
+      svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${LANE[r.e.cat]}" r="${r.major ? 4 : 2.6}"/>`;
+    const span = b - a, o = span > 3 * 365 * DAY ? { year: 'numeric' } : span > 60 * DAY ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
+    svg += `<text x="6" y="${H - 4}">${fmt(a + span * .02, o)}</text><text x="${W - 6}" y="${H - 4}" text-anchor="end">${fmt(b - span * .02, o)}</text>`;
+    mini.innerHTML = svg;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k !== undefined && +x.dataset.k === cur)));
+  }
+
+  // The feed drives the strip: the first row under the sticky headers sets the period, the playhead and the readout.
+  const headerBottom = () => $('chips').parentElement.getBoundingClientRect().bottom + 34;
+  function sync() {
+    const top = headerBottom();
+    const r = rows.find(r => !r.el.hidden && r.el.getBoundingClientRect().bottom > top + 6);
+    if (!r) return;
+    const k = r.k === FUT ? FUTK : r.k;   // reading Coming up keeps the Future range on the strip
+    if (k !== cur) { cur = k; renderStrip(); }
+    activeRow = r;
+    play.style.transform = `translateX(${sx(r.t)}px)`;
+    const v = r.e.future ? '' : BACK.btc.at(r.t);
+    $('read').textContent = r.e.label + (v ? ' · ' + v : '');
+  }
+  const chipsBar = document.querySelector('.chips');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
+        sync();
+      });
+    }
+  }, { passive: true });
+  chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
+  addEventListener('resize', () => { renderStrip(); sync(); if (live) fitA(); });
+
+  // The strip drives the feed: drag or tap to move to the nearest event in this period.
+  function scrub(e) {
+    const box = strip.getBoundingClientRect(), [a, b] = ERAS[cur].dom;
+    const t = a + Math.min(Math.max((e.clientX - box.left) / box.width, 0), 1) * (b - a);
+    let best = null, gap = Infinity;
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden && Math.abs(r.t - t) < gap) { gap = Math.abs(r.t - t); best = r; }
+    if (best && best !== activeRow) { activeRow = best; best.el.scrollIntoView({ block: 'start' }); }
+  }
+  strip.addEventListener('pointerdown', e => { strip.setPointerCapture(e.pointerId); strip.classList.add('live'); scrub(e); });
+  strip.addEventListener('pointermove', e => { if (strip.classList.contains('live')) scrub(e); });
+  ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, () => strip.classList.remove('live')));
+
+  // The status pill opens our standing reading of the evidence.
+  $('fnd').onclick = () => { location.href = 'analysis.html'; };
+  // Remember a manual view switch so the auto-redirect does not fight it.
+  for (const a of document.querySelectorAll('a[href="desktop.html"]'))
+    a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'desktop', t: Date.now() })); } catch { } });
+  $('about').onclick = () => $('aboutDlg').showModal();
+
+  // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
+  const dock = document.querySelector('.dock'), aurora = $('aurora'), actx = aurora.getContext('2d');
+  const ACOL = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136', repos: '143,122,214' };
+  const LANEY = { ai: .20, research: .40, policy: .60, repos: .78, bitcoin: .94 };
+  let live = false, raf = 0, born = 0, ripples = [];
+  function fitA() {
+    const d = devicePixelRatio || 1;
+    aurora.width = strip.clientWidth * d; aurora.height = strip.clientHeight * d;
+    actx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function placedA() {   // visible events of the current period, stacked into rows per lane
+    const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
+    rows.map((r, i) => i).filter(i => (ERAS[cur].over || rows[i].k === cur) && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
+      .forEach(i => {
+        const r = rows[i], x = sx(r.t), s = r.major ? 16 : 12, base = LANEY[r.e.cat] * H;
+        let row = taken[r.e.cat].findIndex(last => last <= x - s / 2 - 7);
+        if (row < 0) row = Math.min(taken[r.e.cat].length, 3);
+        taken[r.e.cat][row] = x + s / 2;
+        out.push({ r, x, y: base - row * 17, s });
+      });
+    return out;
+  }
+  function ashape(sent, r) {
+    actx.beginPath();
+    if (sent === 'threat') { actx.moveTo(0, r); actx.lineTo(-r, -r * .9); actx.lineTo(r, -r * .9); actx.closePath(); }
+    else if (sent === 'defence') { actx.moveTo(0, -r); actx.lineTo(-r, r * .9); actx.lineTo(r, r * .9); actx.closePath(); }
+    else actx.arc(0, 0, r - 1, 0, 6.2832);
+  }
+  function drawA(now) {
+    const W = strip.clientWidth, H = strip.clientHeight, [a, b] = ERAS[cur].dom, M = placedA();
+    actx.clearRect(0, 0, W, H);
+    const fade = Math.min(1, (now - born) / 450);   // the view blooms in as the dock grows
+    const bd = BACK.btc;
+    if (bd.data) {   // the backdrop line stays behind everything
+      const s2 = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
+      if (s2.length > 1) {
+        const tf = bd.log ? Math.log10 : v => v, vs = s2.map(p => tf(p[1]));
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
+        const line = s2.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 34)).toFixed(1)}`).join('');
+        actx.globalAlpha = fade;
+        actx.fillStyle = 'rgba(239,239,239,.05)';
+        actx.fill(new Path2D(line + `L${sx(s2.at(-1)[0]).toFixed(1)} ${H}L${sx(s2[0][0]).toFixed(1)} ${H}Z`));
+        actx.strokeStyle = 'rgba(239,239,239,.28)'; actx.lineWidth = 1.25;
+        actx.stroke(new Path2D(line));
+        actx.globalAlpha = 1;
+      }
+    }
+    for (const c of Object.keys(LANEY)) {   // lane guides
+      actx.globalAlpha = fade * .6;
+      actx.strokeStyle = 'rgba(239,239,239,.13)'; actx.lineWidth = 1;
+      const y = LANEY[c] * H + .5;
+      actx.beginPath(); actx.moveTo(0, y); actx.lineTo(W, y); actx.stroke();
+    }
+    if (REALNOW > a && REALNOW < b) {   // now line
+      actx.globalAlpha = fade * .5; actx.strokeStyle = 'rgba(239,239,239,.5)'; actx.setLineDash([2, 3]);
+      actx.beginPath(); actx.moveTo(sx(REALNOW), 18); actx.lineTo(sx(REALNOW), H); actx.stroke(); actx.setLineDash([]);
+    }
+    actx.globalAlpha = 1;
+    for (const m of M) {   // glowing marks, breathing softly
+      const e = m.r.e, col = ACOL[e.cat], R = (m.s / 2) * (1 + .05 * Math.sin(now / 620 + m.x * .05));
+      actx.globalCompositeOperation = 'lighter';
+      const g = actx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 3.2);
+      g.addColorStop(0, `rgba(${col},${.5 * fade})`); g.addColorStop(.4, `rgba(${col},${.16 * fade})`); g.addColorStop(1, `rgba(${col},0)`);
+      actx.fillStyle = g; actx.beginPath(); actx.arc(m.x, m.y, R * 3.2, 0, 6.2832); actx.fill();
+      actx.globalCompositeOperation = 'source-over';
+      actx.save(); actx.translate(m.x, m.y);
+      if (e.future) {
+        actx.strokeStyle = `rgba(${col},${.95 * fade})`; actx.lineWidth = 1.6;
+        actx.setLineDash([3, 3]);
+        ashape(e.sentiment, R); actx.stroke(); actx.setLineDash([]);
+      } else {
+        actx.fillStyle = `rgba(${col},${.95 * fade})`; actx.shadowColor = `rgba(${col},.9)`; actx.shadowBlur = R * 2;
+        ashape(e.sentiment, R); actx.fill(); actx.shadowBlur = 0;
+        actx.fillStyle = `rgba(255,255,255,${.75 * fade})`;
+        actx.beginPath(); actx.arc(0, 0, Math.max(1.2, R * .32), 0, 6.2832); actx.fill();
+      }
+      actx.restore();
+      if (m.r === activeRow) {   // the event the feed is showing carries an ink ring
+        actx.strokeStyle = `rgba(239,239,239,${.85 * fade})`; actx.lineWidth = 2;
+        actx.beginPath(); actx.arc(m.x, m.y, R + 4, 0, 6.2832); actx.stroke();
+      }
+    }
+    ripples = ripples.filter(q => now - q.t0 < 900);
+    for (const q of ripples) {
+      const p = (now - q.t0) / 900;
+      actx.strokeStyle = `rgba(${q.c},${(1 - p) * .5})`; actx.lineWidth = 1.5;
+      actx.beginPath(); actx.arc(q.x, q.y, q.r * (1 + p * 2.4), 0, 6.2832); actx.stroke();
+    }
+  }
+  function loopA(now) {
+    if (!live) return;
+    if (!document.hidden) {
+      // the dock's height animates — keep the backing store matched so marks never stretch mid-transition
+      const d = devicePixelRatio || 1;
+      if (aurora.width !== Math.round(strip.clientWidth * d) || aurora.height !== Math.round(strip.clientHeight * d)) fitA();
+      drawA(now);
+    }
+    raf = requestAnimationFrame(loopA);
+  }
+  $('exp').onclick = () => {
+    live = !live;
+    dock.classList.toggle('expanded', live);
+    $('exp').setAttribute('aria-expanded', String(live));
+    if (live) { fitA(); born = performance.now(); raf = requestAnimationFrame(loopA); }
+    else { cancelAnimationFrame(raf); }   // the mini strip re-renders once the height is back
+  };
+  strip.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'height') return;
+    if (live) fitA(); else { renderStrip(); sync(); }   // redraw only when collapsed size is real
+  });
+  aurora.addEventListener('pointerdown', e => {
+    if (!live) return;
+    const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let best = null, bd = 28;
+    for (const m of placedA()) { const d = Math.hypot(m.x - x, m.y - y); if (d < bd) { bd = d; best = m; } }
+    if (!best) return;
+    ripples.push({ x: best.x, y: best.y, c: ACOL[best.r.e.cat], r: best.s / 2 + 2, t0: performance.now() });
+    best.r.el.open = true;
+    best.r.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  applyFilters();
+  // The watch publishes new data several times a day; notice and reload when it does.
+  // Also notice when the page code itself changed (a deploy while the app was resident).
+  let pageVersion = -1;
+  fetch('desktop-feed.html', { cache: 'no-store' }).then(r => r.text()).then(t => { pageVersion = t.length; }).catch(() => { });
+  setInterval(async () => {
+    try {
+      const t = await (await fetch('events.js', { cache: 'no-store' })).text();
+      const m = t.match(/TODAY = "([^"]+)"/);
+      if (m && m[1] !== TODAY) { location.reload(); return; }
+      const p = await (await fetch('desktop-feed.html', { cache: 'no-store' })).text();
+      if (pageVersion >= 0 && p.length !== pageVersion) location.reload();
+    } catch { }
+  }, 120000);
+</script>
+</body>
+</html>
