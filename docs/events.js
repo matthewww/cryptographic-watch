@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-08T18:14";
+window.TODAY = "2026-12-08T20:37";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2234,6 +2234,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-07T14:16",
+  "label": "Mon 7 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal; primary write-up not located",
+  "title": "Bram Cohen proposes smaller hash-based Bitcoin signatures",
+  "text": "BitTorrent creator Bram Cohen publishes optimizations for quantum-resistant Bitcoin: a hash-based signature design that eight outlets report cuts post-quantum signature size by 41% against earlier constructions, attacking the main scaling objection to adding PQ signatures to Bitcoin. The write-up itself has not been located by this watch — it is not on Delving Bitcoin or his newsletter — so the timestamp is Crypto Briefing's first coverage at 14:16 UTC, and the figures are unverified against the primary.",
+  "src": {
+   "url": "https://news.google.com/search?q=Bram+Cohen+post-quantum+Bitcoin+signatures",
+   "name": "Press cluster via Google News (Crypto Briefing first)"
+  }
+ },
+ {
   "iso": "2026-12-07T15:08",
   "label": "Mon 7 Dec",
   "cat": "bitcoin",
@@ -2302,6 +2319,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-07",
+  "label": "Mon 7 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "single source",
+  "title": "NYT reports the labs' weakness lies in elliptic curves",
+  "text": "The New York Times reports that the weakness Anthropic and OpenAI's models found lies in elliptic curve cryptography: Anthropic made the discovery in October, OpenAI largely replicated it in November, and one source says only a weaker form of ECC appears exposed, with a practical attack that runs on today's computers rather than a future quantum machine.\n\nNeither lab has confirmed the family, and no specific curve — P-256, secp256k1 or any other — is named. The report rests on unnamed sources but matches the signals behind Chrome's P-256 rotation and Vitalik's \"no longer comfortably safe\" warning, and is the first mainstream report to name the cryptosystem at the centre of the story.",
+  "src": {
+   "url": "https://unchainedcrypto.com/anthropic-and-openais-encryption-finding-involves-elliptic-curves-new-york-times-reports/",
+   "name": "Unchained (summarising the NYT of 7 December)"
+  }
+ },
+ {
   "iso": "2026-12-08",
   "label": "Tue 8 Dec",
   "cat": "repos",
@@ -2336,6 +2370,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Anthropic bans Claude from cryptanalysis work",
+  "text": "Anthropic updates its Usage Policy and cyber safeguards so Claude cannot be used \"to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on\" — covering attacks on today's standard algorithms, their post-quantum replacements and secure protocol design.\n\nThe safeguards are live on Opus 5.5, Fable 5.2 and Mythos 5.2 from 8 December and apply to all customers, including its Cyber Verification Program; Anthropic expects to affect under 0.006% of Opus sessions and admits legitimate crypto design may be caught. The first lab to turn the December warnings into a usage restriction, five days after the labs said methods would be withheld.",
+  "src": {
+   "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+   "name": "Anthropic changelog"
+  }
+ },
+ {
+  "iso": "2026-12-08T13:00",
+  "label": "Tue 8 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "advisory vote; not deployed",
+  "title": "Zcash holders pass three post-quantum measures",
+  "text": "An expedited ZEC-weighted coinholder vote run by ZecBlock closes at 13:00 UTC with three security measures passing overwhelmingly: SPHINCS-based post-quantum signatures for transparent transactions \"as soon as possible\" (99.95%), an emergency halt of the Ironwood pool if a credible cryptographic vulnerability emerges (99.86%), and closing the Sapling pool to new investment (99.99%). About 1.63 million ZEC voted.\n\nResults are advisory and feed the normal upgrade path rather than deploy anything; developer ZODL had backed the measures while opposing putting them to a vote at all.",
+  "src": {
+   "url": "https://en.bitcoinsistemi.com/zcash-vote-concludes-over-99-8-percent-support-for-three-security-proposals/",
+   "name": "Bitcoin Sistemi (ZecBlock results; also The Block)"
+  }
+ },
+ {
   "iso": "2026-12-08T15:52",
   "label": "Tue 8 Dec",
   "cat": "policy",
@@ -2350,6 +2418,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
    "name": "Ethereum Foundation blog"
+  }
+ },
+ {
+  "iso": "2026-12-08T18:25",
+  "label": "Tue 8 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "statement",
+  "title": "NSA denies on record that it is slowing AI research",
+  "text": "After the 6 December Reuters report that it had told OpenAI, Anthropic and Google to pause AI-enabled cryptography work, the NSA issues a statement — provided to Reuters and Axios, first coverage around 18:25 UTC — saying it is \"not slowing down advances in technology, contrary to reports\", and framing its cooperation with the labs as defending their technology and people from foreign intelligence so development proceeds \"at full speed with confidence\".\n\nThe denial does not address the specific reported measures — clearances for cryptography research, a first look at new AI code-breaking discoveries, limits on commercial models — and the agency declined further comment.",
+  "src": {
+   "url": "https://unite.ai/nsa-denies-slowing-ai-research-as-foreign-spies-target-labs/",
+   "name": "Unite.AI (quoting Reuters and Axios)"
   }
  },
  {
