@@ -540,6 +540,10 @@
       actx.strokeStyle = 'rgba(239,239,239,.13)'; actx.lineWidth = 1;
       const y = LANEY[c] * H + .5;
       actx.beginPath(); actx.moveTo(0, y); actx.lineTo(W, y); actx.stroke();
+      actx.globalAlpha = fade;   // lane name with its colour dot, sitting just above the guide
+      actx.fillStyle = `rgb(${ACOL[c]})`; actx.beginPath(); actx.arc(14, y - 9, 3.5, 0, 6.2832); actx.fill();
+      actx.fillStyle = 'rgba(239,239,239,.7)'; actx.font = '600 11.5px system-ui, sans-serif'; actx.textAlign = 'left';
+      actx.fillText(CATS[c], 23, y - 5);
     }
     if (REALNOW > a && REALNOW < b) {   // now line
       actx.globalAlpha = fade * .5; actx.strokeStyle = 'rgba(239,239,239,.5)'; actx.setLineDash([2, 3]);
