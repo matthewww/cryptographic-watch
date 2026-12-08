@@ -381,6 +381,7 @@
   // Long items read better as two paragraphs: break at the sentence end nearest the middle.
   // ponytail: heuristic split; have the watch write "\n\n" breaks if this misjudges abbreviations.
   function paras(text) {
+    if (text.includes('\n\n')) return text.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');   // the watch's own breaks win
     if (text.length < 400) return `<p>${esc(text)}</p>`;
     const ends = [...text.matchAll(/[.!?]["”')]?\s+(?=["“(]?[A-Z0-9])/g)]
       .map(m => m.index + m[0].length)

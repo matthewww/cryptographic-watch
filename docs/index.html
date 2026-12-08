@@ -104,6 +104,7 @@
   .row[open]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
   .row .body { padding: 0 16px 16px 58px; }
   .row .body p { margin: 0; font-size: 15px; color: #c9c9c9; }
+  .row .body p + p { margin-top: 8px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .tags span { font-size: 12.5px; color: var(--ink-2); background: var(--raised); border-radius: 6px; padding: 3px 8px; }
   .srcbtn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: 12px;
@@ -275,7 +276,7 @@
       d.innerHTML = `<summary><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
           <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
           <span class="t">${esc(e.title)}</span></span><i class="chev"></i></summary>
-        <div class="body"><p>${esc(e.text)}</p>
+        <div class="body">${e.text.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
           <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span></div>
           ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
       sec.append(d); rows.push({ el: d, e, t, k, major });
