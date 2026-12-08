@@ -148,10 +148,11 @@
   :root { --chips-h: 50px; --era-h: 40px; }
   body { max-width: 1100px; font-size: 15px; }
   .hero { padding: 24px 24px 12px; }
-  .hero h1 { font: 400 28px/1.15 "Fjalla One", system-ui, sans-serif; letter-spacing: .01em;
+  .hero h1 { font: 400 45px/1.1 "Fjalla One", system-ui, sans-serif; letter-spacing: .01em;
     background: linear-gradient(180deg, #c8c8c8 10%, #f4f4f4 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
     width: fit-content; }
-  .hero .upd { font-size: 13px; }
+  .hero .upd { font-size: 12px; margin: 0; }
+  .stat { display: flex; align-items: center; gap: 12px; }
   .fnd { font-size: 12px; padding: 4px 11px; }
   /* The About text sits in a header panel instead of a dialog. */
   .intro { margin: 14px 0 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; }
@@ -200,9 +201,9 @@
 <header class="hero">
   <div class="brand">
     <h1>Cryptographic Watch</h1>
-    <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button>
+    <div class="stat"><p class="upd" id="upd"></p>
+      <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></div>
   </div>
-  <div class="uprow"><p class="upd" id="upd"></p></div>
   <div class="intro">
     <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
     <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
