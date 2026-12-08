@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-08T07:55";
+window.TODAY = "2026-12-08T18:14";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2316,6 +2316,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://huggingface.co/blog/ssh-post-quantum",
    "name": "Hugging Face"
+  }
+ },
+ {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Ethereum's second post-quantum devnet goes live",
+  "text": "pq-devnet-2 is running with 65,536 validators across 182 nodes — about six times the validators and nine times the nodes of pq-devnet-1, which launched on 27 November — testing a consensus-layer swap of validator signatures from BLS12-381 to hash-based leanXMSS. Each signature is about 2,404 bytes, roughly 25 times today's size, compressed for transport by a leanVM prover, with three parallel networks trialling how aggregate proofs move.\n\nMainnet is untouched; the test uses play tokens only. Core developer Terence Tsao drives the plan, and co-author Justin Traglia expects the 10 December consensus-layer call to decide scheduling; draft EIPs 8483 and 8530 map the real migration, including removal of validators that never register post-quantum keys.",
+  "src": {
+   "url": "https://www.businessupturn.com/tech/ethereum-runs-its-biggest-quantum-test-yet-and-it-is-not-about-your-wallet/",
+   "name": "Business Upturn"
+  }
+ },
+ {
+  "iso": "2026-12-08T15:52",
+  "label": "Tue 8 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Ethereum Foundation declares \"cryptographic war mode\"",
+  "text": "The Ethereum Foundation publishes \"PQAI #2: Cryptographic War Mode\", making post-quantum and post-AI security \"the top priority of everyone at the EF, regardless of role\": \"Until Ethereum is post-quantum on Mainnet, the EF is in war mode, and all hands are, to the fullest extent possible, on PQAI-related work\", even at the cost of delaying other roadmaps.\n\nIt backs a \"Hegotá\" mainnet release in Q1 2027 that \"effectively provides full in-protocol PQAI security on the Execution Layer\", with paths to a consensus layer PQAI-secure in the same quarter being explored and leanSPHINCS/leanXMSS parameters freezing within days. The EF's first dated mainnet commitment in this story, well ahead of earlier 2028–2029 targets.",
+  "src": {
+   "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
+   "name": "Ethereum Foundation blog"
   }
  },
  {

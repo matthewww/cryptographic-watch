@@ -4,4 +4,4 @@
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
 window.STATUS = { findingsReleased: false, when: null, note: 'labs withhold methods; no research result published; Bitcoin’s nine developers published a joint PQ design instead',
-  added: ['2026-12-06', '2026-12-08'] };
+  added: ['2026-12-08', '2026-12-08T15:52'] };
