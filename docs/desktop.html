@@ -16,697 +16,665 @@
     if (want !== 'desktop') location.replace('index.html');
   })();
 </script>
+<!-- The mobile feed laid out for desktop: same script as index.html plus desktop chart controls; the desktop CSS sits at the end of <style>. -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
-<title>Cryptographic Watch — desktop</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crypto Watch">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash-393x852.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash-430x932.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash-390x844.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash-428x926.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash-414x896.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash-375x667.png">
+<title>Cryptographic Watch — desktop</title>
 <style>
   :root {
     color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-    --rule: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --page: #0b0b0b; --surface: #191919; --raised: #222; --ink: #efefef; --ink-2: #9c9c9c;
+    --rule: #303030; --ring: rgba(255,255,255,0.10);
     --ai: #d28e05; --research: #338ced; --policy: #e76624; --bitcoin: #00a888; --repos: #8f7ad6;
+    --chips-h: 52px; --era-h: 34px;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  a { color: inherit; text-underline-offset: 2px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; max-width: 430px; background: var(--page); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
   button { font: inherit; color: inherit; cursor: pointer; }
   .ai { --c: var(--ai); } .research { --c: var(--research); } .policy { --c: var(--policy); } .bitcoin { --c: var(--bitcoin); } .repos { --c: var(--repos); }
-  
-  .top { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
-  .top h1 { font-size: 24px; line-height: 1.2; margin: 0; }
-  .top .upd { color: var(--ink-2); font-size: 13px; margin: 3px 0 0; }
-  .headrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .headside { display: flex; align-items: center; gap: 10px; padding-top: 6px; flex: none; }
-  .sub { color: var(--ink-2); font-size: 14px; margin: 6px 0 0; }
-  .top p { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
-  
-  .pill { background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
-  .pill[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
-  .flag { border: 1px solid var(--ring); border-radius: 4px; padding: 0 6px; font-size: 12px; color: var(--ink-2); }
+  .mk { display: block; overflow: visible; fill: var(--c); stroke: var(--page); stroke-width: 1.5; stroke-linejoin: round; }
+  .future .mk { fill: var(--page); stroke: var(--c); stroke-width: 2; }
 
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  .lens { background: var(--page); padding: 8px 0 10px; border-bottom: 1px solid var(--rule); z-index: 10; }
-  @media (min-height: 780px) and (min-width: 760px) { .lens { position: sticky; top: 0; } }
-
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 8px; }
-  .bar label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; }
-  .bar select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 4px 8px; }
-  .bar .count { margin-left: auto; font-size: 13px; color: var(--ink-2); }
-
-  .plot { position: relative; height: 354px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px;
-    overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
-  .plot.live { cursor: grabbing; }
-  .plot.live * { transition: none !important; }
-
-  /* Backdrop series: neutral grey so it does not read as another category. One at a time, never two scales at once. */
-  .btc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .btc .area { fill: var(--ink); opacity: .06; }
-  .btc .line { fill: none; stroke: var(--ink); opacity: .28; stroke-width: 1.5; stroke-linejoin: round; }
-  .btc .ptick { stroke: var(--ink); opacity: .12; stroke-dasharray: 2 4; }
-  .btc text { fill: var(--ink-2); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
-
-  .lane-base { position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); }
-  .lane-name { position: absolute; left: 12px; font-size: 12px; font-weight: 600; color: var(--ink-2); display: flex; gap: 6px; align-items: center;
-    background: var(--surface); padding: 0 6px; margin-left: -6px; border-radius: 4px; z-index: 1; }
-  .grid { position: absolute; top: 0; bottom: 28px; width: 1px; background: var(--rule); }
-  .tlabel { position: absolute; bottom: 6px; font-size: 12px; color: var(--ink-2); transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .futurezone { position: absolute; top: 0; bottom: 28px; right: 0;
-    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); opacity: .7; }
-  .today { position: absolute; top: 0; bottom: 28px; border-left: 2px solid var(--ink); z-index: 1; }
-  .today span { position: absolute; top: 6px; right: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-
-  /* Marks: shape = sentiment, size = impact, colour = category, outline = not yet happened. */
-  .mk { display: block; overflow: visible; fill: var(--c); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; }
-  .future .mk { fill: var(--surface); stroke: var(--c); stroke-width: 2; }
-  .pt { position: absolute; background: none; border: 0; padding: 0; z-index: 2; border-radius: 50%;
-    transition: left .6s cubic-bezier(.2,.7,.2,1), top .6s cubic-bezier(.2,.7,.2,1), opacity .3s; }
-  .pt.off { opacity: 0; pointer-events: none; }
-  .pt::after { content: ""; position: absolute; inset: -5px; }
-  .pt:hover .mk, .pt:focus-visible .mk { stroke: var(--ink); stroke-width: 2; }
-  .pt:focus-visible { outline: none; }
-  .pt[aria-current="true"] { z-index: 3; }
-  .pt[aria-current="true"] .mk { stroke: var(--ink); stroke-width: 3; }
-
-  .tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 8px;
-    padding: 6px 10px; font-size: 13px; max-width: 280px; transform: translate(-50%, -100%); margin-top: -14px; }
-  .tip b { display: block; font-size: 12px; opacity: .75; font-weight: 600; }
-  .tip i { display: block; font-style: normal; font-size: 12px; opacity: .75; margin-top: 2px; }
-  .tip[hidden] { display: none; }
-
-  .rdot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
-    z-index: 4; pointer-events: none; transform: translate(-50%, -50%); }
-  .readout { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 6px;
-    padding: 3px 8px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -10px; font-variant-numeric: tabular-nums; }
-  .readout[hidden] { display: none; }
-
-  .pillgrp { display: inline-flex; gap: 6px; }
-  .leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-  .lead { fill: none; stroke: var(--c); opacity: .5; stroke-width: 1; }
-  .lead-dot { fill: var(--c); stroke: none; opacity: .8; }
-  #railsLayer { position: absolute; inset: 0; }
-  .colbg { position: absolute; border-radius: 8px; z-index: 1; background: var(--c); opacity: .08; }
-  .colbg:hover { opacity: .16; }
-  .rail { position: absolute; width: 2px; border-radius: 2px; background: var(--c); opacity: .5; z-index: 1; pointer-events: none; }
-  .pt.railhidden { opacity: 0; pointer-events: none; }
-  #auroraCv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-  .plot:not(.aurora) #auroraCv, .plot.aurora .pt, .plot.aurora .leads, .plot.aurora #railsLayer { display: none; }
-
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 12px; color: var(--ink-2); padding-top: 8px; }
-  .legend span { display: inline-flex; gap: 5px; align-items: center; }
-  .legend .mk { fill: var(--ink-2); }
-  .legend .future .mk { fill: var(--surface); stroke: var(--ink-2); }
-  .legend .swatch { width: 18px; height: 10px; background: var(--ink); opacity: .2; border-top: 2px solid var(--ink); }
-
-  .list h2 { font-size: 17px; margin: 24px 0 10px; }
-  .list h2 small { font-weight: 400; color: var(--ink-2); font-size: 13px; margin-left: 8px; }
-  .list ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
-  @media (max-width: 760px) { .list ol { columns: 1; } }
-  .item { break-inside: avoid; display: grid; grid-template-columns: 26px 1fr; gap: 8px; margin: 0 0 10px; padding: 10px 14px 12px 10px;
-    background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; cursor: pointer; scroll-margin-top: 470px;
-    transition: opacity .3s, border-color .2s; }
-  .item .mk { margin: 3px auto 0; }
-  .item.out { opacity: .38; }
-  .item:hover { border-color: var(--axis); }
-  .item[aria-current="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); opacity: 1; }
-  .item .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--ink-2); }
-  .item time { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .item h3 { font-size: 15px; margin: 2px 0; line-height: 1.3; }
-  .item p { margin: 0; font-size: 13px; color: var(--ink-2); }
-  .item .src { font-size: 12px; margin-top: 4px; }
-  footer { color: var(--ink-2); font-size: 13px; padding: 16px 0 48px; }
-
-  .grp { display: inline-flex; gap: 6px; align-items: center; }
-  .grp .lbl { font-size: 13px; color: var(--ink-2); }
-  .chip { flex: none; display: inline-flex; gap: 6px; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--ring); font-size: 13px; color: var(--ink-2); }
-  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); opacity: .35; }
-  .chip[aria-pressed="true"] { color: var(--ink); border-color: rgba(255,255,255,.32); }
-  .chip[aria-pressed="true"] i { opacity: 1; }
-  .fnd { display: inline-flex; gap: 6px; align-items: center; vertical-align: 3px; margin-left: 10px; border-radius: 999px;
-    border: 1px solid var(--ring); background: var(--surface); padding: 3px 10px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  /* Hero: what a glance should tell you. Scrolls away. */
+  .hero { padding: calc(env(safe-area-inset-top) + 18px) 16px 6px; }
+  .hero h1 { font-size: 20px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hero .upd { color: var(--ink-2); font-size: 13px; margin: 4px 0 0; }
+  .uprow { display: flex; align-items: baseline; gap: 10px; }
+  .about { margin-left: auto; background: none; border: 0; padding: 4px 2px; font-size: 12.5px; color: var(--ink-2);
+    text-decoration: underline; text-underline-offset: 2px; }
+  .fnd { display: inline-flex; gap: 5px; align-items: center; border-radius: 999px; flex: none;
+    border: 1px solid var(--ring); background: var(--surface); padding: 3px 9px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
   .fnd i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); }
   .fnd.yes { color: var(--ink); }
   .fnd.yes i { background: var(--bitcoin); }
-  .about { background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 5px 13px;
-    font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
-  .about:hover { color: var(--ink); border-color: rgba(255,255,255,.32); }
-  dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 14px; max-width: 420px; padding: 18px 20px; }
+
+  /* Filters stay under the thumb's reach at the top edge; one row, scrolls sideways. */
+  .chips { position: sticky; top: 0; z-index: 20; height: var(--chips-h);
+    background: rgba(11,11,11,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  /* The status-bar clearance applies only once the bar is stuck under it, not mid-page. */
+  .chips.stuck { height: calc(var(--chips-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .chips div { display: flex; gap: 6px; align-items: center; height: var(--chips-h); padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .chips div::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; gap: 6px; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--ring); font-size: 13px; color: var(--ink-2); }
+  .chip.latest { margin-left: auto; }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); opacity: .35; }
+  .chip[aria-pressed="true"] { color: var(--ink); border-color: rgba(255,255,255,.32); }
+  .chip[aria-pressed="true"] i { opacity: 1; }
+
+  /* Feed: one column, newest first, a rail down the left carrying the marks. */
+  .sec { position: relative; scroll-margin-top: calc(var(--chips-h) + env(safe-area-inset-top)); }
+  .sec::before { content: ""; position: absolute; left: 31px; top: var(--era-h); bottom: 0; width: 2px; background: var(--rule); }
+  .sec h2 { position: sticky; top: calc(var(--chips-h) + env(safe-area-inset-top)); z-index: 10; margin: 0; height: var(--era-h); padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    background: rgba(11,11,11,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .sec h2 small { font-weight: 400; color: var(--ink-2); }
+  .row { position: relative; scroll-margin-top: calc(var(--chips-h) + var(--era-h) + env(safe-area-inset-top)); }
+  .row summary { list-style: none; display: grid; grid-template-columns: 32px 1fr 18px; gap: 10px; align-items: start;
+    padding: 11px 14px 11px 16px; min-height: 56px; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row .m { display: grid; place-items: center; height: 24px; position: relative; z-index: 1; }
+  .row .meta { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+  .row time { color: var(--c); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row .flag { border: 1px solid var(--ring); border-radius: 4px; padding: 0 5px; font-size: 11.5px; }
+  .row .t { display: block; font-size: 16px; line-height: 1.3; margin-top: 1px; }
+  .row.major .t { font-weight: 650; font-size: 17px; }
+  .row .chev { width: 8px; height: 8px; margin-top: 9px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2);
+    transform: rotate(45deg); opacity: .6; transition: transform .2s; }
+  .row[open] .chev { transform: rotate(-135deg); margin-top: 13px; }
+  .row[open] { background: var(--surface); }
+  .row[open]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+  .row .body { padding: 0 16px 16px 58px; }
+  .row .body p { margin: 0; font-size: 15px; color: #c9c9c9; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tags span { font-size: 12.5px; color: var(--ink-2); background: var(--raised); border-radius: 6px; padding: 3px 8px; }
+  .srcbtn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: 12px;
+    background: var(--raised); border: 1px solid var(--ring); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .empty { padding: 28px 16px; color: var(--ink-2); font-size: 14px; }
+  .foot { padding: 20px 16px calc(150px + env(safe-area-inset-bottom)); color: var(--ink-2); font-size: 12.5px; }
+
+  dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 14px;
+    max-width: min(88vw, 360px); padding: 16px 18px; }
   dialog::backdrop { background: rgba(0,0,0,.55); }
-  dialog h2 { font-size: 17px; margin: 0 0 10px; }
-  dialog p { font-size: 14px; line-height: 1.5; color: #c9c9c9; margin: 0 0 10px; }
+  dialog h2 { font-size: 16px; margin: 0 0 10px; }
+  dialog p { font-size: 13.5px; line-height: 1.45; color: #c9c9c9; margin: 0 0 10px; }
   dialog a { color: inherit; }
-  .dlgclose { display: block; width: 100%; min-height: 40px; margin-top: 4px; border-radius: 12px; background: var(--page);
-    border: 1px solid var(--ring); font-weight: 600; cursor: pointer; }
+  .dlgclose { display: block; width: 100%; min-height: 40px; margin-top: 4px; border-radius: 12px; background: var(--raised);
+    border: 1px solid var(--ring); font-weight: 600; }
+
+  /* Dock: the chart becomes a scrubber in the thumb zone. It follows the feed, and dragging it moves the feed. */
+  .dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 430px); z-index: 30;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    background: rgba(20,20,20,.88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--rule); }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; border-radius: 10px; background: var(--page); }
+  .seg button { height: 40px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: #3a3a3a; color: var(--ink); font-weight: 600; }
+  .strip { position: relative; height: 72px; margin-top: 8px; border-radius: 10px; background: var(--page); overflow: hidden; touch-action: none;
+    transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+  .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .strip .area { fill: var(--ink); opacity: .08; }
+  .strip .line { fill: none; stroke: var(--ink); opacity: .35; stroke-width: 1.25; stroke-linejoin: round; }
+  .strip .now { stroke: var(--ink); opacity: .5; stroke-dasharray: 2 3; }
+  .strip circle { fill: var(--c); }
+  .strip circle.future { fill: var(--page); stroke: var(--c); stroke-width: 1.5; }
+  .strip text { fill: var(--ink-2); font-size: 10.5px; }
+  .play { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px;
+    transition: transform .18s ease-out; pointer-events: none; }
+  .play::before { content: ""; position: absolute; left: -5px; top: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .strip.live .play { transition: none; }
+  .read { position: absolute; left: 8px; top: 4px; right: 96px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    pointer-events: none; text-shadow: 0 0 4px var(--page), 0 0 4px var(--page); font-variant-numeric: tabular-nums; }
+  .exp { position: absolute; top: 4px; right: 5px; width: 27px; height: 27px; border-radius: 999px; border: 1px solid var(--ring);
+    background: rgba(25,25,25,.92); color: var(--ink-2); display: grid; place-items: center; z-index: 3; }
+  .exp::before { content: ""; position: absolute; inset: -9px; border-radius: 999px; }   /* tap target */
+  .exp::after { content: ""; width: 9px; height: 9px; border-left: 2px solid currentColor; border-top: 2px solid currentColor;
+    transform: rotate(45deg) translate(1px, 1px); transition: transform .3s; }
+  .dock.expanded .exp::after { transform: rotate(-135deg) translate(1px, 1px); }
+  .dock.expanded .strip { height: 320px; }
+  #aurora { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .dock.expanded #aurora { display: block; }
+  .dock.expanded #mini, .dock.expanded .play { display: none; }
+  @media (prefers-reduced-motion: reduce) { .play, .row .chev, .strip { transition: none; } }
+
+  /* ---- Desktop: one wide column, the chart docked along the bottom, every item open ---- */
+  /* Type follows the old desktop page: 24px title, 15px headlines, 13-14px body. */
+  :root { --chips-h: 50px; --era-h: 40px; }
+  body { max-width: 1100px; font-size: 15px; }
+  .hero { padding: 24px 24px 12px; }
+  .hero h1 { font: 700 45px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -.02em;
+    background: linear-gradient(180deg, #9a9a9a 0%, #f7f7f7 85%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    width: fit-content; }
+  .hero .upd { font-size: 12px; margin: 0; }
+  .stat { display: flex; align-items: center; gap: 12px; }
+  .fnd { font-size: 12px; padding: 4px 11px; }
+  .about { margin: 0; font-size: 12px; }
+  .about:hover { color: var(--ink); }
+  dialog { max-width: 460px; padding: 20px 22px; }
+  dialog p { font-size: 14px; }
+  /* Major only sits with Latest additions on the right. */
+  .chip.latest { margin-left: 0; }
+  .chips div > .chip:nth-last-child(2) { margin-left: auto; }
+  /* Desktop dock: compact text tabs and a tight frame, not thumb-sized controls. */
+  .dock { width: min(100%, 1100px); padding: 6px 24px 10px; background: rgba(14,14,14,.94); }
+  .seg { display: flex; gap: 2px; width: auto; padding: 0; background: none; border-radius: 0; }
+  .seg button { height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12px; }
+  .seg button:hover { color: var(--ink); background: var(--surface); }
+  .seg button[aria-pressed="true"] { background: var(--raised); font-weight: 600; }
+  .strip { height: 128px; margin-top: 6px; border-radius: 6px; cursor: grab; }
+  .exp { width: 22px; height: 22px; top: 5px; right: 5px; }
+  .exp::after { width: 7px; height: 7px; }
+  .strip.live { cursor: grabbing; }
+  .strip .exp { cursor: pointer; }
+  .dock.expanded .strip { height: 380px; }
+  .strip .tip { position: absolute; z-index: 4; pointer-events: none; transform: translate(-50%, -100%); margin-top: -10px;
+    background: var(--ink); color: var(--page); border-radius: 8px; padding: 5px 10px; font-size: 13px; max-width: 300px; }
+  .strip .tip b { display: block; font-size: 11.5px; opacity: .7; }
+  .strip .tip[hidden] { display: none; }
+  .strip text { font-size: 11px; }
+  .strip .grid { stroke: var(--ink); opacity: .07; }
+  .chips div { padding: 0 24px; }
+  .chip { font-size: 13px; height: 30px; }
+  .chip:hover { color: var(--ink); }
+  .sec::before { left: 39px; }
+  .sec h2 { padding: 0 24px; font-size: 17px; }
+  .sec h2 small { font-size: 13px; }
+  /* Each item: headline on the left, story and source on the right. */
+  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 14px 24px; border-bottom: 1px solid #1d1d1d; }
+  .row .sum { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+  .row .m { height: 20px; }
+  .row .meta { font-size: 12px; }
+  .row .t { font-size: 15px; font-weight: 600; }
+  .row.major .t { font-size: 16.5px; font-weight: 700; }
+  .row .body { padding: 0; }
+  .row .body p { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .tags { display: none; }
+  .srcbtn { display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 500;
+    color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--ring); }
+  .srcbtn:hover { text-decoration-color: var(--ink); }
+  .row .body .srcbtn { display: inline-block; margin-top: 6px; }
+  .row .body p + p { margin-top: 8px; }
+  .foot { padding: 24px 24px 260px; font-size: 13px; }
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="headrow">
-    <div class="headmain">
-      <h1>Cryptographic Watch</h1>
-      <p class="upd" id="upd"></p>
-    </div>
-    <div class="headside">
-      <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button>
-      <button class="about" id="about">About</button>
-    </div>
+<header class="hero">
+  <div class="brand">
+    <h1>Cryptographic Watch</h1>
+    <div class="stat"><p class="upd" id="upd"></p><button class="about" id="about">About</button>
+      <button class="fnd" id="fnd" aria-label="Findings release status"><i></i><span id="fndTxt"></span></button></div>
   </div>
-  <p class="sub">Every event at its real date, over Bitcoin's price. Zoom, drag, pick a range — the list below dims whatever is filtered or off-screen.</p>
-</div>
-
-<div class="lens"><div class="wrap">
-  <div class="bar" id="bar">
-    <span class="grp" id="showgrp"><span class="lbl">Show</span><span class="pillgrp" id="showPills"></span></span>
-    <label>Backdrop <select id="backdrop"><option value="btc">Bitcoin price</option><option value="">None</option></select></label>
-    <label>Marks <span class="pillgrp" id="stylePills"></span></label>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="plot" id="plot"><svg class="btc" id="btc" aria-hidden="true"></svg><svg class="leads" id="leads" aria-hidden="true"></svg><div id="railsLayer"></div><canvas id="auroraCv"></canvas><div class="readout" id="readout" hidden></div><div class="rdot" id="rdot" hidden></div><div class="tip" id="tip" hidden></div></div>
-  <div class="legend" id="legend"></div>
-</div></div>
-
-<div class="wrap">
-  <div class="list" id="list"></div>
-  <footer>Shape and size are editorial judgements, not sourced facts: a threat signal is an attack, break, warning or sell-off; a defensive step is a standard, deployment or mitigation. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show, on a log scale that refits to the range in view. <a href="index.html">Mobile view ↗</a></footer>
-</div>
+</header>
 
 <dialog id="aboutDlg">
   <h2>About Cryptographic Watch</h2>
   <p>A scheduled GitHub Action watches the December 2026 encryption-warning story several times a day: it searches news and developer channels and writes anything material to this timeline.</p>
-  <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found. The chart backdrop is Bitcoin's daily 00:00 UTC price.</p>
-  <p><a href="index.html">Mobile view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
+  <p>Marks are editorial judgements, not sourced facts: shape is sentiment, size is impact, colour is the lane. Events are dated by when they happened, not when they were found.</p>
+  <p><a href="index.html">Mobile view</a> · <a href="desktop-classic.html">Classic desktop view</a> · <a href="https://github.com/matthewww/cryptographic-watch" target="_blank" rel="noopener">Source</a></p>
   <button class="dlgclose" onclick="this.closest('dialog').close()">Close</button>
 </dialog>
+
+<div class="dock">
+  <div class="seg" id="seg" role="group" aria-label="Jump to period"></div>
+  <div class="strip" id="strip">
+    <svg id="mini" aria-hidden="true"></svg>
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <div class="play" id="play"></div>
+    <div class="read" id="read"></div>
+    <button class="exp" id="exp" aria-expanded="false" aria-label="Expand chart"></button>
+  </div>
+</div>
+
+<nav class="chips" aria-label="Filter events"><div id="chips"></div></nav>
+<main id="feed"></main>
+<p class="empty" id="empty" hidden>No events match these filters.</p>
+
+<p class="foot">The strip at the bottom follows the feed: drag it to move through time, pick a period to jump, or expand it with the corner button into the aurora view. Bitcoin price is the daily USD market price from blockchain.info, so intraday lows do not show. <a href="index.html">Mobile view ↗</a></p>
 
 <script src="status.js"></script>
 <script src="events.js"></script>
 <script src="btc.js"></script>
 <script>
+  const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DAY = 864e5, ms = s => +new Date(s), REALNOW = Date.now();
-  const FULL = [ms('1993-01-01'), ms('2028-06-01')];
-  const RANGES = [
-    ['Since 2022', [ms('2021-12-01'), ms('2028-01-01')]],
-    ['2026', [ms('2026-03-01'), ms('2027-04-15')]],
-    ['The week', [ms('2026-11-29'), ms('2026-12-06')]],
-    ['All', FULL],
-  ];
-  const BASE = { ai: 62, research: 127, policy: 192, repos: 257, bitcoin: 322 }, ROW = 13, MAXROWS = 5, PLOT_BOTTOM = 326;
-  const SIZE = { 1: 11, 2: 15, 3: 21 };
+  const DAY = 864e5, ms = s => +new Date(s), NOW = ms(TODAY), REALNOW = Date.now();
+  const SIZE = { 1: 10, 2: 14, 3: 19 };
   const SENT = { threat: 'Threat signal', defence: 'Defensive step', neutral: 'Neutral' };
-  const RGB = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136', repos: '143,122,214' };
-  const plot = document.getElementById('plot'), tip = document.getElementById('tip'), btc = document.getElementById('btc'),
-    readout = document.getElementById('readout'), rdot = document.getElementById('rdot'),
-    leads = document.getElementById('leads'), railsLayer = document.getElementById('railsLayer'),
-    cv = document.getElementById('auroraCv'), ctx = cv.getContext('2d');
-  let dom = [...FULL], current = -1, readoutScale = null;
-  let style = 'rails', auroraTargets = null, rings = [], mx = -9e3, my = -9e3, aHover = -1;
-  try { style = localStorage.getItem('sw-mark-style') || 'rails'; } catch { }
-  const auroraState = EVENTS.map(() => ({}));
+  const SHORT = { ai: 'AI', research: 'Research', policy: 'Policy', bitcoin: 'BTC', repos: 'Repos' };
+  const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
+  const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
 
-  // One mark, used in the chart, the list and the legend.
+  // Events stored under 'Since 30 November 2026' split here into Monday-to-Sunday sections, newest first.
+  // Matched on the iso date string (UTC), since ms() reads timed isos as local time.
+  function WEEKS() {
+    const out = [], day = t => new Date(t).toISOString().slice(0, 10);
+    for (let w = ms('2026-11-30'); w <= Math.max(NOW, REALNOW); w += 7 * DAY) {
+      const from = day(w), to = day(w + 7 * DAY);
+      out.unshift({ era: 'Week of ' + fmt(w, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+        has: e => e.era === 'Since 30 November 2026' && e.iso.slice(0, 10) >= from && e.iso.slice(0, 10) < to,
+        dom: [w, w + 7 * DAY] });
+    }
+    Object.assign(out[0], { short: 'This Week', dock: true, top: true });
+    return out;
+  }
+
+  // Feed order: this week first, then what is ahead, then back through history. Each period has its own strip range.
+  const ERAS = [
+    // Coming up sits first so it lands at the top of the feed; it stays hidden until Future is picked.
+    { era: 'Coming up', short: 'Ahead', dom: [ms('2026-11-15'), ms('2028-01-15')] },
+    ...WEEKS(),
+    { era: 'Build-up, 2026', short: '2026', dom: [ms('2025-12-15'), ms('2026-12-10')] },
+    { era: 'The standards arrive, 2022 to 2025', short: '22-25', dom: [ms('2021-11-01'), ms('2026-02-01')] },
+    { era: 'Foundations, 1994 to 2021', short: '93-21', dom: [ms('1993-01-01'), ms('2022-06-01')] },
+    // Overview ranges for the dock — no feed section of their own; the strip plots every in-range event and clips the rest.
+    { era: null, short: 'Year', dom: [NOW - 365 * DAY, NOW + 3 * DAY], over: true, dock: true },
+    { era: null, short: 'All', dom: [ms('1993-01-01'), ms('2028-06-01')], over: true, dock: true },
+    { era: null, short: 'Future', dom: [ms('2026-11-29'), ms('2028-01-15')], over: true, dock: true },
+  ];
+
   function mark(sentiment, s) {
     const d = sentiment === 'defence' ? `M${s / 2} 1L${s - 1} ${s - 1}L1 ${s - 1}Z`
             : sentiment === 'threat' ? `M1 1L${s - 1} 1L${s / 2} ${s - 1}Z` : null;
     return `<svg class="mk" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${
       d ? `<path d="${d}"/>` : `<circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 1.5}"/>`}</svg>`;
   }
-  const usd = p => '$' + (p >= 1e3 ? +(p / 1e3).toPrecision(3) + 'k' : p >= 1 ? +p.toPrecision(3) : p.toFixed(2));
-  // The frontier held its record until the next model beat it, so draw it as steps.
-  const BACKDROPS = {
-    btc: { data: BTC, fmt: p => usd(p), name: 'Bitcoin price' },
-  };
-  function priceAt(t) {   // nearest daily price within three days, else null
-    let best = null, gap = 3 * DAY;
-    for (const [bt, p] of BTC) { const g = Math.abs(bt - t); if (g < gap) { gap = g; best = p; } }
+  function nearest(D, t, maxGap) {   // value of the closest point in time, or null if none within maxGap
+    let best = null, gap = maxGap;
+    for (const p of D) { const g = Math.abs(p[0] - t); if (g <= gap) { gap = g; best = p; } }
     return best;
   }
+  const BACK = {
+    btc: { label: 'BTC', data: BTC, log: true, at: t => { const p = nearest(BTC, t, 3 * DAY); return p ? 'BTC ' + usd(p[1]) : ''; } },
+    off: { label: 'No backdrop', data: null, at: () => '' },
+  };
+  const FUT = ERAS.findIndex(E => E.era === 'Coming up'), FUTK = ERAS.findIndex(E => E.short === 'Future');
+  let cur = 1, activeRow = null, showFuture = false;
+  const cats = new Set(Object.keys(CATS)); let majorOnly = false, latestOnly = false;
 
-  for (const [cat, y] of Object.entries(BASE)) {
-    plot.insertAdjacentHTML('beforeend',
-      `<div class="lane-base" style="top:${y}px"></div><div class="lane-name ${cat}" style="top:${y - 74}px"><span class="dot"></span>${CATS[cat]}</div>`);
+  // ---- Hero ----
+  $('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
+    .toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  const S = window.STATUS || {};
+  if (S.findingsReleased) {
+    $('fnd').classList.add('yes');
+    $('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
+  } else {
+    $('fndTxt').textContent = 'Findings pending';
+    $('fnd').title = S.note || 'technical findings not published yet';
   }
-  plot.insertAdjacentHTML('beforeend', '<div class="futurezone" id="fz"></div><div class="today" id="today"><span>Today</span></div>');
 
-  const pts = EVENTS.map((e, i) => {
-    const s = SIZE[e.impact], b = document.createElement('button');
-    b.className = `pt ${e.cat}${e.future ? ' future' : ''}`;
-    b.style.width = b.style.height = s + 'px'; b.style.margin = `${-s / 2}px 0 0 ${-s / 2}px`;
-    b.innerHTML = mark(e.sentiment, s);
-    b.setAttribute('aria-label', `${e.label}: ${e.title}. ${SENT[e.sentiment]}.`);
-    b.onclick = () => select(i, 'chart');
-    b.onmouseenter = b.onfocus = () => {
-      const p = e.future ? null : priceAt(ms(e.iso));
-      tip.innerHTML = `<b>${esc(e.label)}</b>${esc(e.title)}<i>${SENT[e.sentiment]}${p ? ` · BTC ${usd(p)}` : ''}</i>`;
-      tip.hidden = false;
-      tip.style.left = Math.min(Math.max(b.offsetLeft, 140), plot.clientWidth - 140) + 'px';
-      // The plot clips its overflow, so flip below the mark when it would be cut off above.
-      const above = b.offsetTop - tip.offsetHeight - 16 >= 0;
-      tip.style.transform = above ? 'translate(-50%, -100%)' : 'translate(-50%, 0)';
-      tip.style.marginTop = above ? '-14px' : '8px';
-      tip.style.top = (above ? b.offsetTop : b.offsetTop + s + 8) + 'px';
-    };
-    b.onmouseleave = b.onblur = () => tip.hidden = true;
-    plot.append(b); return b;
-  });
-
-  // The list: every event, grouped by era, as on the current page.
-  const list = document.getElementById('list');
-  // Newest first: the latest era on top, then what is coming up (soonest first), then back through history.
-  const idx = EVENTS.map((_, i) => i);
-  const order = [...idx.filter(i => !EVENTS[i].future).reverse()];
-  const firstOld = order.findIndex(i => EVENTS[i].era !== EVENTS[order[0]].era);
-  order.splice(firstOld < 0 ? order.length : firstOld, 0, ...idx.filter(i => EVENTS[i].future));
-  let ol;
-  const items = [];
-  order.forEach((i, k) => {
-    const e = EVENTS[i];
-    if (!k || EVENTS[order[k - 1]].era !== e.era) {
-      list.insertAdjacentHTML('beforeend', `<h2>${esc(e.era)}<small>${EVENTS.filter(x => x.era === e.era).length} events</small></h2>`);
-      ol = document.createElement('ol'); list.append(ol);
+  // ---- Feed ----
+  const feed = $('feed'), rows = [], secs = [];
+  ERAS.forEach((E, k) => {
+    if (!E.era) return;   // the All overview has no feed section
+    const ids = EVENTS.map((_, i) => i).filter(i => E.has ? E.has(EVENTS[i]) : EVENTS[i].era === E.era).sort((a, b) => ms(EVENTS[a].iso) - ms(EVENTS[b].iso));
+    if (E.era !== 'Coming up') ids.reverse();
+    const sec = document.createElement('section'); sec.className = 'sec'; sec.id = 'sec' + k;
+    sec.innerHTML = `<h2>${esc(E.era)}<small></small></h2>`;
+    for (const i of ids) {
+      const e = EVENTS[i], t = ms(e.iso), d = document.createElement('article');
+      const major = e.key || e.impact === 3;
+      d.className = `row ${e.cat}${e.future ? ' future' : ''}${major ? ' major' : ''}`;
+      d.innerHTML = `<div class="sum"><span class="m">${mark(e.sentiment, SIZE[e.impact])}</span>
+          <span><span class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${SHORT[e.cat]}</span>${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</span>
+          <span class="t">${esc(e.title)}</span></span></div>
+        <div class="body">${paras(e.text)}
+          <div class="tags"><span>${SENT[e.sentiment]}</span><span>${esc(CATS[e.cat])}</span></div>
+          ${e.src ? `<a class="srcbtn" href="${esc(e.src.url)}" target="_blank" rel="noopener">Read at ${esc(e.src.name)} ↗</a>` : ''}</div>`;
+      sec.append(d); rows.push({ el: d, e, t, k, major });
     }
-    const li = document.createElement('li');
-    li.className = `item ${e.cat}${e.future ? ' future' : ''}`; li.tabIndex = 0;
-    li.innerHTML = `${mark(e.sentiment, SIZE[e.impact])}<div>
-      <div class="meta"><time>${esc(e.label)}${e.iso.includes('T') ? ' · ' + e.iso.slice(11, 16) + ' UTC' : ''}</time><span>${esc(CATS[e.cat])}</span><span>${SENT[e.sentiment]}</span>
-        ${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ''}</div>
-      <h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>
-      ${e.src ? `<div class="src"><a href="${esc(e.src.url)}" target="_blank" rel="noopener">${esc(e.src.name)}</a></div>` : ''}</div>`;
-    li.onclick = ev => { if (!ev.target.closest('a')) select(i, 'list'); };
-    li.onkeydown = ev => { if (ev.key === 'Enter') select(i, 'list'); };
-    ol.append(li); items[i] = li;
+    feed.append(sec); secs.push(sec);
   });
+  console.assert(rows.length === EVENTS.length, 'every event should be in exactly one period');
 
-  document.getElementById('legend').innerHTML =
-    `<span>${mark('threat', 13)} Threat signal</span><span>${mark('defence', 13)} Defensive step</span><span>${mark('neutral', 13)} Neutral</span>
-     <span>${mark('neutral', SIZE[1])}${mark('neutral', SIZE[2])}${mark('neutral', SIZE[3])} Minor, notable, major</span>
-     <span class="future">${mark('neutral', 13)} Not yet happened</span>
-     <span><i class="swatch"></i> <span id="bdName"></span></span>`;
+  // ---- Filters ----
+  const chips = $('chips');
+  for (const c of Object.keys(CATS)) {
+    const b = document.createElement('button'); b.className = `chip ${c}`; b.innerHTML = `<i></i>${SHORT[c]}`; b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => { cats.has(c) ? cats.delete(c) : cats.add(c); b.setAttribute('aria-pressed', String(cats.has(c))); applyFilters(); };
+    chips.append(b);
+  }
+  const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
+  mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); applyFilters(); };
+  chips.append(mj);
+  const la = document.createElement('button'); la.className = 'chip latest'; la.textContent = 'Latest additions'; la.setAttribute('aria-pressed', 'false');
+  la.title = 'Only what the last watch run added';
+  la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); applyFilters(); };
+  chips.append(la);
+  const added = new Set(S.added || []);
+  function applyFilters() {
+    for (const r of rows) r.el.hidden = !(cats.has(r.e.cat) && (!majorOnly || r.major) && (!latestOnly || added.has(r.e.iso)) && (r.k !== FUT || showFuture));
+    secs.forEach((s, k) => {
+      const n = rows.filter(r => r.k === k && !r.el.hidden).length;
+      s.hidden = !n; s.querySelector('small').textContent = n + (n === 1 ? ' event' : ' events');
+    });
+    $('empty').hidden = rows.some(r => !r.el.hidden);
+    renderStrip(); sync();
+  }
 
-  const fmt = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
-  function ticks() {
-    const span = dom[1] - dom[0], out = [], d = new Date(dom[0]);
+  // ---- Dock ----
+  const strip = $('strip'), mini = $('mini'), play = $('play'), seg = $('seg');
+  ERAS.forEach((E, k) => {
+    if (!E.dock) return;   // only the four selector ranges get a dock button
+    const b = document.createElement('button'); b.textContent = E.short; b.dataset.k = k;
+    b.onclick = () => {
+      for (const P of ERAS) P.dom = P.dom0.slice();   // picking a period clears any zoom
+      showFuture = k === FUTK; applyFilters();   // the Coming up section exists only while Future is picked
+      // This Week goes to the top of the feed, so a quiet Monday lands on last week's news rather than nowhere.
+      const go = E.top ? secs.find(s => !s.hidden) : E.era ? secs[k] : showFuture ? secs[FUT] : null;
+      if (go) go.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!E.era) { cur = k; renderStrip(); }   // overview ranges: the strip alone spans the window
+    };
+    seg.append(b);
+  });
+  const sx = t => (t - ERAS[cur].dom[0]) / (ERAS[cur].dom[1] - ERAS[cur].dom[0]) * strip.clientWidth;
+  const LANE = { ai: 22, research: 33, policy: 44, repos: 55, bitcoin: 66 };
+  const laneY = c => (LANE[c] * strip.clientHeight / 76).toFixed(1);   // lanes spread with the taller desktop strip
+  ERAS.forEach(E => E.dom0 = E.dom.slice());
+
+  // Long items read better as two paragraphs: break at the sentence end nearest the middle.
+  // ponytail: heuristic split; have the watch write "\n\n" breaks if this misjudges abbreviations.
+  function paras(text) {
+    if (text.includes('\n\n')) return text.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');   // the watch's own breaks win
+    if (text.length < 400) return `<p>${esc(text)}</p>`;
+    const ends = [...text.matchAll(/[.!?]["”')]?\s+(?=["“(]?[A-Z0-9])/g)]
+      .map(m => m.index + m[0].length)
+      .filter(i => !/\b(?:[A-Z]|Dr|Mr|Ms|St|No|vs|U\.S|e\.g|i\.e)\.\s+$/.test(text.slice(Math.max(0, i - 6), i)));
+    if (!ends.length) return `<p>${esc(text)}</p>`;
+    const cut = ends.reduce((b, i) => Math.abs(i - text.length / 2) < Math.abs(b - text.length / 2) ? i : b);
+    return `<p>${esc(text.slice(0, cut).trim())}</p><p>${esc(text.slice(cut).trim())}</p>`;
+  }
+
+  // Axis dates, as on the old desktop chart: years, then months, then days as the range narrows.
+  function ticks(a, b) {
+    const span = b - a, out = [], d = new Date(a);
     if (span > 4 * 365 * DAY) {
       const step = span > 14 * 365 * DAY ? 5 : 1;
-      for (let y = Math.ceil(d.getFullYear() / step) * step; ms(`${y}-01-01`) < dom[1]; y += step) out.push([ms(`${y}-01-01`), String(y)]);
+      for (let y = Math.ceil(d.getFullYear() / step) * step; ms(`${y}-01-01`) < b; y += step) out.push([ms(`${y}-01-01`), String(y)]);
     } else if (span > 45 * DAY) {
       const step = span > 500 * DAY ? 3 : 1;
       d.setDate(1); d.setHours(0, 0, 0, 0);
       while (d.getMonth() % step) d.setMonth(d.getMonth() + 1);
-      for (; +d < dom[1]; d.setMonth(d.getMonth() + step)) out.push([+d, fmt(d, { month: 'short', year: '2-digit' })]);
+      for (; +d < b; d.setMonth(d.getMonth() + step)) out.push([+d, fmt(d, { month: 'short', year: '2-digit' })]);
     } else {
       const step = Math.max(1, Math.round(span / DAY / 8));
       d.setHours(0, 0, 0, 0);
-      for (; +d < dom[1]; d.setDate(d.getDate() + step)) out.push([+d, fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })]);
+      for (; +d < b; d.setDate(d.getDate() + step)) out.push([+d, fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })]);
     }
     return out;
   }
 
-  // Backdrop: one series at a time. The log scale refits to the values in view, so a week's move is as readable as a decade's.
-  function drawBtc(W, sx) {
-    btc.innerHTML = '';
-    readoutScale = null;
-    const bd = BACKDROPS[document.getElementById('backdrop').value];
-    document.getElementById('bdName').textContent = bd ? bd.name + (bd.log ? ', log scale' : ', linear scale') : 'No backdrop';
-    if (!bd) return;
-    const D = bd.data, none = () => btc.innerHTML = `<text x="150" y="${PLOT_BOTTOM - 8}">No ${bd.name} data in this range</text>`;
-    let a = D.findIndex(([t]) => t >= dom[0]), b = D.findLastIndex(([t]) => t <= dom[1]);
-    if (a < 0 || b < 0 || b < a) return none();
-    a = Math.max(0, a - 1); b = Math.min(D.length - 1, b + 1);
-    const seg = D.slice(a, b + 1); if (seg.length < 2) return none();
-    const tf = bd.log ? Math.log10 : v => v;   // Bitcoin price is log-scaled; a 0-100% score is not.
-    let lo = tf(Math.min(...seg.map(p => p[1]))), hi = tf(Math.max(...seg.map(p => p[1])));
-    const pad = Math.max((hi - lo) * .12, bd.log ? .02 : 1); hi += pad;   // pad the top only, so the low sits on the baseline
-    const sy = p => 10 + (1 - (tf(p) - lo) / (hi - lo)) * (PLOT_BOTTOM - 10);
-    readoutScale = { tf, lo, hi };   // the hover readout places its dot on the line with this
-    const line = seg.map(([t, p], k) => `${k ? 'L' : 'M'}${sx(t).toFixed(1)} ${sy(p).toFixed(1)}`).join('');
-    // Price labels: powers of ten over a wide range, evenly spaced round numbers over a narrow one.
-    const span = hi - lo, inside = v => tf(v) > lo + .05 * span && tf(v) < hi - .05 * span;
-    let marks = [];
-    if (bd.ticks) marks = bd.ticks.filter(inside);
-    else if (span > .35) {
-      const mult = span > 2.5 ? [1] : span > .9 ? [1, 3] : [1, 2, 5];
-      for (let d = Math.floor(lo); d <= Math.ceil(hi); d++) for (const m of mult) if (inside(m * 10 ** d)) marks.push(m * 10 ** d);
-    } else {
-      const raw = (10 ** hi - 10 ** lo) / 4, mag = 10 ** Math.floor(Math.log10(raw));
-      const step = [1, 2, 5, 10].find(m => m * mag >= raw) * mag;
-      for (let v = Math.ceil(10 ** lo / step) * step; v < 10 ** hi; v += step) if (inside(v)) marks.push(v);
+  function renderStrip() {
+    const [a, b] = ERAS[cur].dom, W = strip.clientWidth, H = strip.clientHeight, bd = BACK.btc;
+    const T = ticks(a, b).map(([t, l]) => [sx(t), l]).filter(([x]) => x > 30 && x < W - 30);
+    let svg = T.map(([x]) => `<line class="grid" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${H - 18}"/>`).join('');
+    if (bd.data) {
+      const s = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
+      if (s.length > 1) {
+        const tf = bd.log ? Math.log10 : v => v, vs = s.map(p => tf(p[1]));
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
+        const line = s.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 18)).toFixed(1)}`).join('');
+        svg += `<path class="area" d="${line}L${sx(s.at(-1)[0]).toFixed(1)} ${H}L${sx(s[0][0]).toFixed(1)} ${H}Z"/><path class="line" d="${line}"/>`;
+      }
     }
-    while (marks.length > 5) marks = marks.filter((_, k) => k % 2 === 0);
-    btc.innerHTML = `<path class="area" d="${line}L${sx(seg.at(-1)[0]).toFixed(1)} ${PLOT_BOTTOM}L${sx(seg[0][0]).toFixed(1)} ${PLOT_BOTTOM}Z"/>
-      <path class="line" d="${line}"/>` + marks.map(p =>
-      `<line class="ptick" x1="0" x2="${W}" y1="${sy(p)}" y2="${sy(p)}"/><text x="150" y="${sy(p) - 4}">${bd.fmt(p)}</text>`).join('');
+    if (REALNOW > a && REALNOW < b) svg += `<line class="now" x1="${sx(REALNOW)}" x2="${sx(REALNOW)}" y1="14" y2="${H}"/>`;
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden)
+      svg += `<circle class="${r.e.cat}${r.e.future ? ' future' : ''}" cx="${sx(r.t).toFixed(1)}" cy="${laneY(r.e.cat)}" r="${r.major ? 5 : 3.4}"/>`;
+    svg += T.map(([x, l]) => `<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="middle">${l}</text>`).join('');
+    mini.innerHTML = svg;
+    if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`;   // keep the playhead on its event when the range changes
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k !== undefined && +x.dataset.k === cur)));
   }
 
-  function layout() {
-    const W = plot.clientWidth, sx = t => (t - dom[0]) / (dom[1] - dom[0]) * W;
-    plot.querySelectorAll('.grid, .tlabel').forEach(n => n.remove());
-    for (const [t, label] of ticks()) {
-      const px = sx(t); if (px < 30 || px > W - 30) continue;
-      btc.insertAdjacentHTML('beforebegin', `<div class="grid" style="left:${px}px"></div><div class="tlabel" style="left:${px}px">${label}</div>`);
-    }
-    const tx = sx(REALNOW);
-    document.getElementById('today').style.left = tx + 'px';
-    document.getElementById('fz').style.left = Math.max(0, tx) + 'px';
-    drawBtc(W, sx);
-
-    // Row-stack every visible mark in its lane, then place per mark style.
-    const rows = { ai: [], research: [], policy: [], repos: [], bitcoin: [] }, P = [];
-    let visible = 0;
-    EVENTS.forEach((e, i) => {
-      const filtered = !(cats.has(e.cat) && (!majorOnly || (e.key || e.impact === 3)) && (!latestOnly || added.has(e.iso)));
-      const px = sx(ms(e.iso)), off = filtered || px < 8 || px > W - 8;
-      pts[i].classList.toggle('off', off); items[i].classList.toggle('out', off);
-      pts[i].classList.remove('railhidden');
-      if (off) { pts[i].style.left = (px < 8 ? -30 : W + 30) + 'px'; P[i] = null; return; }
-      visible++;
-      const taken = rows[e.cat], s = SIZE[e.impact];
-      let r = taken.findIndex(last => last <= px - s / 2 - 8);
-      if (r < 0) r = taken.length;
-      taken[r] = px + s / 2;
-      P[i] = { x: px, y: BASE[e.cat] - 12 - (r % MAXROWS) * ROW, s };
-    });
-    if (style === 'aurora') layoutAurora(P); else layoutRails(P);
-    document.getElementById('count').textContent = `${visible} of ${EVENTS.length} events in view`;
-    document.querySelectorAll('#bar .pill.range').forEach((b, k) =>
-      b.setAttribute('aria-pressed', String(RANGES[k][1][0] === dom[0] && RANGES[k][1][1] === dom[1])));
+  // The feed drives the strip: the first row under the sticky headers sets the period, the playhead and the readout.
+  const headerBottom = () => $('chips').parentElement.getBoundingClientRect().bottom + 34;
+  function sync() {
+    const top = headerBottom();
+    const r = rows.find(r => !r.el.hidden && r.el.getBoundingClientRect().bottom > top + 6);
+    if (!r) return;
+    const k = r.k === FUT ? FUTK : r.k;   // reading Coming up keeps the Future range on the strip
+    if (k !== cur) { cur = k; renderStrip(); }
+    activeRow = r;
+    play.style.transform = `translateX(${sx(r.t)}px)`;
+    const v = r.e.future ? '' : BACK.btc.at(r.t);
+    $('read').textContent = r.e.label + (v ? ' · ' + v : '');
   }
-
-  // ---- Cluster rails: overlapping marks collapse into a rail, leaders tie each mark back to its true date. ----
-  function layoutRails(P) {
-    railsLayer.innerHTML = ''; leads.innerHTML = '';
-    const per = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
-    P.forEach((p, i) => { if (p) per[EVENTS[i].cat].push(i); });
-    let railHTML = '', svg = '';
-    for (const [cat, ids] of Object.entries(per)) {
-      ids.sort((a, b) => P[a].x - P[b].x);
-      let cur = [];
-      const flush = () => {
-        if (!cur.length) return;
-        const bs = BASE[cat];
-        if (cur.length === 1) {
-          const i = cur[0];
-          pts[i].style.left = P[i].x + 'px'; pts[i].style.top = P[i].y + 'px';
-          cur = []; return;
-        }
-        const xs = cur.map(i => P[i].x), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-        const w = Math.max(20, Math.max(...xs) - Math.min(...xs) + 14);
-        // Show the five biggest on the rail; the rest stay in the list only.
-        const show = cur.slice().sort((a, b) => SIZE[EVENTS[b].impact] - SIZE[EVENTS[a].impact]).slice(0, 5);
-        const top = Math.max(10, bs - 12 - (show.length - 1) * 16);
-        const colTop = Math.max(6, top - 8);
-        railHTML += `<div class="colbg ${cat}" style="left:${cx - w / 2}px;top:${colTop}px;width:${w}px;height:${bs - colTop + 4}px" data-c="${cur.join(',')}"></div>`;
-        railHTML += `<div class="rail ${cat}" style="left:${cx - 1}px;top:${Math.max(4, top - 2)}px;height:${bs - Math.max(4, top - 2)}px"></div>`;
-        cur.forEach(i => pts[i].classList.toggle('railhidden', !show.includes(i)));
-        show.forEach((i, k) => {
-          const s = Math.min(SIZE[EVENTS[i].impact], 13), y = Math.max(10, bs - 12 - k * 16);
-          svg += `<path class="lead ${cat}" d="M ${cx} ${y + s / 2 + 1} Q ${(cx + P[i].x) / 2} ${(y + bs) / 2} ${P[i].x} ${bs - 1}"/><circle class="lead-dot ${cat}" cx="${P[i].x}" cy="${bs}" r="2"/>`;
-          pts[i].style.left = cx + 'px'; pts[i].style.top = y + 'px';
-        });
-        cur = [];
-      };
-      ids.forEach(id => {
-        if (cur.length) {
-          const last = cur[cur.length - 1];
-          if (P[id].x - P[last].x > (SIZE[EVENTS[last].impact] + SIZE[EVENTS[id].impact]) / 2 + 12) flush();
-        }
-        cur.push(id);
+  const chipsBar = document.querySelector('.chips');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
+        sync();
       });
-      flush();
     }
-    railsLayer.innerHTML = railHTML; leads.innerHTML = svg;
+  }, { passive: true });
+  chipsBar.classList.toggle('stuck', window.scrollY + 1 >= chipsBar.offsetTop);
+  addEventListener('resize', () => { renderStrip(); sync(); if (live) fitA(); });
+
+  // The strip drives the feed: drag or tap to move to the nearest event in this period.
+  function scrub(e) {
+    const box = strip.getBoundingClientRect(), [a, b] = ERAS[cur].dom;
+    const t = a + Math.min(Math.max((e.clientX - box.left) / box.width, 0), 1) * (b - a);
+    let best = null, gap = Infinity;
+    for (const r of rows) if ((ERAS[cur].over || r.k === cur) && !r.el.hidden && Math.abs(r.t - t) < gap) { gap = Math.abs(r.t - t); best = r; }
+    if (best && best !== activeRow) { activeRow = best; best.el.scrollIntoView({ block: 'start' }); }
   }
-  railsLayer.addEventListener('mouseover', e => {
-    const b = e.target.closest('.colbg'); if (!b) return;
-    const ids = b.dataset.c.split(',').map(Number);
-    tip.innerHTML = `<b>${ids.length} events here</b>` + ids.slice(0, 4).map(i => `<i>${esc(EVENTS[i].label)} · ${esc(EVENTS[i].title)}</i>`).join('') + (ids.length > 4 ? `<i>+${ids.length - 4} more</i>` : '');
-    tip.hidden = false;
-    tip.style.left = Math.min(Math.max(b.offsetLeft + b.offsetWidth / 2, 140), plot.clientWidth - 140) + 'px';
-    tip.style.transform = 'translate(-50%, -100%)'; tip.style.marginTop = '-8px';
-    tip.style.top = (b.offsetTop + 4) + 'px';
+  // Desktop: drag grabs and pans the timeline, a click without movement jumps the feed, wheel zooms
+  // around the pointer (sideways trackpad swipes pan), double-click resets.
+  const ALL = ERAS.find(E => E.short === 'All').dom0;
+  const movePlay = () => { if (activeRow) play.style.transform = `translateX(${sx(activeRow.t)}px)`; };   // not sync(): that re-picks the period from the feed
+  function setDom(a, w) {
+    a = Math.min(Math.max(a, ALL[0]), ALL[1] - w);   // stay inside 1993 to 2028
+    ERAS[cur].dom = [a, a + w];
+    renderStrip(); movePlay(); hideTip();
+  }
+  let grab = null;
+  strip.addEventListener('pointerdown', e => {
+    if (e.target.closest('.exp')) return;   // capturing here would steal the expand button's click
+    strip.setPointerCapture(e.pointerId); strip.classList.add('live');
+    grab = { x: e.clientX, dom: ERAS[cur].dom.slice(), moved: false };
   });
-  railsLayer.addEventListener('mouseout', e => { if (e.target.closest('.colbg')) tip.hidden = true; });
-
-  // ---- Aurora: canvas marks with glow, spring stacking and ripples. ----
-  function layoutAurora(P) {
-    auroraTargets = P;
-    railsLayer.innerHTML = ''; leads.innerHTML = '';
-    const d = devicePixelRatio || 1;
-    cv.width = plot.clientWidth * d; cv.height = plot.clientHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-  }
-  const shape = (sentiment, r) => {
-    ctx.beginPath();
-    if (sentiment === 'threat') { ctx.moveTo(0, r); ctx.lineTo(-r, -r * .9); ctx.lineTo(r, -r * .9); ctx.closePath(); }
-    else if (sentiment === 'defence') { ctx.moveTo(0, -r); ctx.lineTo(-r, r * .9); ctx.lineTo(r, r * .9); ctx.closePath(); }
-    else ctx.arc(0, 0, r - 1, 0, 6.2832);
-  };
-  function orb(i, now) {
-    const e = EVENTS[i], st = auroraState[i], s = Math.max(7, SIZE[e.impact]), r = s / 2;
-    const R = r * (1 + .06 * Math.sin(now / 650 + i * .9)) * (aHover === i ? 1.3 : 1);
-    const x = st.cx, y = st.cy;
-    ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(x, y, 0, x, y, R * 3);
-    g.addColorStop(0, `rgba(${RGB[e.cat]},.5)`); g.addColorStop(.4, `rgba(${RGB[e.cat]},.16)`); g.addColorStop(1, `rgba(${RGB[e.cat]},0)`);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 3, 0, 6.2832); ctx.fill();
-    ctx.shadowColor = `rgba(${RGB[e.cat]},.9)`; ctx.shadowBlur = R * 2.2;
-    ctx.fillStyle = e.future ? '#0b0b0b' : `rgba(${RGB[e.cat]},.95)`;
-    ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.fill(); ctx.restore();
-    ctx.shadowBlur = 0;
-    if (e.future) {
-      ctx.strokeStyle = `rgba(${RGB[e.cat]},.95)`; ctx.lineWidth = 1.6;
-      ctx.setLineDash([3, 3]);
-      ctx.save(); ctx.translate(x, y); shape(e.sentiment, R); ctx.stroke(); ctx.restore();
-      ctx.setLineDash([]);
-    } else {
-      ctx.fillStyle = 'rgba(255,255,255,.75)';
-      ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, R * .32), 0, 6.2832); ctx.fill();
-      if (e.sentiment === 'defence') {
-        const a = now / 700 + i;
-        ctx.fillStyle = 'rgba(255,255,255,.85)';
-        ctx.beginPath(); ctx.arc(x + Math.cos(a) * (R + 4), y + Math.sin(a) * (R + 4), 1.6, 0, 6.2832); ctx.fill();
-      }
-      if ((e.sentiment === 'threat' || e.key) && (now + i * 610) % 3000 < 16 && rings.length < 60)
-        rings.push({ x, y, c: RGB[e.cat], r: R, t0: now });
-    }
-    ctx.globalCompositeOperation = 'source-over';
-    if (i === current) {   // selected mark carries a bright ring, like aria-current in rails mode
-      ctx.strokeStyle = 'rgba(239,239,239,.85)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(x, y, R + 4, 0, 6.2832); ctx.stroke();
-    }
-  }
-  function drawRing(r, now) {
-    const p = (now - r.t0) / 1300;
-    if (p < 0 || p >= 1) return;
-    ctx.strokeStyle = `rgba(${r.c},${(1 - p) * .4})`; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(r.x, r.y, r.r * 1.4 + p * r.r * 3.6, 0, 6.2832); ctx.stroke();
-  }
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (style !== 'aurora') return;
-    const W = plot.clientWidth;
-    ctx.clearRect(0, 0, W, plot.clientHeight);
-    for (const cat of Object.keys(BASE)) {   // soft band glow per lane, under the marks
-      const y = BASE[cat], g = ctx.createLinearGradient(0, y - 40, 0, y + 14);
-      g.addColorStop(0, `rgba(${RGB[cat]},0)`); g.addColorStop(1, `rgba(${RGB[cat]},.07)`);
-      ctx.fillStyle = g; ctx.fillRect(0, y - 40, W, 54);
-    }
-    (auroraTargets || []).forEach((t, i) => {
-      const st = auroraState[i], tx = t ? t.x : -9e3, ty = t ? t.y : -9e3;
-      if (st.cx === undefined || (st.cx < -100 && tx > -100)) { st.cx = tx; st.cy = ty; }
-      st.cx += (tx - st.cx) * .2;
-      st.cy = ty;   // lanes are the structure: easing y smeared marks off their lines during zooms
-    });
-    EVENTS.forEach((e, i) => {
-      if (!auroraTargets || !auroraTargets[i]) return;
-      const st = auroraState[i];
-      if (e.key) {   // key events throw a soft light pillar down to the lane
-        const g2 = ctx.createLinearGradient(0, st.cy, 0, BASE[e.cat] + 10);
-        g2.addColorStop(0, `rgba(${RGB[e.cat]},0)`); g2.addColorStop(1, `rgba(${RGB[e.cat]},.22)`);
-        ctx.fillStyle = g2; ctx.fillRect(st.cx - 1, st.cy, 2, BASE[e.cat] - st.cy + 10);
-      }
-      orb(i, now);
-    });
-    rings = rings.filter(r => now - r.t0 < 1300);
-    rings.forEach(r => drawRing(r, now));
-  }
-
-  function setDomain(a, b) {
-    const max = FULL[1] - FULL[0], span = Math.min(Math.max(b - a, 2 * DAY), max);
-    a = Math.min(Math.max(a, FULL[0]), FULL[1] - span);
-    dom = [a, a + span]; layout();
-  }
-  const bar = document.getElementById('bar');
-  RANGES.forEach(([name, d]) => {
-    const b = document.createElement('button'); b.className = 'pill range'; b.textContent = name;
-    b.onclick = () => setDomain(...d);
-    bar.insertBefore(b, document.getElementById('showgrp'));
+  strip.addEventListener('pointermove', e => {
+    if (!grab) return;
+    const dx = e.clientX - grab.x;
+    if (Math.abs(dx) > 3) grab.moved = true;
+    if (grab.moved) { const span = grab.dom[1] - grab.dom[0]; setDom(grab.dom[0] - dx / strip.clientWidth * span, span); }
   });
-  document.getElementById('backdrop').onchange = layout;
-  const cats = new Set(Object.keys(CATS));
-  let majorOnly = false, latestOnly = false;
-  const added = new Set((window.STATUS || {}).added || []);
-  const showPills = document.getElementById('showPills');
-  for (const c of Object.keys(CATS)) {
-    const b = document.createElement('button');
-    b.className = `chip ${c}`; b.innerHTML = `<i></i>${CATS[c].split(' ')[0]}`; b.setAttribute('aria-pressed', 'true');
-    b.onclick = () => { cats.has(c) ? cats.delete(c) : cats.add(c); b.setAttribute('aria-pressed', String(cats.has(c))); layout(); };
-    showPills.append(b);
-  }
-  const mj = document.createElement('button'); mj.className = 'chip'; mj.textContent = 'Major only'; mj.setAttribute('aria-pressed', 'false');
-  mj.onclick = () => { majorOnly = !majorOnly; mj.setAttribute('aria-pressed', String(majorOnly)); layout(); };
-  showPills.append(mj);
-  const la = document.createElement('button'); la.className = 'chip'; la.textContent = 'Latest adds';
-  la.title = 'Only what the last watch run added'; la.setAttribute('aria-pressed', 'false');
-  la.onclick = () => { latestOnly = !latestOnly; la.setAttribute('aria-pressed', String(latestOnly)); layout(); };
-  showPills.append(la);
-  document.getElementById('backdrop').onchange = layout;
-
-  // Chart and list stay in step: picking in one highlights the other.
-  function select(i, from) {
-    if (i < 0 || i >= EVENTS.length) return;
-    [pts, items].forEach(l => { l[current]?.removeAttribute('aria-current'); l[i].setAttribute('aria-current', 'true'); });
-    current = i;
-    const t = ms(EVENTS[i].iso), span = dom[1] - dom[0];
-    if (t < dom[0] + span * .04 || t > dom[1] - span * .04) setDomain(t - span / 2, t + span / 2);
-    if (from !== 'list') items[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  let liveTimer;
-  const live = () => { plot.classList.add('live'); clearTimeout(liveTimer); liveTimer = setTimeout(() => plot.classList.remove('live'), 150); };
-  plot.addEventListener('wheel', e => {
-    e.preventDefault(); live(); tip.hidden = true; readout.hidden = rdot.hidden = true;
-    const f = (e.clientX - plot.getBoundingClientRect().left) / plot.clientWidth, span = dom[1] - dom[0];
-    const next = Math.min(Math.max(span * Math.exp(e.deltaY * 0.0015), 2 * DAY), FULL[1] - FULL[0]);
-    const anchor = dom[0] + f * span;
-    setDomain(anchor - f * next, anchor + (1 - f) * next);
+  ['pointerup', 'pointercancel'].forEach(n => strip.addEventListener(n, e => {
+    if (grab && !grab.moved && n === 'pointerup') live ? pickA(e) : scrub(e);
+    grab = null; strip.classList.remove('live');
+  }));
+  strip.addEventListener('wheel', e => {
+    e.preventDefault();
+    const box = strip.getBoundingClientRect(), D = ERAS[cur].dom, span = D[1] - D[0];
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return setDom(D[0] + e.deltaX / box.width * span, span);
+    const f = (e.clientX - box.left) / box.width, next = Math.min(Math.max(span * Math.exp(e.deltaY * .0015), DAY / 4), ALL[1] - ALL[0]);
+    setDom(D[0] + f * span - f * next, next);
   }, { passive: false });
+  strip.addEventListener('dblclick', () => { ERAS[cur].dom = ERAS[cur].dom0.slice(); renderStrip(); movePlay(); });
 
-  // Hover readout: wherever the cursor is over the plot, snap to the nearest
-  // point on the active backdrop line and show its date, value and record holder.
-  function lineReadout(bdId) {
-    if (drag || !bdId || !readoutScale) { readout.hidden = rdot.hidden = true; return; }
-    const bd = BACKDROPS[bdId], D = bd.data;
-    const t = dom[0] + mx / plot.clientWidth * (dom[1] - dom[0]);
-    let a = 0, b = D.length - 1;   // binary search for the nearest point in time
-    while (b - a > 1) { const m = a + b >> 1; if (D[m][0] < t) a = m; else b = m; }
-    const p = t - D[a][0] <= D[b][0] - t ? D[a] : D[b];
-    const x = (p[0] - dom[0]) / (dom[1] - dom[0]) * plot.clientWidth,
-      y = 10 + (1 - (readoutScale.tf(p[1]) - readoutScale.lo) / (readoutScale.hi - readoutScale.lo)) * (PLOT_BOTTOM - 10);
-    rdot.hidden = false;
-    rdot.style.left = x + 'px'; rdot.style.top = y + 'px';
-    readout.hidden = false;
-    readout.style.left = Math.min(Math.max(x, 90), plot.clientWidth - 90) + 'px';
-    readout.style.top = y + 'px';
-    readout.textContent = `${fmt(p[0], { day: 'numeric', month: 'short', year: 'numeric' })} · ${bd.fmt(p[1])}${p[2] ? ` · ${p[2]}` : ''}`;
-  }
-  plot.addEventListener('mousemove', e => {
-    const r = plot.getBoundingClientRect();
-    mx = e.clientX - r.left; my = e.clientY - r.top;
-    const bdId = document.getElementById('backdrop').value;
-    if (style !== 'aurora') {
-      if (e.target.closest('.pt') || !bdId) lineReadout(''); else lineReadout(bdId);
-      return;
-    }
-    // Aurora: hovering a mark shows its tip and hides the line readout.
-    if (drag) { tip.hidden = true; aHover = -1; lineReadout(''); return; }
-    let best = -1, bd = 30;
-    (auroraTargets || []).forEach((t, i) => {
-      if (!t) return;
-      const d = Math.hypot(mx - auroraState[i].cx, my - auroraState[i].cy);
-      if (d < bd) { bd = d; best = i; }
-    });
-    aHover = best;
-    if (best >= 0) {
-      const st = auroraState[best], ev = EVENTS[best];
-      const p = ev.future ? null : priceAt(ms(ev.iso));
-      const html = `<b>${esc(ev.label)}</b>${esc(ev.title)}<i>${SENT[ev.sentiment]}${p ? ` · BTC ${usd(p)}` : ''}</i>`;
-      if (tip.innerHTML !== html) tip.innerHTML = html;
-      tip.hidden = false;
-      tip.style.left = Math.min(Math.max(st.cx, 140), plot.clientWidth - 140) + 'px';
-      const above = st.cy - tip.offsetHeight - 16 >= 0;
-      tip.style.transform = above ? 'translate(-50%, -100%)' : 'translate(-50%, 0)';
-      tip.style.marginTop = above ? '-14px' : '8px';
-      tip.style.top = (above ? st.cy : st.cy + SIZE[ev.impact] + 8) + 'px';
-      readout.hidden = rdot.hidden = true;
-    } else {
-      tip.hidden = true;
-      lineReadout(bdId);
-    }
+  // Hover a dot to read it; click still jumps the feed there.
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; strip.append(tip);
+  const hideTip = () => { tip.hidden = true; };
+  strip.addEventListener('pointermove', e => {
+    if (strip.classList.contains('live')) return hideTip();
+    const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    // Marks as drawn: the expanded view stacks them per lane, the strip puts one dot per lane line.
+    const marks = live ? placedA().map(m => ({ r: m.r, x: m.x, y: m.y, top: m.y - m.s / 2 - 2 }))
+      : rows.filter(r => (ERAS[cur].over || r.k === cur) && !r.el.hidden).map(r => ({ r, x: sx(r.t), y: +laneY(r.e.cat), top: +laneY(r.e.cat) }));
+    let best = null, gap = live ? 14 : 12;
+    for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if (d < gap) { gap = d; best = m; } }
+    if (!best) return hideTip();
+    tip.innerHTML = `<b>${esc(best.r.e.label)} · ${esc(CATS[best.r.e.cat])}</b>${esc(best.r.e.title)}`;
+    tip.hidden = false;
+    tip.style.left = Math.min(Math.max(best.x, 150), box.width - 150) + 'px';
+    tip.style.top = best.top + 'px';
   });
-  plot.addEventListener('mouseleave', () => { readout.hidden = rdot.hidden = true; aHover = -1; mx = my = -9e3; tip.hidden = true; });
-  cv.addEventListener('click', e => {
-    const r = plot.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    let best = -1, bd = 30;
-    (auroraTargets || []).forEach((t, i) => {
-      if (!t) return;
-      const d = Math.hypot(x - auroraState[i].cx, y - auroraState[i].cy);
-      if (d < bd) { bd = d; best = i; }
-    });
-    if (best < 0) return;
-    const st = auroraState[best];
-    for (let k = 0; k < 3; k++)
-      rings.push({ x: st.cx, y: st.cy, c: RGB[EVENTS[best].cat], r: SIZE[EVENTS[best].impact] / 2, t0: performance.now() + k * 130 });
-    select(best, 'chart');
-  });
+  strip.addEventListener('pointerleave', hideTip);
 
-  // ---- Mark style switch: cluster rails (DOM) or aurora (canvas). ----
-  const stylePills = document.getElementById('stylePills');
-  function setStyle(s) {
-    style = s;
-    try { localStorage.setItem('sw-mark-style', s); } catch { }
-    plot.classList.toggle('aurora', s === 'aurora');
-    stylePills.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
-    // The key's "not yet happened" mark is dashed hollow in aurora mode.
-    const fk = document.querySelector('.legend .future .mk path, .legend .future .mk circle');
-    if (fk) fk.style.strokeDasharray = s === 'aurora' ? '3 3' : 'none';
-    if (s === 'aurora') {
-      // snap to targets on entry — easing from stale mark positions reads as vertical skew
-      auroraState.forEach(st => { st.cx = undefined; st.cy = undefined; });
-    }
-  }
-  [['rails', 'Rails'], ['aurora', 'Aurora']].forEach(([s, label]) => {
-    const b = document.createElement('button');
-    b.className = 'pill'; b.dataset.s = s; b.textContent = label;
-    b.onclick = () => { setStyle(s); layout(); tip.hidden = true; };
-    stylePills.append(b);
-  });
-  setStyle(style);
-  let drag = null;
-  plot.addEventListener('pointerdown', e => { if (!e.target.closest('.pt')) drag = { x: e.clientX, dom: [...dom] }; });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dt = (e.clientX - drag.x) / plot.clientWidth * (drag.dom[1] - drag.dom[0]);
-    if (Math.abs(e.clientX - drag.x) > 4) { live(); setDomain(drag.dom[0] - dt, drag.dom[1] - dt); }
-  });
-  addEventListener('pointerup', () => drag = null);
-  addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { select(current + 1, 'key'); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { select(current - 1, 'key'); e.preventDefault(); }
-  });
-  addEventListener('resize', layout);
+  // The status pill opens our standing reading of the evidence.
+  $('fnd').onclick = () => { location.href = 'analysis.html'; };
+  $('about').onclick = () => $('aboutDlg').showModal();
   // Remember a manual view switch so the auto-redirect does not fight it.
   for (const a of document.querySelectorAll('a[href="index.html"]'))
     a.addEventListener('click', () => { try { localStorage.setItem('view-override', JSON.stringify({ v: 'mobile', t: Date.now() })); } catch { } });
-  const S = window.STATUS || {};
-  document.getElementById('upd').textContent = 'Updated ' + new Date(TODAY.includes('T') ? TODAY + 'Z' : TODAY)
-    .toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
-  if (S.findingsReleased) {
-    document.getElementById('fnd').classList.add('yes');
-    document.getElementById('fndTxt').textContent = 'Findings released' + (S.when ? ' ' + fmt(ms(S.when), { day: 'numeric', month: 'short' }) : '');
-  } else {
-    document.getElementById('fndTxt').textContent = 'Findings pending';
-    document.getElementById('fnd').title = S.note || 'technical findings not published yet';
+
+  // ---- Aurora-lite: the corner button expands the strip upward into a glowing multi-row canvas ----
+  const dock = document.querySelector('.dock'), aurora = $('aurora'), actx = aurora.getContext('2d');
+  const ACOL = { ai: '210,142,5', research: '51,140,237', policy: '231,102,36', bitcoin: '0,168,136', repos: '143,122,214' };
+  const LANEY = { ai: .20, research: .40, policy: .60, repos: .78, bitcoin: .94 };
+  let live = false, raf = 0, born = 0, ripples = [];
+  function fitA() {
+    const d = devicePixelRatio || 1;
+    aurora.width = strip.clientWidth * d; aurora.height = strip.clientHeight * d;
+    actx.setTransform(d, 0, 0, d, 0, 0);
   }
-  document.getElementById('fnd').onclick = () => { location.href = 'analysis.html'; };
-  document.getElementById('about').onclick = () => document.getElementById('aboutDlg').showModal();
-  layout();
+  function placedA() {   // visible events of the current period, stacked into rows per lane
+    const H = strip.clientHeight, out = [], taken = { ai: [], research: [], policy: [], repos: [], bitcoin: [] };
+    rows.map((r, i) => i).filter(i => (ERAS[cur].over || rows[i].k === cur) && !rows[i].el.hidden).sort((a, b) => rows[a].t - rows[b].t)
+      .forEach(i => {
+        const r = rows[i], x = sx(r.t), s = r.major ? 16 : 12, base = LANEY[r.e.cat] * H;
+        let row = taken[r.e.cat].findIndex(last => last <= x - s / 2 - 7);
+        if (row < 0) row = Math.min(taken[r.e.cat].length, 3);
+        taken[r.e.cat][row] = x + s / 2;
+        out.push({ r, x, y: base - row * 17, s });
+      });
+    return out;
+  }
+  function ashape(sent, r) {
+    actx.beginPath();
+    if (sent === 'threat') { actx.moveTo(0, r); actx.lineTo(-r, -r * .9); actx.lineTo(r, -r * .9); actx.closePath(); }
+    else if (sent === 'defence') { actx.moveTo(0, -r); actx.lineTo(-r, r * .9); actx.lineTo(r, r * .9); actx.closePath(); }
+    else actx.arc(0, 0, r - 1, 0, 6.2832);
+  }
+  function drawA(now) {
+    const W = strip.clientWidth, H = strip.clientHeight, [a, b] = ERAS[cur].dom, M = placedA();
+    actx.clearRect(0, 0, W, H);
+    const fade = Math.min(1, (now - born) / 450);   // the view blooms in as the dock grows
+    const bd = BACK.btc;
+    if (bd.data) {   // the backdrop line stays behind everything
+      const s2 = bd.data.filter(p => p[0] >= a - 3 * DAY && p[0] <= b + 3 * DAY);
+      if (s2.length > 1) {
+        const tf = bd.log ? Math.log10 : v => v, vs = s2.map(p => tf(p[1]));
+        let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .15 || 1; hi += pad;   // pad the top only, so the low sits on the baseline
+        const line = s2.map((p, k) => `${k ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${(16 + (1 - (tf(p[1]) - lo) / (hi - lo)) * (H - 34)).toFixed(1)}`).join('');
+        actx.globalAlpha = fade;
+        actx.fillStyle = 'rgba(239,239,239,.05)';
+        actx.fill(new Path2D(line + `L${sx(s2.at(-1)[0]).toFixed(1)} ${H}L${sx(s2[0][0]).toFixed(1)} ${H}Z`));
+        actx.strokeStyle = 'rgba(239,239,239,.28)'; actx.lineWidth = 1.25;
+        actx.stroke(new Path2D(line));
+        actx.globalAlpha = 1;
+      }
+    }
+    for (const c of Object.keys(LANEY)) {   // lane guides
+      actx.globalAlpha = fade * .6;
+      actx.strokeStyle = 'rgba(239,239,239,.13)'; actx.lineWidth = 1;
+      const y = LANEY[c] * H + .5;
+      actx.beginPath(); actx.moveTo(0, y); actx.lineTo(W, y); actx.stroke();
+      actx.globalAlpha = fade;   // lane name with its colour dot, sitting just above the guide
+      actx.fillStyle = `rgb(${ACOL[c]})`; actx.beginPath(); actx.arc(14, y - 9, 3.5, 0, 6.2832); actx.fill();
+      actx.fillStyle = 'rgba(239,239,239,.7)'; actx.font = '600 11.5px system-ui, sans-serif'; actx.textAlign = 'left';
+      actx.fillText(CATS[c], 23, y - 5);
+    }
+    for (const [t, l] of ticks(a, b)) {   // axis dates with faint grid lines
+      const x = sx(t); if (x < 30 || x > W - 30) continue;
+      actx.globalAlpha = fade;
+      actx.fillStyle = 'rgba(239,239,239,.06)'; actx.fillRect(Math.round(x), 0, 1, H - 20);
+      actx.fillStyle = 'rgba(156,156,156,1)'; actx.font = '11px system-ui, sans-serif'; actx.textAlign = 'center';
+      actx.fillText(l, x, H - 6);
+    }
+    if (REALNOW > a && REALNOW < b) {   // now line
+      actx.globalAlpha = fade * .5; actx.strokeStyle = 'rgba(239,239,239,.5)'; actx.setLineDash([2, 3]);
+      actx.beginPath(); actx.moveTo(sx(REALNOW), 18); actx.lineTo(sx(REALNOW), H); actx.stroke(); actx.setLineDash([]);
+    }
+    actx.globalAlpha = 1;
+    for (const m of M) {   // glowing marks, breathing softly
+      const e = m.r.e, col = ACOL[e.cat], R = (m.s / 2) * (1 + .05 * Math.sin(now / 620 + m.x * .05));
+      actx.globalCompositeOperation = 'lighter';
+      const g = actx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 3.2);
+      g.addColorStop(0, `rgba(${col},${.5 * fade})`); g.addColorStop(.4, `rgba(${col},${.16 * fade})`); g.addColorStop(1, `rgba(${col},0)`);
+      actx.fillStyle = g; actx.beginPath(); actx.arc(m.x, m.y, R * 3.2, 0, 6.2832); actx.fill();
+      actx.globalCompositeOperation = 'source-over';
+      actx.save(); actx.translate(m.x, m.y);
+      if (e.future) {
+        actx.strokeStyle = `rgba(${col},${.95 * fade})`; actx.lineWidth = 1.6;
+        actx.setLineDash([3, 3]);
+        ashape(e.sentiment, R); actx.stroke(); actx.setLineDash([]);
+      } else {
+        actx.fillStyle = `rgba(${col},${.95 * fade})`; actx.shadowColor = `rgba(${col},.9)`; actx.shadowBlur = R * 2;
+        ashape(e.sentiment, R); actx.fill(); actx.shadowBlur = 0;
+        actx.fillStyle = `rgba(255,255,255,${.75 * fade})`;
+        actx.beginPath(); actx.arc(0, 0, Math.max(1.2, R * .32), 0, 6.2832); actx.fill();
+      }
+      actx.restore();
+      if (m.r === activeRow) {   // the event the feed is showing carries an ink ring
+        actx.strokeStyle = `rgba(239,239,239,${.85 * fade})`; actx.lineWidth = 2;
+        actx.beginPath(); actx.arc(m.x, m.y, R + 4, 0, 6.2832); actx.stroke();
+      }
+    }
+    ripples = ripples.filter(q => now - q.t0 < 900);
+    for (const q of ripples) {
+      const p = (now - q.t0) / 900;
+      actx.strokeStyle = `rgba(${q.c},${(1 - p) * .5})`; actx.lineWidth = 1.5;
+      actx.beginPath(); actx.arc(q.x, q.y, q.r * (1 + p * 2.4), 0, 6.2832); actx.stroke();
+    }
+  }
+  function loopA(now) {
+    if (!live) return;
+    if (!document.hidden) {
+      // the dock's height animates — keep the backing store matched so marks never stretch mid-transition
+      const d = devicePixelRatio || 1;
+      if (aurora.width !== Math.round(strip.clientWidth * d) || aurora.height !== Math.round(strip.clientHeight * d)) fitA();
+      drawA(now);
+    }
+    raf = requestAnimationFrame(loopA);
+  }
+  $('exp').onclick = () => {
+    live = !live;
+    dock.classList.toggle('expanded', live);
+    $('exp').setAttribute('aria-expanded', String(live));
+    if (live) { fitA(); born = performance.now(); raf = requestAnimationFrame(loopA); }
+    else { cancelAnimationFrame(raf); }   // the mini strip re-renders once the height is back
+  };
+  strip.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'height') return;
+    if (live) fitA(); else { renderStrip(); sync(); }   // redraw only when collapsed size is real
+  });
+  function pickA(e) {   // called from the strip's pointerup, so a drag never triggers it
+    if (!live) return;
+    const box = strip.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let best = null, bd = 28;
+    for (const m of placedA()) { const d = Math.hypot(m.x - x, m.y - y); if (d < bd) { bd = d; best = m; } }
+    if (!best) return;
+    ripples.push({ x: best.x, y: best.y, c: ACOL[best.r.e.cat], r: best.s / 2 + 2, t0: performance.now() });
+    best.r.el.open = true;
+    best.r.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  applyFilters();
   // The watch publishes new data several times a day; notice and reload when it does.
-  // Also notice when the page code itself changed (a deploy while the tab was resident).
+  // Also notice when the page code itself changed (a deploy while the app was resident).
   let pageVersion = -1;
   fetch('desktop.html', { cache: 'no-store' }).then(r => r.text()).then(t => { pageVersion = t.length; }).catch(() => { });
   setInterval(async () => {
@@ -718,7 +686,6 @@
       if (pageVersion >= 0 && p.length !== pageVersion) location.reload();
     } catch { }
   }, 120000);
-  requestAnimationFrame(frame);
 </script>
 </body>
 </html>
