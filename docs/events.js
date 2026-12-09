@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-09T15:02";
+window.TODAY = "2026-12-09T18:00";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2452,6 +2452,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
    "name": "Ethereum Foundation blog"
+  }
+ },
+ {
+  "iso": "2026-12-08T17:56",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "unaudited, devnet only",
+  "title": "Starknet publishes node code for a post-quantum base layer",
+  "text": "StarkWare and the Starknet Foundation publish open-source node software (Apache-2.0) for a standalone post-quantum base layer to hold and move STRK — proof-of-work, no smart contracts, hash-based SLH-DSA-SHA2-128s plus a custom SLH-BLAKE2s-128s (final choice still open), STARK proofs, delayed transfers and watchtowers. The repo was created 8 December 17:56 UTC; press found it 9 December around 16:00 UTC.\n\nA devnet runs end to end but the code is unaudited and not for value; a public testnet is targeted within about 45 days and mainnet in Q1 2027. The story's first published node codebase for a post-quantum base layer — Eli Ben-Sasson: \"talk is cheap, but code is king\"; Henri Reynaud: \"we also hope other people will copy it\".",
+  "src": {
+   "url": "https://github.com/starkware-libs/starknet-l1",
+   "name": "starkware-libs/starknet-l1 (GitHub)"
   }
  },
  {

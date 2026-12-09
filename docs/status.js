@@ -4,4 +4,4 @@
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
 window.STATUS = { findingsReleased: false, when: null, note: 'labs withhold methods; NYT reports (unnamed sources) the weakness lies in elliptic curves, no result published',
-  added: ['2026-12-08T18:59'] };
+  added: ['2026-12-08T17:56'] };
