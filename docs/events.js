@@ -1542,6 +1542,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-03",
   "label": "Thu 3 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "devnet; press reports only",
+  "title": "Polygon turns on post-quantum signature checks on devnet",
+  "text": "Polygon says native post-quantum signature verification is live on its devnet: two precompiles, ML-DSA-65 (NIST FIPS 204) first and SLH-DSA-SHA2-128s (FIPS 205) after, to activate in a later, unnamed hard fork. The Bor pull request has been open since 26 October and is not in any fork; Amoy testnet comes next, mainnet has no date and still needs gas benchmarking and a security review. Heimdall validator signatures and Ethereum checkpoints follow, undated. Press reports only, dated from Polygon's 3 December X post; no primary write-up found.",
+  "src": {
+   "url": "https://blockonomi.com/polygon-rolls-out-post-quantum-signatures-on-devnet-ahead-of-amoy-and-mainnet/",
+   "name": "Blockonomi (also Phemex, Digital Today)"
+  }
+ },
+ {
+  "iso": "2026-12-03",
+  "label": "Thu 3 Dec",
   "cat": "policy",
   "key": false,
   "sentiment": "defence",
@@ -1971,11 +1988,11 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "future": false,
   "era": "Since 30 November 2026",
   "flag": null,
-  "title": "Bitcoin falls below $43,000",
-  "text": "After breaking below $50,000, Bitcoin trades as low as $42,715 on Friday evening, a level not seen since January 2024. Crypto liquidations top $2.7 billion on Thursday alone (Coinglass, via CNBC). It falls below $42,000 early on 5 December before rebounding above $44,000.",
+  "title": "Bitcoin falls below $41,000",
+  "text": "After breaking below $50,000, Bitcoin trades as low as $42,715 on Friday evening (Yahoo Finance) and keeps falling early on Saturday 5 December, to an intraday low of $40,782 on Bitstamp (Bitcoin.com; CNBC puts it near $40,907), its lowest since January 2024. Crypto liquidations top $2.7 billion on Thursday alone (Coinglass, via CNBC). It then settles in the mid-$44,000s.",
   "src": {
-   "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-plunges-below-43000-as-quantum-computing-fears-mount-235705075.html",
-   "name": "Yahoo Finance"
+   "url": "https://news.bitcoin.com/bitcoin-price-nears-40k-as-crypto-liquidations-swell-to-4-34-billion/",
+   "name": "Bitcoin.com News"
   }
  },
  {
