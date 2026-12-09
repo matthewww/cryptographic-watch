@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-09T04:55";
+window.TODAY = "2026-12-09T15:02";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2469,6 +2469,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://unite.ai/nsa-denies-slowing-ai-research-as-foreign-spies-target-labs/",
    "name": "Unite.AI (quoting Reuters and Axios)"
+  }
+ },
+ {
+  "iso": "2026-12-08T18:59",
+  "label": "Tue 8 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "machines that do not exist",
+  "title": "Google researchers cut the networked quantum attack time on secp256k1",
+  "text": "Google Quantum AI researchers — Khattar, Zalcman, Ekerå, Babbush and Gidney — post an arXiv paper showing Shor's discrete-log attack can be split across a fleet of primed quantum computers: 13 quantum-networked or 37 classically networked machines could recover a secp256k1 private key in about 21 seconds.\n\nThe authors estimate this raises Bitcoin's on-spend attack success from about 61% to about 96% and makes such attacks feasible against Ethereum for the first time — but it presumes fault-tolerant machines that do not exist. Found in press coverage on 9 December (Crypto Briefing, Cryptopolitan, TradingView).",
+  "src": {
+   "url": "https://arxiv.org/abs/2612.13694",
+   "name": "arXiv 2612.13694"
   }
  },
  {
