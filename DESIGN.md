@@ -1,7 +1,7 @@
 ---
 name: Intelligence assessment
 description: The look of the analysis subpages. A dark estimate document: answer first, a contents list, evidence as a ledger with its source, judgments with bracketed confidence.
-applies-to: docs/analysis.html (live). docs/algorithms.html will move to it next.
+applies-to: docs/analysis.html and docs/algorithms.html (both live).
 not-for: docs/index.html, docs/desktop.html, docs/desktop-classic.html (the front pages keep their own look)
 colors:
   page: "#0b0b0b"
@@ -95,7 +95,20 @@ These pages are edited by the `update-situation` command. The design must never 
 - Don't add web fonts. The owner chose the system font.
 - Don't use em dashes in copy (house style; see the stop-slop rules).
 
+## The algorithm map (docs/algorithms.html)
+
+Same tokens, masthead, note, h2, focus and selection rules as the analysis page; one 780px column, no contents list.
+
+- Colour means the verdict only, with the analysis page's words, and the key under the diagram lists them: red = Named insecure (solid red pill), orange outline = Most likely, light orange text or border = Likely, dashed white outline = Open question, grey = Probably not (everything outside the 256-bit core). The maths families (quantum-breakable, elliptic curves, post-quantum, symmetric) are neutral grey circles named by their own labels. Never give a family a hue.
+- The core's grading must match the likely-target panel on the analysis page: today BN254 named; P-256 most likely; X25519 and Ed25519 likely; secp256k1 and BLS12-381 open. When a grade moves there, change the SVG mark, the chip class (`.named`, `.most`, `.likely`, `.open`) and the SVG `aria-label` together.
+- The SVG and the chips list the same names, spelled the same. A script check: the sorted `.lab` texts equal the sorted `.chip b` texts.
+- SVG text sizes are in viewBox units: names 13.5, captions 12, notes 11.5, sentence case, no letter-spacing. At 390px wide they render at about 12.6, 11.2 and 10.8px. Don't go smaller.
+- No label may touch a circle edge. Check at 390 by comparing each text's bounding box corners with the circle radii (all four corners inside or all outside, with 2 units to spare). The quantum-only labels follow the crescent, so their x positions differ row by row.
+- Chips that appear in the analysis page's likely-target panel link to it (`analysis.html#target`; BN254 to `#named`). Others are plain spans.
+- "In detail": one 1px border per top region (`section.region` with an `h3` and id). The subsets inside it are `.group` blocks set off by a top rule, and the zones inside those are headed lists with no box. Never box inside a box.
+- No animation. The old pulse ring is gone on purpose.
+
 ## Known follow-ups
 
-- Apply this look to docs/algorithms.html, keeping its SVG diagram and "In detail" boxes in agreement.
+- The algorithm map has no update log yet, only an "Updated" line. Adopt the analysis page's `details.updates` when it next changes.
 - Jargon (CIRG, SNARK, BQP, Taproot, ACME) is never explained. That is a content decision for the owner, not a design fix.
