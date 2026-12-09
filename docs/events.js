@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-08T20:37";
+window.TODAY = "2026-12-09T04:55";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2372,6 +2372,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-08",
   "label": "Tue 8 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "design revision",
+  "title": "The nine developers add a secp256k1 hybrid option to their design",
+  "text": "The \"Design for a Bitcoin cryptography upgrade\" posted on 7 December is edited the next day: \"add a hybrid secp256k1 option to both leaf versions\". Post-quantum-leaf signatures can now be SHRINCS, SHRINCS+P-521 or SHRINCS+P-521+secp256k1, and ECC-leaf signatures P-521 or P-521+secp256k1 — bringing back, in hybrid form, the very curve the group said confidence in was eroding, after replies from jamesob and others argued secp256k1 should stay available. The thread has grown to 67 posts from 39 participants.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+   "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
   "cat": "policy",
   "key": false,
   "sentiment": "defence",
@@ -2435,6 +2452,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://unite.ai/nsa-denies-slowing-ai-research-as-foreign-spies-target-labs/",
    "name": "Unite.AI (quoting Reuters and Axios)"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet",
+  "title": "Zcash runs Bonsai post-quantum signatures on testnet",
+  "text": "The day after a coin-weighted poll closed with 99.95% of about 1.63 million ZEC (roughly 9% of supply) backing post-quantum signatures for transparent addresses \"as soon as possible\", a Bonsai testnet goes live, announced by Zakura's Dev Ojha and reported by CoinDesk at 04:44 UTC on 9 December. Bonsai is hash-based, derived from SPHINCS, with 7,812-byte signatures and roughly 2.9 million signatures per key; the testnet already runs every rule planned for the NU8 upgrade.\n\nThe design was published only on 3 December, so the path from paper to a live testnet took under a week. Transparent addresses held about 12 million ZEC (some 71% of supply) as of 5 December; NU8 testnet and mainnet dates were still being set by node, wallet and infrastructure teams.",
+  "src": {
+   "url": "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor",
+   "name": "CoinDesk"
   }
  },
  {
