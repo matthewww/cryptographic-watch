@@ -66,9 +66,15 @@ section > p, .follow { color: var(--ink-body); max-width: var(--measure); }
 .risk h2 { color: var(--red); border-bottom: 0; padding-bottom: 0; margin-bottom: 6px; }
 .risk > p { font-size: 15px; margin-bottom: 14px; }
 .risk dl { margin: 0; display: grid; gap: 10px; }
-.risk .row { display: grid; grid-template-columns: 116px 1fr; gap: 4px 12px; align-items: start; }
+.risk .row { display: grid; grid-template-columns: 132px 1fr; gap: 4px 12px; align-items: start; }
 @media (max-width: 420px) { .risk .row { grid-template-columns: 1fr; } }
-.risk dt { font-size: 13px; font-weight: 650; padding-top: 6px; }
+.risk dt { font-size: 13px; font-weight: 650; padding-top: 6px; display: flex; align-items: center; gap: 7px; }
+.risk dt i { width: 20px; height: 11px; border-radius: 6px; flex: none; border: 1.5px solid transparent; }
+.named dt i { background: var(--red); }
+.named + .likely dt i { border-color: var(--orange); }
+.likely + .likely dt i { border-color: var(--orange-2); }
+.open dt i { border: 1.5px dashed rgba(239,239,239,.6); }
+.safe dt i { background: #3a3a3a; }
 .risk dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .alg { display: inline-grid; background: var(--raised); border: 1px solid var(--ring); border-radius: 2px; padding: 5px 9px; }
 .alg b { font-size: 14.5px; font-weight: 650; }
@@ -129,6 +135,58 @@ section > p, .follow { color: var(--ink-body); max-width: var(--measure); }
 .bottom p:last-child { margin-bottom: 0; }
 .bottom .turn { font-size: 15px; color: #c3c3c3; }
 
+/* Algorithm map */
+:root { --calm: #c9c9c9; }
+/* The picture: nested circles. Inside means subset; the red core is the fire. */
+.euler { margin: 0 auto; max-width: 540px; }
+@media (max-width: 480px) { .euler { margin: 0 -10px; } }
+.euler svg { display: block; width: 100%; height: auto; }
+.euler text { font-family: var(--sans); text-anchor: middle; fill: var(--ink); }
+.euler .lab { font-size: 13.5px; font-weight: 650; }
+.euler .calm { fill: var(--calm); font-weight: 600; }
+.euler .dim { fill: var(--ink-2); font-weight: 600; }
+.euler .cap { font-size: 12px; font-weight: 650; fill: var(--ink-2); }
+.euler .sub { font-size: 11.5px; fill: var(--ink-2); font-style: italic; }
+  font-size: 13px; color: var(--ink-body); }
+
+
+/* In detail: one border per top region; the groups inside it are subsets, set off by a rule. */
+.regions { display: grid; gap: 16px; }
+.region { border: 1px solid var(--ring); border-radius: 3px; padding: 16px 16px 18px; }
+.group { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.region h4, .group h4 { font-size: 17px; line-height: 1.3; font-weight: 650; margin: 0; }
+.group h4 { font-size: 16px; }
+.region .sub { display: block; font-size: 13px; color: var(--ink-2); margin: 2px 0 8px; }
+.region p { font-size: 15px; color: var(--ink-body); max-width: var(--measure); margin-bottom: 12px; }
+.region p.aside { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; }
+
+.zones { display: grid; gap: 16px; margin-top: 4px; }
+@media (min-width: 600px) { .zones { grid-template-columns: 1.35fr 1fr; gap: 24px; } }
+.zl { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.zl .nm { font-size: 14.5px; font-weight: 650; color: var(--calm); }
+.zl .hint { font-size: 13px; color: var(--ink-2); }
+.hot .nm { color: var(--red); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-grid; background: var(--raised); border: 1px solid var(--ring); border-radius: 2px; padding: 5px 9px; text-decoration: none; }
+.chip b { font-size: 14.5px; font-weight: 600; color: var(--calm); }
+.chip small { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+a.chip b { text-decoration: underline; text-decoration-color: rgba(239,239,239,.3); text-underline-offset: 3px; }
+a.chip:hover b { text-decoration-color: currentColor; }
+.chip.named { border-color: rgba(255,107,107,.6); } .chip.named b { color: var(--red); font-weight: 650; }
+.chip.most { border-color: rgba(231,102,36,.75); } .chip.most b { color: var(--ink); font-weight: 650; }
+.chip.likely { border-color: rgba(208,140,102,.6); } .chip.likely b { color: var(--ink); font-weight: 650; }
+.chip.open { border-style: dashed; border-color: rgba(239,239,239,.38); } .chip.open b { color: var(--ink); font-weight: 650; }
+.chip.dim b { color: var(--ink-2); }
+
+.arrow { margin: 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+.arrow b { color: var(--ink); font-weight: 650; }
+
+.risk .euler { margin: 4px auto 18px; }
+@media (max-width: 480px) { .risk .euler { margin: 0 -14px 16px; } }
+#families > p:first-of-type { margin-bottom: 18px; }
+.region .sub { display: block; }
+
 footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: var(--measure); }
 
 @media (min-width: 1000px) {
@@ -150,16 +208,20 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
     <h1>What the warnings add up to</h1>
     <p class="dek">Where the risk lies, read from which algorithms agencies, browsers and libraries name, and which they leave out.</p>
     <details class="updates" open>
-      <summary class="updated" id="updated">Updated 7 December 2026</summary>
+      <summary class="updated" id="updated">Updated 9 December 2026</summary>
       <ul class="log">
-        <li>New section, "<a href="#named">A curve finally named</a>": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
-        <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
-        <li>New "<a href="#target">likely target</a>" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
-        <li>New section, "<a href="#known">How long they have known</a>": Reuters says the labs paused cryptography work at the NSA's request, Anthropic since October. The rediscoverability card rises to High.</li>
-        <li>RSA card rises to Medium-high. Vitalik Buterin's "no longer comfortably safe" verdict on BLS12-381 added to the named-curve section.</li>
+        <li>The algorithm map moves onto this page: the circle diagram now sits in the "<a href="#target">likely target</a>" panel, and "<a href="#families">Every algorithm, family by family</a>" follows the bottom line. Repeated passages trimmed.</li>
       </ul>
       <details class="older">
         <summary>Earlier updates</summary>
+        <p class="updated">7 December 2026</p>
+        <ul class="log">
+          <li>New section, "<a href="#named">A curve finally named</a>": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
+          <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
+          <li>New "<a href="#target">likely target</a>" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
+          <li>New section, "<a href="#known">How long they have known</a>": Reuters says the labs paused cryptography work at the NSA's request, Anthropic since October. The rediscoverability card rises to High.</li>
+          <li>RSA card rises to Medium-high. Vitalik Buterin's "no longer comfortably safe" verdict on BLS12-381 added to the named-curve section.</li>
+        </ul>
         <p class="updated">5 December 2026</p>
         <ul class="log">
           <li>First version: the three threads, the defensive moves, the library commits, and the inference cards.</li>
@@ -172,6 +234,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
     <ol>
       <li><a href="#target">The likely target</a></li>
       <li><a href="#bottom">Bottom line</a></li>
+      <li><a href="#families">Every algorithm, family by family</a></li>
       <li><a href="#threads">Three threads, not one</a></li>
       <li><a href="#moves">What the defensive moves point at</a></li>
       <li><a href="#code">What the code is doing</a></li>
@@ -184,19 +247,78 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
   </nav>
 
   <main class="body">
-    <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (<a href="#named">see below</a>). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
+    <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (<a href="#named">see below</a>).</div>
 
     <section class="risk" id="target">
       <h2>The likely target</h2>
-      <p>256-bit elliptic curves. The confidence labels match the cards under "<a href="#inference">Best inference</a>".</p>
+      <p>256-bit elliptic curves. The confidence labels match the cards under "<a href="#inference">Best inference</a>". A circle inside a circle is a subset: the deeper in, the closer to the fire.</p>
+      <figure class="euler">
+        <svg viewBox="0 0 400 650" role="img" aria-label="Nested circles. The largest holds everything a quantum computer breaks. Inside it sits the elliptic-curve circle, the reported classical concern, and inside that a red core of 256-bit curves: BN254, secp256k1, P-256, X25519, Ed25519 and BLS12-381. In the core, BN254 is the one curve named insecure, P-256 is the most likely target, X25519 and Ed25519 are likely, and secp256k1 and BLS12-381 are open questions. P-384, P-521 and Ed448 sit in the elliptic-curve circle outside the core. RSA, Diffie-Hellman and DSA sit in the quantum circle outside the elliptic-curve circle. Two separate circles hold the post-quantum algorithms and the symmetric ciphers and hashes. Arrows lead from the core to the larger curves and on to post-quantum: bigger curve now, post-quantum next.">
+          <defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l5 3-5 3" fill="none" stroke="#9c9c9c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <!-- quantum-breakable -->
+          <circle cx="200" cy="205" r="190" fill="rgba(255,255,255,.025)" stroke="#5a5a5a" stroke-width="1.5"/>
+          <text class="cap" x="200" y="42">Quantum-breakable</text>
+          <text class="sub" x="200" y="368">Shor's algorithm ends all of these</text>
+          <!-- elliptic curves -->
+          <circle cx="160" cy="190" r="135" fill="rgba(255,255,255,.035)" stroke="#787878" stroke-width="1.5"/>
+          <text class="cap" x="160" y="82">Elliptic curves</text>
+          <text class="sub" x="160" y="291">the reported classical advance</text>
+          <!-- 256-bit core, graded as in the rows below -->
+          <circle cx="125" cy="183" r="80" fill="rgba(255,107,107,.14)" stroke="#ff6b6b" stroke-width="2"/>
+          <text class="cap" x="125" y="122" style="fill:#ff9a9a">256-bit</text>
+          <rect x="90" y="128" width="70" height="18" rx="9" fill="#ff6b6b"/>
+          <text class="lab" x="125" y="141.8" style="fill:#200808">BN254</text>
+          <rect x="80" y="150" width="90" height="18" rx="9" fill="none" stroke="rgba(239,239,239,.6)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text class="lab" x="125" y="163.8">secp256k1</text>
+          <rect x="95" y="172" width="60" height="18" rx="9" fill="none" stroke="#e76624" stroke-width="1.6"/>
+          <text class="lab" x="125" y="185.8">P-256</text>
+          <text class="lab" x="125" y="207.5" style="fill:#e0a585">X25519</text>
+          <text class="lab" x="125" y="226.5" style="fill:#e0a585">Ed25519</text>
+          <rect x="85" y="233" width="80" height="18" rx="9" fill="none" stroke="rgba(239,239,239,.6)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text class="lab" x="125" y="246.8">BLS12-381</text>
+          <!-- larger curves -->
+          <path d="M202 147H219" fill="none" stroke="#9c9c9c" stroke-width="1.4" marker-end="url(#tip)"/>
+          <text class="cap" x="248" y="151">Stopgap</text>
+          <text class="lab calm" x="248" y="171">P-384</text>
+          <text class="lab calm" x="248" y="190">P-521</text>
+          <text class="lab calm" x="248" y="209">Ed448</text>
+          <!-- factoring -->
+          <text class="cap" x="342" y="202">Quantum-only</text>
+          <text class="lab calm" x="340" y="222">RSA-2048</text>
+          <text class="lab calm" x="336" y="241">RSA-3072</text>
+          <text class="lab calm" x="331" y="261">Diffie-Hellman</text>
+          <text class="lab calm" x="317" y="281">DSA</text>
+          <!-- migrate -->
+          <path d="M108 400V442" fill="none" stroke="#9c9c9c" stroke-width="1.6" stroke-linecap="round" marker-end="url(#tip)"/>
+          <text x="122" y="426" style="text-anchor:start;font-size:12.5px;fill:#bdbdbd">bigger curve now, post-quantum next</text>
+          <!-- post-quantum -->
+          <circle cx="108" cy="545" r="92" fill="rgba(255,255,255,.025)" stroke="#5a5a5a" stroke-width="1.5"/>
+          <text class="cap" x="108" y="485">Post-quantum</text>
+          <text class="lab calm" x="108" y="507">ML-KEM</text>
+          <text class="lab calm" x="108" y="526">ML-DSA</text>
+          <text class="lab calm" x="108" y="545">SLH-DSA</text>
+          <text class="lab calm" x="108" y="564">Falcon</text>
+          <text class="lab calm" x="108" y="583">FrodoKEM</text>
+          <text class="sub" x="108" y="608">safe from both</text>
+          <!-- symmetric -->
+          <circle cx="296" cy="545" r="92" fill="rgba(255,255,255,.025)" stroke="#5a5a5a" stroke-width="1.5"/>
+          <text class="cap" x="296" y="485">Symmetric &amp; hash</text>
+          <text class="lab calm" x="296" y="507">AES-256</text>
+          <text class="lab calm" x="296" y="526">SHA-256 / 384</text>
+          <text class="lab calm" x="296" y="545">SHA-3</text>
+          <text class="lab calm" x="296" y="564">ChaCha20-Poly1305</text>
+          <text class="lab dim" x="296" y="583">AES-128</text>
+          <text class="sub" x="296" y="608">only weakened</text>
+        </svg>
+      </figure>
       <dl>
-        <div class="row named"><dt>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
-        <div class="row likely"><dt>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
-        <div class="row likely"><dt>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
-        <div class="row open"><dt>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span><span class="alg"><b>BLS12-381</b><small>Ethereum validators &middot; Buterin: "no longer comfortably safe"</small></span></dd></div>
-        <div class="row safe"><dt>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium-high &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
+        <div class="row named"><dt><i></i>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
+        <div class="row likely"><dt><i></i>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
+        <div class="row likely"><dt><i></i>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
+        <div class="row open"><dt><i></i>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span><span class="alg"><b>BLS12-381</b><small>Ethereum validators &middot; Buterin: "no longer comfortably safe"</small></span></dd></div>
+        <div class="row safe"><dt><i></i>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium-high &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
       </dl>
-      <a class="map" href="algorithms.html">See every algorithm placed by exposure &rarr;</a>
+      <a class="map" href="#families">Every algorithm, family by family &darr;</a>
     </section>
 
     <section class="bottom" id="bottom">
@@ -204,6 +326,87 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
       <p>Read through the actions rather than the words, and the most likely hidden fact is this: researchers testing frontier AI models found a new classical attack that weakens 256-bit elliptic curves, repeatable enough that two labs hit it independently, serious enough to retire P-256 on a 15-week clock, but short of a push-button break today.</p>
       <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE, and why the NSA reportedly wants a hand on what commercial models can find.</p>
       <p class="turn">The single signal that would flip this: any credible sign that RSA, not ECC, is the real target. At that point Prince's comments move from outlier to signal.</p>
+    </section>
+
+    <section id="families">
+      <h2>Every algorithm, family by family</h2>
+      <p>The circles above, as text: what each family is exposed to, and where each algorithm stands.</p>
+    <div class="regions">
+
+      <div class="region" id="quantum">
+        <h4>Breakable by a large quantum computer</h4>
+        <span class="sub">Shor's algorithm &middot; all public-key maths below</span>
+        <p>A working quantum computer of the right size ends all of this at once. That machine does not exist yet. What changed in November is a reported <em>classical</em> advance, and it points at one corner of this set, not all of it.</p>
+
+        <div class="group" id="elliptic">
+          <h4>Elliptic-curve &amp; pairing discrete log</h4>
+          <span class="sub">the November 2026 classical concern</span>
+          <div class="zones">
+            <div class="hot">
+              <div class="zl"><span class="nm">256-bit curves</span><span class="hint">pulled now</span></div>
+              <div class="chips">
+                <a class="chip named" href="#named"><b>BN254</b><small>pairing &middot; named insecure, 6 Dec</small></a>
+                <a class="chip open" href="#target"><b>secp256k1</b><small>Bitcoin &middot; not named, the open question</small></a>
+                <a class="chip most" href="#target"><b>P-256</b><small>TLS, CA keys</small></a>
+                <a class="chip likely" href="#target"><b>X25519</b><small>TLS, Signal</small></a>
+                <a class="chip likely" href="#target"><b>Ed25519</b><small>SSH, signing</small></a>
+                <a class="chip open" href="#target"><b>BLS12-381</b><small>pairing &middot; Buterin: "no longer comfortably safe"</small></a>
+              </div>
+            </div>
+            <div>
+              <div class="zl"><span class="nm">Larger curves</span><span class="hint">interim stopgap</span></div>
+              <div class="chips">
+                <a class="chip" href="#target"><b>P-384</b><small>new default in Go, OpenSSH, rustls</small></a>
+                <a class="chip" href="#target"><b>P-521</b><small>kept ahead of 256-bit</small></a>
+                <span class="chip"><b>Ed448</b><small>larger Edwards curve</small></span>
+              </div>
+              <p class="aside">Same family, still Shor-breakable. A bridge, not a destination.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" id="factoring">
+          <h4>Factoring &amp; finite-field log</h4>
+          <span class="sub">quantum-only threat &middot; reportedly intact</span>
+          <p>Inside the quantum blast radius but, so far, outside the classical one. No library has touched these; NSA even keeps RSA-3072 as a stopgap.</p>
+          <div class="chips">
+            <a class="chip" href="#target"><b>RSA-2048</b><small>today's default</small></a>
+            <a class="chip" href="#target"><b>RSA-3072</b><small>NSA stopgap</small></a>
+            <span class="chip"><b>Diffie-Hellman</b><small>finite-field</small></span>
+            <span class="chip"><b>DSA</b><small>finite-field</small></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="arrow">move off the red &rarr; <b>bigger curve now, post-quantum next</b></p>
+
+      <div class="region" id="post-quantum">
+        <h4>Post-quantum</h4>
+        <span class="sub">resists both Shor and the classical result</span>
+        <p>The destination. Built on lattices and hashes, not discrete log. Sui and NEAR are already shipping ML-DSA-65; Bitcoin Core has prototype locks.</p>
+        <div class="chips">
+          <a class="chip" href="#target"><b>ML-KEM</b><small>Kyber &middot; FIPS 203</small></a>
+          <a class="chip" href="#target"><b>ML-DSA</b><small>Dilithium &middot; FIPS 204</small></a>
+          <span class="chip"><b>SLH-DSA</b><small>SPHINCS+ &middot; hash-based</small></span>
+          <span class="chip"><b>Falcon</b><small>lattice signature</small></span>
+          <span class="chip"><b>FrodoKEM</b><small>conservative lattice</small></span>
+        </div>
+      </div>
+
+      <div class="region" id="symmetric">
+        <h4>Symmetric ciphers &amp; hashes</h4>
+        <span class="sub">only weakened &middot; double the key</span>
+        <p>Not public-key, not in the break. A quantum computer only halves the effective strength (Grover), so AES-256 and SHA-384 stay comfortable; AES-128 drops to a 64-bit margin. SHA-1 is already broken by classical collisions and should be gone regardless.</p>
+        <div class="chips">
+          <span class="chip"><b>AES-256</b><small>fine</small></span>
+          <span class="chip"><b>SHA-256 / 384</b><small>Bitcoin uses SHA-256</small></span>
+          <span class="chip"><b>SHA-3</b><small>Keccak</small></span>
+          <span class="chip"><b>ChaCha20-Poly1305</b><small>fine</small></span>
+          <span class="chip dim"><b>AES-128</b><small>64-bit margin left</small></span>
+        </div>
+      </div>
+
+    </div>
     </section>
 
     <section id="threads">
@@ -283,7 +486,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         </div>
         <div class="card">
           <div class="top"><span class="claim">It weakens the curves, it does not break them yet</span><span class="cf med">Medium-high</span></div>
-          <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive. Buterin's whisper-network figure, "not laptop-attackable but also no longer 128-bit", describes exactly this, though it is third-hand.</p>
+          <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive. Buterin's third-hand whisper-network figure (<a href="#named">above</a>) describes exactly this.</p>
         </div>
         <div class="card">
           <div class="top"><span class="claim">The real reason for the secrecy is that it is rediscoverable</span><span class="cf hi">High</span></div>
@@ -307,10 +510,6 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         <div class="card">
           <div class="top"><span class="claim">Signatures can be forged in real time</span></div>
           <p>Certificates, SSH keys, code signing and login tokens use ECDSA or EdDSA. A forger can impersonate a server or sign malware as a trusted vendor, with no recording needed. Hybrid key exchange does nothing here, and no public CA issues post-quantum certificates yet, so this half migrates slower. Chrome and Edge pulling P-256 CA trust is the first move.</p>
-        </div>
-        <div class="card">
-          <div class="top"><span class="claim">What it leaves alone</span></div>
-          <p>AES, SHA-256 and the NIST post-quantum standards do not rest on elliptic curves. RSA is a different maths problem.</p>
         </div>
         <div class="card">
           <div class="top"><span class="claim">Bitcoin: a different curve, the same family</span><span class="cf med">Unconfirmed</span></div>
@@ -353,7 +552,7 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   tocLinks.forEach(a => a.removeAttribute('aria-current'));
   tocLinks.get(e.target.id)?.setAttribute('aria-current', 'location');
 }), { rootMargin: '-10% 0px -80% 0px' });
-document.querySelectorAll('main section[id]').forEach(sec => io.observe(sec));
+document.querySelectorAll('main > section[id]').forEach(sec => io.observe(sec));
 </script>
 </body>
 </html>

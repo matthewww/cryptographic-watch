@@ -1,7 +1,7 @@
 ---
 name: Intelligence assessment
 description: The look of the analysis subpages. A dark estimate document: answer first, a contents list, evidence as a ledger with its source, judgments with bracketed confidence.
-applies-to: docs/analysis.html and docs/algorithms.html (both live).
+applies-to: docs/analysis.html (live; it includes the algorithm map). docs/algorithms.html is a redirect.
 not-for: docs/index.html, docs/desktop.html, docs/desktop-classic.html (the front pages keep their own look)
 colors:
   page: "#0b0b0b"
@@ -52,7 +52,7 @@ These pages are edited by the `update-situation` command. The design must never 
 .page
   header.mast      back link, h1, .dek, details.updates (summary#updated "Updated <date>", ul.log, details.older)
   nav.toc          one <li><a href="#id"> per section, text = the section's h2, same order
-  main.body        .note, section#target (likely target), section#bottom (bottom line), then the case: threads,
+  main.body        .note, section#target (likely target, with the map), section#bottom (bottom line), section#families, then the case: threads,
                    moves, code, named, known, inference, touches, dark
   footer
   <script>         folds the update log on phones; marks the section being read in the desktop rail
@@ -60,7 +60,7 @@ These pages are edited by the `update-situation` command. The design must never 
 
 - The answer comes first: the likely target, then the bottom line, then the evidence. Keep that order.
 - Adding a section: add `<section id="...">` with its `h2` first, and add a matching link to `nav.toc` in the same position. No section numbers.
-- Section ids in use: target, bottom, threads, moves, code, named, known, inference, touches, dark.
+- Section ids in use: target, bottom, families, threads, moves, code, named, known, inference, touches, dark. Region ids inside families: quantum, elliptic, factoring, post-quantum, symmetric.
 - Update log: the newest date is the `summary` (keep `id="updated"` on it); its bullets are the `ul.log` under it. When a new date starts, move the old date (as `<p class="updated">`) and its bullets to the top of the `details.older` fold. A bullet that names a section links to it (`<a href="#named">A curve finally named</a>`), so returning readers can jump to what changed.
 - Cross-references in the text ("see below", "the cards under Best inference") link to their section id. Link existing words; never add words to make a link.
 
@@ -95,20 +95,20 @@ These pages are edited by the `update-situation` command. The design must never 
 - Don't add web fonts. The owner chose the system font.
 - Don't use em dashes in copy (house style; see the stop-slop rules).
 
-## The algorithm map (docs/algorithms.html)
+## The algorithm map (inside docs/analysis.html)
 
-Same tokens, masthead, note, h2, focus and selection rules as the analysis page; one 780px column, no contents list.
+The map used to be its own page; `docs/algorithms.html` is now only a redirect to `analysis.html#target`. Don't build on it.
 
-- Colour means the verdict only, with the analysis page's words, and the key under the diagram lists them: red = Named insecure (solid red pill), orange outline = Most likely, light orange text or border = Likely, dashed white outline = Open question, grey = Probably not (everything outside the 256-bit core). The maths families (quantum-breakable, elliptic curves, post-quantum, symmetric) are neutral grey circles named by their own labels. Never give a family a hue.
-- The core's grading must match the likely-target panel on the analysis page: today BN254 named; P-256 most likely; X25519 and Ed25519 likely; secp256k1 and BLS12-381 open. When a grade moves there, change the SVG mark, the chip class (`.named`, `.most`, `.likely`, `.open`) and the SVG `aria-label` together.
-- The SVG and the chips list the same names, spelled the same. A script check: the sorted `.lab` texts equal the sorted `.chip b` texts.
-- SVG text sizes are in viewBox units: names 13.5, captions 12, notes 11.5, sentence case, no letter-spacing. At 390px wide they render at about 12.6, 11.2 and 10.8px. Don't go smaller.
-- No label may touch a circle edge. Check at 390 by comparing each text's bounding box corners with the circle radii (all four corners inside or all outside, with 2 units to spare). The quantum-only labels follow the crescent, so their x positions differ row by row.
-- Chips that appear in the analysis page's likely-target panel link to it (`analysis.html#target`; BN254 to `#named`). Others are plain spans.
-- "In detail": one 1px border per top region (`section.region` with an `h3` and id). The subsets inside it are `.group` blocks set off by a top rule, and the zones inside those are headed lists with no box. Never box inside a box.
-- No animation. The old pulse ring is gone on purpose.
+- The circle diagram sits inside the likely-target panel. The panel's graded rows are its key: each `dt` carries a swatch (`<i></i>`) in the same mark the diagram uses. There is no separate key or caption.
+- Colour means the verdict only: red = Named insecure (solid red pill), orange outline = Most likely, light orange = Likely, dashed white outline = Open question, grey = Probably not (everything outside the 256-bit core). The maths families (quantum-breakable, elliptic curves, post-quantum, symmetric) are neutral grey circles named by their own labels. Never give a family a hue.
+- When a grade moves, change the panel row, the SVG mark, the chip class in the family section (`.named`, `.most`, `.likely`, `.open`) and the SVG `aria-label` together.
+- `section#families` ("Every algorithm, family by family") is the diagram as text: one 1px border per top region (`div.region` with an `h4` and id), subsets as `.group` blocks set off by a top rule, zones as headed chip lists with no box. Never box inside a box. Regions are divs, not sections, so the contents script only watches `main > section[id]`.
+- The SVG and the chips list the same names, spelled the same. Check: the sorted `svg .lab` texts equal the sorted `.chip b` texts.
+- SVG text sizes are in viewBox units: names 13.5, captions 12, notes 11.5, sentence case, no letter-spacing. Don't go smaller. No label may touch a circle edge: at 390px compare each label's bounding-box corners with the circle radii. The quantum-only labels follow the crescent, so their x positions differ row by row.
+- Chips that appear in the panel's rows link to `#target` (BN254 to `#named`). Others are plain spans.
+- Say each fact once. Region notes explain the family (Shor vs classical, Grover, stopgaps, deployments); the evidence for the verdicts stays in the argument sections. The RSA caveat lives in the bottom line only.
+- No animation.
 
 ## Known follow-ups
 
-- The algorithm map has no update log yet, only an "Updated" line. Adopt the analysis page's `details.updates` when it next changes.
 - Jargon (CIRG, SNARK, BQP, Taproot, ACME) is never explained. That is a content decision for the owner, not a design fix.
