@@ -8,138 +8,139 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>
-/* Shared skeleton: every option sets the variables and adds layout rules. */
+/* Analysis page. Look and rules: DESIGN.md at the repo root. */
 :root {
   color-scheme: dark;
-  --page: #0b0b0b; --surface: #161616; --raised: #212121; --ink: #efefef; --ink-2: #9c9c9c; --ink-body: #cfcfcf;
-  --rule: #2a2a2a; --ring: rgba(255,255,255,.10);
-  --red: #ff6b6b; --orange: #e76624; --amber: #d28e05; --teal: #00a888; --teal-ink: #4bd6b0; --blue: #338ced;
+  --page: #0b0b0b; --surface: #151515; --raised: #202020; --ink: #efefef; --ink-body: #cfcfcf; --ink-2: #9c9c9c;
+  --rule: #2a2a2a; --ring: rgba(255,255,255,.12);
+  --red: #ff6b6b; --orange: #e76624; --orange-2: #d08c66; --amber: #e7b05a; --teal: #00a888; --teal-ink: #4bd6b0;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --body-font: var(--sans); --head-font: var(--sans);
-  --r: 12px;
+  --measure: 70ch;
 }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--body-font); }
-a { color: inherit; }
-h1, h2 { font-family: var(--head-font); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; scrollbar-color: #3a3a3a var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+::selection { background: rgba(239,239,239,.85); color: #0b0b0b; }
+a { color: inherit; text-decoration-color: rgba(239,239,239,.4); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 p { margin: 0 0 14px; }
 strong { font-weight: 650; }
-.page { padding: calc(env(safe-area-inset-top) + 20px) 18px 80px; }
+.page { padding: calc(env(safe-area-inset-top) + 12px) 18px 80px; }
 
-.back { display: inline-flex; gap: 6px; font-size: 13px; color: var(--ink-2); text-decoration: none; margin-bottom: 20px; }
+/* Masthead */
+.back { display: inline-block; padding: 11px 0; font-size: 14px; color: var(--ink-2); text-decoration: none; margin-bottom: 8px; }
+.back:hover { color: var(--ink); }
 h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 8px; }
-.dek { color: var(--ink-2); margin: 0 0 16px; }
-.updated { font-size: 12.5px; color: var(--ink-2); margin: 0; font-variant-numeric: tabular-nums; }
-.log { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #bdbdbd; }
-.log li { margin: 2px 0; }
-.older { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
-.older summary { cursor: pointer; }
-.older .updated { margin-top: 10px; }
+.dek { color: var(--ink-2); margin: 0 0 14px; max-width: var(--measure); }
+.updates summary { cursor: pointer; padding: 10px 0; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.updates summary:hover { color: var(--ink); }
+.log { margin: 0 0 4px; padding-left: 18px; font-size: 14px; color: #bdbdbd; max-width: var(--measure); }
+.log li { margin: 3px 0; }
+.older { margin-top: 4px; }
+.older summary { font-size: 13px; }
 
-.toc { display: none; }
+/* Contents: a plain list on phones, a sticky rail from 1000px */
+.toc { margin: 18px 0 8px; border-top: 1px solid var(--rule); }
 .toc ol { list-style: none; margin: 0; padding: 0; }
-.toc a { text-decoration: none; color: var(--ink-2); }
+.toc li { border-bottom: 1px solid var(--rule); }
+.toc a { display: block; padding: 12px 0 12px 12px; margin-left: -12px; border-left: 2px solid transparent;
+  font-size: 14px; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
 .toc a:hover { color: var(--ink); }
 
-.note { margin: 20px 0 28px; padding: 12px 14px; border-radius: var(--r); background: var(--surface);
-  border: 1px solid var(--ring); border-left: 3px solid var(--amber); font-size: 14px; color: var(--ink-body); }
-.note b { color: var(--ink); font-weight: 600; }
+/* Body */
+.note { margin: 24px 0 8px; padding: 12px 14px; border: 1px solid var(--ring); border-radius: 3px;
+  font-size: 15px; color: var(--ink-body); max-width: var(--measure); }
+.note b { color: var(--ink); font-weight: 650; }
+section { margin-top: 48px; }
+h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; font-weight: 650; color: var(--ink);
+  margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+section > p, .follow { color: var(--ink-body); max-width: var(--measure); }
+.follow { margin-top: 16px; }
 
-section { margin-top: 44px; }
-h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 0 0 14px; font-weight: 600; }
-section > p, .follow { color: var(--ink-body); }
-.follow { margin-top: 14px; }
-
-.risk { margin-top: 0; padding: 16px; border-radius: var(--r); background: var(--surface);
-  border: 1px solid rgba(255,107,107,.35); border-left: 3px solid var(--red); }
-.risk h2 { color: var(--red); margin-bottom: 4px; }
-.risk > p { font-size: 14px; margin-bottom: 12px; }
+/* Likely target */
+.risk { margin-top: 32px; padding: 18px 16px 16px; background: var(--surface);
+  border: 1px solid rgba(255,107,107,.32); border-top: 2px solid var(--red); border-radius: 3px; }
+.risk h2 { color: var(--red); border-bottom: 0; padding-bottom: 0; margin-bottom: 6px; }
+.risk > p { font-size: 15px; margin-bottom: 14px; }
 .risk dl { margin: 0; display: grid; gap: 10px; }
-.risk .row { display: grid; grid-template-columns: 112px 1fr; gap: 4px 12px; align-items: start; }
+.risk .row { display: grid; grid-template-columns: 116px 1fr; gap: 4px 12px; align-items: start; }
 @media (max-width: 420px) { .risk .row { grid-template-columns: 1fr; } }
-.risk dt { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding-top: 6px; }
+.risk dt { font-size: 13px; font-weight: 650; padding-top: 6px; }
 .risk dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.alg { display: inline-grid; background: var(--raised); border: 1px solid var(--ring); border-radius: 9px; padding: 5px 9px; }
-.alg b { font-size: 14px; font-weight: 650; }
-.alg small { font-size: 11px; color: var(--ink-2); line-height: 1.3; }
+.alg { display: inline-grid; background: var(--raised); border: 1px solid var(--ring); border-radius: 2px; padding: 5px 9px; }
+.alg b { font-size: 14.5px; font-weight: 650; }
+.alg small { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
 .named dt, .named .alg b { color: var(--red); } .named .alg { border-color: rgba(255,107,107,.6); }
 .likely dt { color: var(--orange); }
-.open dt { color: var(--teal-ink); } .open .alg { border-color: rgba(0,168,136,.55); }
+.named + .likely .alg { border-color: rgba(231,102,36,.65); }   /* Most likely: full orange */
+.likely + .likely dt { color: var(--orange-2); }                 /* Likely: a step down */
+.open dt { color: var(--ink); } .open .alg { border-style: dashed; border-color: rgba(239,239,239,.38); }  /* unknown, not a confidence */
 .safe dt { color: var(--ink-2); } .safe .alg b { color: #c9c9c9; font-weight: 600; }
-.map { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.map { display: inline-block; margin-top: 10px; padding: 11px 0; font-size: 14.5px; font-weight: 600; }
 
-.threads { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.threads li { background: var(--surface); border: 1px solid var(--ring); border-radius: var(--r); padding: 13px 15px; }
-.threads .h { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
-.threads .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--raised);
-  display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+/* Threads */
+.threads { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: var(--measure); }
+.threads .h { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; }
+.threads .n { flex: none; font-weight: 650; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.threads .n::after { content: "."; }
 .threads .ttl { font-weight: 650; }
-.threads p { margin: 0; font-size: 14.5px; color: var(--ink-body); }
-.threads .k { color: var(--ink); font-weight: 600; }
+.threads p { margin: 0; color: var(--ink-body); }
+.threads .k { color: var(--ink); font-weight: 650; }
 
-.signals { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--rule);
-  border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
-.signals li { background: var(--page); padding: 11px 14px; font-size: 14.5px; display: grid;
-  grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; color: var(--ink-body); }
-.signals .who { font-size: 12px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.signals b { color: var(--ink); font-weight: 600; }
-
-.cards { display: grid; gap: 12px; }
-.card { background: var(--surface); border: 1px solid var(--ring); border-radius: var(--r); padding: 15px 16px; }
-.card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
-.card .top:only-child { margin-bottom: 0; }
-.card .claim { font-weight: 650; font-size: 15.5px; flex: 1 1 auto; }
-.card p { margin: 0; font-size: 14.5px; color: var(--ink-body); }
-.cf { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  padding: 3px 8px; border-radius: 999px; border: 1px solid var(--ring); }
-.cf.hi { color: var(--teal-ink); background: rgba(0,168,136,.12); }
-.cf.med { color: #e7b05a; background: rgba(210,142,5,.12); }
-
-.dark { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.dark li { position: relative; padding-left: 20px; font-size: 15px; color: var(--ink-body); }
-.dark li::before { content: "?"; position: absolute; left: 0; top: -1px; color: var(--ink-2); font-weight: 700; }
-.dark b { color: var(--ink); font-weight: 600; }
-
-.bottom { padding: 18px; border-radius: var(--r); background: var(--surface);
-  border: 1px solid var(--ring); border-left: 3px solid var(--teal); }
-.bottom h2 { color: var(--teal-ink); margin-bottom: 10px; }
-.bottom p { color: var(--ink); }
-.bottom p:last-child { margin-bottom: 0; }
-.bottom .turn { font-size: 14px; color: #c3c3c3; }
-
-footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-2); }
-footer a { text-underline-offset: 2px; }
-
-/* Look: intelligence assessment. See docs/design.md. */
-/* Intelligence assessment: numbered sections, a contents rail, flat rules, mono labels. */
-:root { --r: 3px; }
-body { counter-reset: sec; }
-section > h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero) "  "; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-h2 { font-size: 12px; letter-spacing: .12em; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
-.risk h2, .bottom h2 { border-bottom-color: currentColor; }
-.cf { border-radius: 2px; background: none !important; letter-spacing: .08em; }
-.cf::before { content: "["; } .cf::after { content: "]"; }
-.card { background: none; border: 0; border-left: 2px solid var(--rule); border-radius: 0; padding: 4px 0 4px 16px; }
-.card:has(.cf.hi) { border-left-color: var(--teal); }
-.card:has(.cf.med) { border-left-color: var(--amber); }
-.cards { gap: 22px; }
-.threads li { background: none; border-radius: 0; border: 0; border-top: 1px solid var(--rule); padding: 12px 0 0; }
-.threads .n { border-radius: 2px; }
-.signals { border-radius: 0; border-left: 0; border-right: 0; }
-.signals .who { font-size: 12px; }
-.alg { border-radius: 2px; }
-@media (min-width: 1000px) {
-  .page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 760px); column-gap: 64px; padding-top: 40px; }
-  .mast, .body, footer { grid-column: 2; }
-  .mast { grid-row: 1; } .body { grid-row: 2; } footer { grid-row: 3; }
-  .toc { display: block; grid-column: 1; grid-row: 2 / span 2; align-self: start; position: sticky; top: 24px; counter-reset: t; }
-  .toc li { counter-increment: t; border-top: 1px solid var(--rule); }
-  .toc a { display: block; padding: 7px 0; font-size: 13px; line-height: 1.35; }
-  .toc a::before { content: counter(t, decimal-leading-zero) "  "; font-size: 11px; color: #777; font-variant-numeric: tabular-nums; }
-  h1 { font-size: 34px; }
+/* Evidence rows: source first, as a ledger */
+.signals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.signals li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--rule);
+  font-size: 15px; color: var(--ink-body); }
+.signals li > span:first-child { max-width: var(--measure); }
+.signals .who { order: -1; font-size: 13px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.signals b { color: var(--ink); font-weight: 650; }
+@media (min-width: 700px) {
+  .signals li { grid-template-columns: 9.5rem 1fr; gap: 16px; align-items: baseline; }
+  .signals .who { padding-top: 1px; }
 }
 
+/* Judgments */
+.cards { display: grid; gap: 22px; }
+.card { border-left: 2px solid var(--rule); padding: 2px 0 2px 16px; max-width: calc(var(--measure) + 18px); }
+.card:has(.cf.hi) { border-left-color: var(--teal); }
+.card:has(.cf.med) { border-left-color: var(--amber); }
+.card .top { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.card .top:only-child { margin-bottom: 0; }
+.card .claim { font-weight: 650; font-size: 16.5px; flex: 1 1 18rem; }
+.card p { margin: 0; color: var(--ink-body); }
+.cf { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.cf::before { content: "["; } .cf::after { content: "]"; }
+.cf.hi { color: var(--teal-ink); }
+.cf.med { color: var(--amber); }
+
+/* Unknowns */
+.dark { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: var(--measure); }
+.dark li { color: var(--ink-body); }
+.dark b { color: var(--ink); font-weight: 650; }
+
+/* Bottom line, set right after the likely target */
+.bottom { margin-top: 20px; padding: 18px 16px 16px; background: var(--surface);
+  border: 1px solid rgba(0,168,136,.32); border-top: 2px solid var(--teal); border-radius: 3px; }
+.bottom h2 { color: var(--teal-ink); border-bottom: 0; padding-bottom: 0; margin-bottom: 8px; }
+.bottom p { color: var(--ink); max-width: var(--measure); }
+.bottom p:last-child { margin-bottom: 0; }
+.bottom .turn { font-size: 15px; color: #c3c3c3; }
+
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: var(--measure); }
+
+@media (min-width: 1000px) {
+  .page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 780px);
+    column-gap: 64px; padding-top: 28px; }
+  .mast, .body, footer { grid-column: 2; }
+  .mast { grid-row: 1; } .body { grid-row: 2; } footer { grid-row: 3; }
+  .toc { grid-column: 1; grid-row: 1 / span 3; align-self: start; position: sticky; top: 20px; margin: 52px 0 0; }
+  .toc a { font-size: 13.5px; padding: 8px 0 8px 12px; }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--ink); }
+  h1 { font-size: 34px; }
+}
 </style>
 </head>
 <body>
@@ -148,13 +149,13 @@ h2 { font-size: 12px; letter-spacing: .12em; color: var(--ink); border-bottom: 1
     <a class="back" href="index.html">&larr; Timeline</a>
     <h1>What the warnings add up to</h1>
     <p class="dek">Where the risk lies, read from which algorithms agencies, browsers and libraries name, and which they leave out.</p>
-    <div class="updates">
-      <p class="updated" id="updated">Updated 7 December 2026</p>
+    <details class="updates" open>
+      <summary class="updated" id="updated">Updated 7 December 2026</summary>
       <ul class="log">
-        <li>New section, "A curve finally named": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
+        <li>New section, "<a href="#named">A curve finally named</a>": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
         <li>Bitcoin exposure revised to about 7.16 million BTC, 35.6% of the set.</li>
-        <li>New "likely target" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
-        <li>New section, "How long they have known": Reuters says the labs paused cryptography work at the NSA's request, Anthropic since October. The rediscoverability card rises to High.</li>
+        <li>New "<a href="#target">likely target</a>" panel naming the algorithms at risk, with the algorithm map linked from it.</li>
+        <li>New section, "<a href="#known">How long they have known</a>": Reuters says the labs paused cryptography work at the NSA's request, Anthropic since October. The rediscoverability card rises to High.</li>
         <li>RSA card rises to Medium-high. Vitalik Buterin's "no longer comfortably safe" verdict on BLS12-381 added to the named-curve section.</li>
       </ul>
       <details class="older">
@@ -164,12 +165,13 @@ h2 { font-size: 12px; letter-spacing: .12em; color: var(--ink); border-bottom: 1
           <li>First version: the three threads, the defensive moves, the library commits, and the inference cards.</li>
         </ul>
       </details>
-    </div>
+    </details>
   </header>
 
   <nav class="toc" aria-label="Sections">
     <ol>
       <li><a href="#target">The likely target</a></li>
+      <li><a href="#bottom">Bottom line</a></li>
       <li><a href="#threads">Three threads, not one</a></li>
       <li><a href="#moves">What the defensive moves point at</a></li>
       <li><a href="#code">What the code is doing</a></li>
@@ -178,24 +180,30 @@ h2 { font-size: 12px; letter-spacing: .12em; color: var(--ink); border-bottom: 1
       <li><a href="#inference">Best inference</a></li>
       <li><a href="#touches">If it is a real break: what it touches</a></li>
       <li><a href="#dark">What stays dark</a></li>
-      <li><a href="#bottom">Bottom line</a></li>
     </ol>
   </nav>
 
   <main class="body">
-    <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (see below). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
+    <div class="note"><b>This is inference, not confirmation.</b> It reads a consistent but incomplete public record. No agency or lab has named the algorithm or the signature curve at the centre of the warnings; a primary source has now named one pairing curve, BN254 (<a href="#named">see below</a>). The one data point that would overturn the reading is credible word that RSA, not elliptic curves, is the real target.</div>
 
     <section class="risk" id="target">
       <h2>The likely target</h2>
-      <p>256-bit elliptic curves. The confidence labels match the cards under "Best inference".</p>
+      <p>256-bit elliptic curves. The confidence labels match the cards under "<a href="#inference">Best inference</a>".</p>
       <dl>
         <div class="row named"><dt>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
         <div class="row likely"><dt>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
         <div class="row likely"><dt>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
         <div class="row open"><dt>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span><span class="alg"><b>BLS12-381</b><small>Ethereum validators &middot; Buterin: "no longer comfortably safe"</small></span></dd></div>
-        <div class="row safe"><dt>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
+        <div class="row safe"><dt>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium-high &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
       </dl>
       <a class="map" href="algorithms.html">See every algorithm placed by exposure &rarr;</a>
+    </section>
+
+    <section class="bottom" id="bottom">
+      <h2>Bottom line</h2>
+      <p>Read through the actions rather than the words, and the most likely hidden fact is this: researchers testing frontier AI models found a new classical attack that weakens 256-bit elliptic curves, repeatable enough that two labs hit it independently, serious enough to retire P-256 on a 15-week clock, but short of a push-button break today.</p>
+      <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE, and why the NSA reportedly wants a hand on what commercial models can find.</p>
+      <p class="turn">The single signal that would flip this: any credible sign that RSA, not ECC, is the real target. At that point Prince's comments move from outlier to signal.</p>
     </section>
 
     <section id="threads">
@@ -330,17 +338,22 @@ h2 { font-size: 12px; letter-spacing: .12em; color: var(--ink); border-bottom: 1
       </ul>
     </section>
 
-    <section class="bottom" id="bottom">
-      <h2>Bottom line</h2>
-      <p>Read through the actions rather than the words, and the most likely hidden fact is this: researchers testing frontier AI models found a new classical attack that weakens 256-bit elliptic curves, repeatable enough that two labs hit it independently, serious enough to retire P-256 on a 15-week clock, but short of a push-button break today.</p>
-      <p>They guard the curve's name, but the sharper secret is how cheap the method is to rediscover. That is why they answer with secrecy and speed instead of a published CVE, and why the NSA reportedly wants a hand on what commercial models can find.</p>
-      <p class="turn">The single signal that would flip this: any credible sign that RSA, not ECC, is the real target. At that point Prince's comments move from outlier to signal.</p>
-    </section>
   </main>
 
   <footer>
     A standing reading of the <a href="index.html">timeline</a>, updated as the picture firms up. Each inference carries a confidence label, not the authority of fact. Sources sit inline, linked from the events they summarise.
   </footer>
 </div>
+<script>
+// Fold the update log on phones, and mark the section being read in the contents list.
+if (!matchMedia('(min-width: 1000px)').matches) document.querySelector('.updates').open = false;
+const tocLinks = new Map([...document.querySelectorAll('.toc a')].map(a => [a.hash.slice(1), a]));
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  tocLinks.forEach(a => a.removeAttribute('aria-current'));
+  tocLinks.get(e.target.id)?.setAttribute('aria-current', 'location');
+}), { rootMargin: '-10% 0px -80% 0px' });
+document.querySelectorAll('main section[id]').forEach(sec => io.observe(sec));
+</script>
 </body>
 </html>
