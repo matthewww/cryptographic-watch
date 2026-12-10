@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-09T18:00";
+window.TODAY = "2026-12-10T03:29";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2251,6 +2251,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-07",
+  "label": "Mon 7 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "first dated regulator deadlines",
+  "title": "BaFin turns quantum risk into dated obligations",
+  "text": "Days after its general warning, Germany's financial regulator publishes Supervisory Notice 11/2026 (BA), \"ICT Risks in Financial Institutions During the Transition to Post-Quantum Cryptography\": DORA institutions must begin the transition now and file a management-body-approved roadmap with verifiable milestones by 30 June 2027.\n\nA cryptographic inventory is due by end-2028, a full quantum risk assessment and migration plan by end-2029, priority migration of critical systems by end-2030 and all remaining systems by end-2035. The story's first dated national-regulator deadlines; found in coverage on 10 December, and the BaFin page itself could not be fetched from this check (details via a legal summary).",
+  "src": {
+   "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_11_2026_ikt-risiken_aus_quantencomputing_in_finanzunternehmen_ba.html",
+   "name": "BaFin Supervisory Notice 11/2026 (BA)"
+  }
+ },
+ {
   "iso": "2026-12-07T14:16",
   "label": "Mon 7 Dec",
   "cat": "bitcoin",
@@ -2506,6 +2523,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "mainnet activation 19 Dec",
+  "title": "Canton Network sets 19 December for post-quantum mainnet signing",
+  "text": "The Defiant and other outlets report that Canton Network — the institutional chain carrying DTCC-participant activity — has set 19 December to activate post-quantum (ML-DSA) signing on mainnet, with validators required to update their software ahead of a network freeze on 18 December. Switching to the new signing keys is optional for validators, and encryption-related upgrades continue through 2027.\n\nFirst coverage 8 December 21:13 UTC (The Defiant); found by this watch on 10 December, and Canton's own blog carried no PQ post yet, so the primary announcement is still unlocated.",
+  "src": {
+   "url": "https://www.thedefiant.io/canton-sets-dec-19-for-post-quantum-signing-upgrade",
+   "name": "The Defiant (also StreetInsider, Crypto News)"
+  }
+ },
+ {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Steam's beta client adds post-quantum key exchange",
+  "text": "Valve's Steam Client Beta of 8 December updates \"the Steam clients cryptographic algorithms to support post-quantum ML-KEM key exchanges for our persistent client connections\", described as part of ongoing work toward post-quantum cryptography. A small action from one of the internet's largest desktop platforms; found in coverage on 9–10 December.",
+  "src": {
+   "url": "https://steamcommunity.com/groups/SteamClientBeta/announcements/detail/713419836693155110",
+   "name": "Steam Client Beta notes (also GamingOnLinux)"
+  }
+ },
+ {
   "iso": "2026-12-09",
   "label": "Wed 9 Dec",
   "cat": "repos",
@@ -2520,6 +2571,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor",
    "name": "CoinDesk"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "83 crypto firms sign a joint post-quantum pledge",
+  "text": "At its annual summit the Blockchain Association publishes a joint statement with 83 sector companies — Coinbase, Ripple and others — committing to \"research, develop, and implement quantum-resistant solutions\" and, per the association's chief policy officer, to publicly sharing progress toward post-quantum compliance.\n\nAt the same event a CISA chief counsel said the AI-driven threat is not immediate but told firms to keep moving on migration. Found in coverage on 10 December.",
+  "src": {
+   "url": "https://www.coindesk.com/policy/2026/12/09/ai-threat-isn-t-immediate-but-companies-and-networks-should-be-moving-to-pqc-compliance-cisa-official-says",
+   "name": "CoinDesk (also The Block)"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "The ECB begins engaging banks on cryptography preparedness",
+  "text": "In opening remarks at the Grand Continent Summit, ECB supervisor Frank Elderson says supervisors \"have begun engaging banks to gauge their cryptography preparedness\", with supervisory follow-up to be planned accordingly, and warns of harvest-now-decrypt-later and early signs that frontier AI models may become tools for attacking cryptographic standards.\n\nHis prescription is cryptography agility — \"something you manage, not something you assume\" — and \"we simply cannot afford to spend a decade or longer adapting our systems every time a new threat to cryptography emerges\". Found in coverage on 10 December.",
+  "src": {
+   "url": "https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html",
+   "name": "ECB Banking Supervision"
+  }
+ },
+ {
+  "iso": "2026-12-10T02:36",
+  "label": "Thu 10 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal",
+  "title": "roasbeef proposes hybrid post-quantum onion routing for Lightning",
+  "text": "Olaoluwa Osuntokun (roasbeef, Lightning Labs co-founder) posts a design to replace Lightning's BOLT 4 onion routing with a post-quantum Sphinx built on hybrid KEM combiners such as DHKEM-P521+ML-KEM-768, with packet-size analysis and a Lean 4 formal model carrying machine-checked IND-CCA proofs.\n\nA design proposal, not a spec change — it extends the post-quantum push from on-chain Bitcoin to Lightning's transport, two days after the nine developers' cryptography-upgrade design.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473",
+   "name": "Delving Bitcoin"
   }
  },
  {
