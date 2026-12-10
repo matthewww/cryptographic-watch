@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-10T03:29";
+window.TODAY = "2026-12-10T08:01";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2438,6 +2438,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-08T12:07",
+  "label": "Tue 8 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Microsoft calls for legal limits on encryption-breaking AI",
+  "text": "Microsoft president Brad Smith publishes \"AI safety can't wait — We need bold action now to protect the public\": \"there should be clear limits on the ability of private parties to deploy AI applications that are designed to break encryption\", with some dangerous uses off-limits outright, government evaluation of frontier models, and authority to halt too-dangerous releases.\n\nHe argues AI advances risk pulling the encryption end-date forward \"much more quickly\" than the quantum timeline — even past post-quantum schemes — and asks Congress for comprehensive AI-safety legislation in the first half of 2027. Found by this watch on 10 December.",
+  "src": {
+   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "name": "Microsoft blog"
+  }
+ },
+ {
   "iso": "2026-12-08T13:00",
   "label": "Tue 8 Dec",
   "cat": "policy",
@@ -2605,6 +2622,74 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html",
    "name": "ECB Banking Supervision"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "opt-in",
+  "title": "Sui activates ML-DSA-65 account signatures on mainnet",
+  "text": "Sui mainnet adopts protocol version 145, enabling ML-DSA-65 (FIPS 204) account signatures — standalone and in multisig — as an opt-in per account, with same-address key upgrades so wallets can switch without changing addresses. Legacy-format multisigs containing an ML-DSA-65 member are rejected.\n\nThe enabling release, mainnet-v1.85.3, was published 7 December 23:21 UTC; press reported the mainnet upgrade live from 05:33 UTC on 9 December. One of the first major chains to run a NIST post-quantum signature scheme on mainnet.",
+  "src": {
+   "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+   "name": "MystenLabs/sui release (also Crypto News, The Defiant)"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Lummis introduces the HOLD Act for a forked-coin scenario",
+  "text": "Senator Cynthia Lummis (R-WY) introduces the Hard Fork Oversight and Limited Disposition Act, aimed at protecting the property of holders of single-asset spot digital-asset products through a network fork; press coverage reports a 180-day requirement to keep holding forked assets and quarterly fork disclosures.\n\nIt is framed squarely against a quantum-driven Bitcoin split, seeking to limit institutional influence over which chain wins. The first direct congressional response in this story; the bill's prospects are unknown.",
+  "src": {
+   "url": "https://www.lummis.senate.gov/press-releases/lummis-introduces-legislation-giving-consumers-rights-if-digital-assets-fork/",
+   "name": "lummis.senate.gov (also The Block, Benzinga)"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "unnamed sources",
+  "title": "NYT reports Anthropic pricing an AI-built ECC attack",
+  "text": "Citing unnamed sources, the New York Times reports that Anthropic researchers told the US government an AI-devised attack on elliptic curve cryptography would cost roughly \"hundreds of millions to billions\" of dollars — some re-reports say up to tens of billions — and would need no quantum computer.\n\nAnthropic has not published the figure and the article names no curve; treat it as single-source until a lab or the government confirms it.",
+  "src": {
+   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html",
+   "name": "New York Times"
+  }
+ },
+ {
+  "iso": "2026-12-09T21:43",
+  "label": "Wed 9 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "under audit",
+  "title": "Ethereum Foundation publishes the leanSPHINCS specification",
+  "text": "The leanSPHINCS specification goes public as ethereum/lean-sphincs — a Lean 4 spec with machine-checked security proofs, an EVM verifier, a Python signer and an audit notice. Parameters: 143-bit SUF-CMA in the random permutation model, FORS k=16 over an 18+5+5 hypertree, WOTS+C, Keccak-256, 5,646-byte signatures, 36-byte public keys, ≤82,109 gas to verify.\n\nThis is the parameter freeze the EF's 8 December \"war mode\" post promised \"within days\"; the repo was created 7 December and the final public-ready commits ran through 21:43 UTC on 9 December, with press from 22:39 UTC.",
+  "src": {
+   "url": "https://github.com/ethereum/lean-sphincs",
+   "name": "ethereum/lean-sphincs (GitHub)"
   }
  },
  {
