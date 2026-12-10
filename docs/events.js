@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-10T08:01";
+window.TODAY = "2026-12-10T17:54";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2710,6 +2710,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-10T08:00",
+  "label": "Thu 10 Dec",
+  "cat": "bitcoin",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Coinbase sets a January deadline for quantum-resistant Bitcoin custody",
+  "text": "Coinbase publishes product-readiness targets: every Bitcoin holding moved to quantum-resistant wallet infrastructure by 19 January 2027 and most other assets by 28 February 2027. Migration of Bitcoin into single-use wallet structures — which keep public keys off-chain until first spend — began on 4 December, with further wallet rotation from 16 December, covering ETH, USDC, XRP, Avalanche, Polygon and Arbitrum alongside the Bitcoin-family assets; staked assets wait on the chains themselves.\n\nThe first dated custodian commitment in this story, a day after its CFO told investors most stored Bitcoin is already protected. Glassnode puts the combined Binance and Coinbase sweep off quantum-exposed addresses at about 383,000 BTC. The blog itself blocks outside fetches; details via Coin Edition, Bloomberg and the Bitcoin Magazine wire.",
+  "src": {
+   "url": "https://www.coinbase.com/blog/coinbase-s-product-readiness-for-post-quantum-and-other-cryptography-updates",
+   "name": "Coinbase blog (details via Coin Edition, Bloomberg)"
+  }
+ },
+ {
+  "iso": "2026-12-10T14:00",
+  "label": "Thu 10 Dec",
+  "cat": "policy",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "official notes pending",
+  "title": "Ethereum core developers clear a fast path to post-quantum consensus",
+  "text": "At All Core Devs Consensus #193, Ethereum core developers agreed — per Vitalik Buterin's X post — to remove non-critical EIPs from the H* upgrade scope and clear the way for a fast-path PQAI (post-quantum, post-AI) consensus upgrade, answering the scheduling question left open after pq-devnet-2. The agenda also carried Heze rescoping (FOCIL's EIP-7805 among the EIPs reconsidered) and a PQ registration-gating debate on EIP-8483.\n\nA fast-path consensus proposal was presented on the call — the agenda lists a \"pq-fast\" presentation; press dubbed it \"pq-orbit\", a simplified Orbit-style design in which validators of 2,048+ ETH or the largest 4,000–8,000 attest every block, capping hash-based signature overhead near 500 KB per block instead of the ~64 MB individual signatures would need; leanVM maturity is expected sometime in 2027. Official call notes were not yet posted at check time.",
+  "src": {
+   "url": "https://coinedition.com/ethereum-developers-drop-non-critical-eips-to-prioritize-post-quantum-security/",
+   "name": "Coin Edition (reporting Buterin's X post; agenda at ethereum/pm #2322)"
+  }
+ },
+ {
+  "iso": "2026-12-10",
+  "label": "Thu 10 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Bybit targets September 2027 for post-quantum migration",
+  "text": "Bybit publishes its post-quantum plan after about six months of internal work by a team of dozens: platform-wide migration by the end of Q3 2027, a first deployment phase in Q1 2027 on critical communication links, cold-wallet protection prioritised, unnecessary public-key exposure reduced, and a completed internal cryptographic inventory plus ML-DSA interoperability testing. CTO Rockman Zhang: \"Post-quantum migration is an engineering priority for the entire industry.\"\n\nBlockchain-level changes depend on each network's readiness; Bybit says it could move faster if the industry is ready sooner and will report milestones. First press coverage from 12:38 UTC (U.Today), CoinDesk at 14:54.",
+  "src": {
+   "url": "https://u.today/bybit-sets-q3-2027-target-for-post-quantum-security-migration",
+   "name": "U.Today (also CoinDesk)"
+  }
+ },
+ {
   "iso": "2026-12-20",
   "label": "Coming weeks",
   "cat": "policy",
@@ -2736,6 +2787,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "title": "CNSA 2.0 purchasing deadline",
   "text": "New equipment for US national security systems must support the NSA's post-quantum suite.",
   "src": null
+ },
+ {
+  "iso": "2027-01-19",
+  "label": "19 Jan 2027",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Coinbase's quantum-resistant Bitcoin custody deadline",
+  "text": "The 10 December commitment: all Coinbase Bitcoin holdings moved to quantum-resistant wallet infrastructure by this date.",
+  "src": {
+   "url": "https://www.coinbase.com/blog/coinbase-s-product-readiness-for-post-quantum-and-other-cryptography-updates",
+   "name": "Coinbase blog"
+  }
  },
  {
   "iso": "2027-01-31",
