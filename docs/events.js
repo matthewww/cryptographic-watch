@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-10T19:52";
+window.TODAY = "2026-12-11T03:12";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2676,6 +2676,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Fireblocks sets dated post-quantum deadlines for its platform",
+  "text": "The institutional custodian publishes its post-quantum readiness roadmap: API keys and other components exposed to harvest-now-decrypt-later attacks go post-quantum first in Q1 2027, and all internal systems, communications and client software by the end of 2027. Wallet signing moves in two stages — HSM or onchain smart-contract multisig now, full post-quantum MPC only after academic review — with hybrid signatures and an exposure dashboard that sweeps funds to fresh addresses.\n\n\"Roadmaps that once ran to 2029 are now being pulled into 2027\", CTO Pavel Berengoltz writes — the first major custodian to publish a dated plan after Coinbase's, and found only in the 11 December check.",
+  "src": {
+   "url": "https://www.fireblocks.com/blog/post-quantum-readiness-roadmap",
+   "name": "Fireblocks blog"
+  }
+ },
+ {
   "iso": "2026-12-09T21:43",
   "label": "Wed 9 Dec",
   "cat": "repos",
@@ -2758,6 +2775,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://u.today/bybit-sets-q3-2027-target-for-post-quantum-security-migration",
    "name": "U.Today (also CoinDesk)"
+  }
+ },
+ {
+  "iso": "2026-12-10T18:16",
+  "label": "Thu 10 Dec",
+  "cat": "repos",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "First post-quantum BIP for Bitcoin: SHRINCS filed as a draft",
+  "text": "conduition opens bitcoin/bips PR #2407, \"BIP SHRINCS: a hash-based semi-stateful signature scheme\", submitting the full specification and reference code for SHRINCS — Shrunken SPHINCS, close to SLH-DSA, with 48-byte public keys, a stateful and a stateless signing path, and a companion CHECKSIGMUX BIP for Tapscript activation in a separate repository. The working group includes Jonas Nick (Blockstream) and Ethan Heilman (Cloudflare).\n\nThe first formal BIP draft for a post-quantum Bitcoin signature scheme in this story, five weeks before the nine developers' end-of-January target. Early review is substantive: an independent reimplementation ran 765 cross-checks with no mismatches, while others flag state-reuse risk under RBF fee-bumping — simulations put forging at about 2^38.6 hash calls after two re-signs, 2^24.5 after three — and argue stateful signatures are distinguishable on-chain.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2407",
+   "name": "bitcoin/bips PR #2407"
   }
  },
  {
