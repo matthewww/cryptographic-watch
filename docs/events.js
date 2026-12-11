@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-11T12:00";
+window.TODAY = "2026-12-11T17:06";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2931,6 +2931,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Block publishes its post-quantum plan and evaluates the developers' design",
+  "text": "Jack Dorsey's Block publishes \"Preparing for Post-Quantum: Block's Approach to Long-Term Security\": post-quantum work accelerating across Cash App, Square, Bitkey and Proto, prioritising systems facing harvest-now-decrypt-later attacks. \"Some bounded implementations are already in use\", including a Square hardware-provisioning path that uses hybrid post-quantum key exchange.\n\nOn the developers' 7 December SHRINCS/P-521 upgrade design, Block \"welcome[s] this contribution\" and is \"evaluating carefully with our partners and the wider technical community\", stopping short of an endorsement — teams are assessing what it means for wallets, hardware, Lightning, transaction costs and recovery. First press from about 11:04 UTC on 11 December; Dorsey shared the post on X. It resolves the overnight \"reportedly\" items with a primary statement.",
+  "src": {
+   "url": "https://bitcoinmagazine.com/news/block-xyz-speeds-up-post-quantum",
+   "name": "Bitcoin Magazine (Block blog primary)"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "statement unlocated",
+  "title": "WBTC's bitcoin reserves to move to fresh addresses",
+  "text": "BIT Global Trust, the trust holding the bitcoin reserves behind Wrapped Bitcoin, says it will move them into fresh addresses over potential quantum risk — the same key-hiding sweep Binance (~340,526 BTC), Coinbase and Upbit (~100,000–200,940 BTC) performed this week: addresses whose public keys have never appeared on-chain, so no exposed key exists to attack.\n\nFirst press from 13:04 UTC (Crypto Briefing), then Wisevoter and The Crypto Times; the trust's own statement is unlocated. WBTC is one of the largest wrapped-bitcoin tokens, so the move takes a major DeFi bitcoin pool off exposed keys.",
+  "src": {
+   "url": "https://cryptobriefing.com/?s=BIT+Global",
+   "name": "Crypto Briefing (also The Crypto Times, Wisevoter)"
+  }
+ },
+ {
+  "iso": "2026-12-11T15:59",
+  "label": "Fri 11 Dec",
+  "cat": "repos",
+  "key": true,
+  "sentiment": "defence",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Cloudflare's technical write-up names P-256 CA keys and reissues 100M certificates",
+  "text": "Sharon Goldberg and Alex Krivit publish \"Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography\" — the first technical write-up of the warning period. It names the weak classical cryptography as P-256 CA keys, which \"can be exploited without a quantum computer\", and dates the vendor response: Windows will distrust P-256 CA certificates on 23 February 2027; Chrome, Apple and Edge reject P-256 CA chains on 15 March 2027.\n\nCloudflare reissues 100M+ managed certificates onto P-384 chains by 15 January 2027 — leaf keys included, two months early — gives customers with uploaded P-256 chains until 23 February, and ships a require-post-quantum-encryption TLS setting for all accounts, free included, before end of December. P-384 is \"an interim step\" until post-quantum certificates arrive in early 2027; 14× faster P-384 signing was contributed upstream to BoringSSL. It publishes no attack mathematics — the labs still withhold methods.",
+  "src": {
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "name": "Cloudflare blog"
+  }
+ },
+ {
   "iso": "2026-12-20",
   "label": "Coming weeks",
   "cat": "policy",
@@ -3007,6 +3058,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2027-02-23",
+  "label": "23 Feb 2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Windows distrusts P-256 CA certificates",
+  "text": "Per Cloudflare's 11 December write-up, Microsoft's trust store stops trusting certificate chains through P-256 CA keys on this date — three weeks before Chrome, Edge and Apple do the same on 15 March. Sites whose chains pass through a P-256 CA need replacements first; Cloudflare sets this same deadline for customer-uploaded certificates.",
+  "src": {
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "name": "Cloudflare blog (vendor notices pending)"
+  }
+ },
+ {
   "iso": "2027-03-15",
   "label": "15 Mar 2027",
   "cat": "policy",
@@ -3016,9 +3084,12 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "future": true,
   "era": "Coming up",
   "flag": null,
-  "title": "Chrome and Edge distrust P-256 CA keys",
-  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date, or visitors see a full-page warning.",
-  "src": null
+  "title": "Chrome, Edge and Apple distrust P-256 CA keys",
+  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date, or visitors see a full-page warning. Apple joins Chrome and Edge per Cloudflare's 11 December write-up; Windows moves earlier, on 23 February.",
+  "src": {
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "name": "Cloudflare blog"
+  }
  },
  {
   "iso": "2027-12-15",
