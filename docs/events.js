@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-11T03:12";
+window.TODAY = "2026-12-11T12:00";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2710,6 +2710,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "panel report",
+  "title": "India's RBI publishes the Q-SAFE quantum-readiness panel report",
+  "text": "India's central bank releases the report of its Expert Committee on a Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) with a press notice on 9 December — the country's central financial regulator weighing in on the same warnings that moved BaFin and the ECB.\n\nPress coverage (Business Standard, MediaNama) reports the panel urges banks and financial institutions to be quantum-ready by 2029 and recommends crypto-asset inventories — a second dated national deadline in the story. The report PDF itself was behind a bot check at check time, so the 2029 figure rests on press summaries.",
+  "src": {
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+   "name": "RBI press releases (Q-SAFE report, 9 Dec)"
+  }
+ },
+ {
+  "iso": "2026-12-09",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "classified briefing",
+  "title": "Congress briefed by the labs; House moves $2 billion toward NSA cyber",
+  "text": "Members of the House Homeland Security Committee attend a closed-door classified briefing given by OpenAI and Anthropic on 9 December — no administration officials present, per public records. Democrats Walkinshaw, Thompson and Ramirez say they left with \"more questions than answers\" and request follow-up briefings from CISA, NIST, ODNI and the Office of the National Cyber Director; chairman Garbarino says he would welcome an NSA briefing and expects Congress will need to spend on moving agencies to the NIST standards.\n\nPolitico reports around 01:19 UTC on 11 December that Congress is asking for billions for the NSA after the encryption-threat briefings. Reports conflict on the vehicle: some tie about $2 billion to the NSA, others to Department of Defense cybersecurity and AI in the House stopgap, passed 344–74 per reports and awaiting Senate approval. Found by this watch on 11 December.",
+  "src": {
+   "url": "https://news.bitcoin.com/technology/congress-ai-encryption-briefing-2b-nsa-funding-push/",
+   "name": "Bitcoin.com News (also Politico, Crypto News)"
+  }
+ },
+ {
   "iso": "2026-12-10T02:36",
   "label": "Thu 10 Dec",
   "cat": "bitcoin",
@@ -2724,6 +2758,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473",
    "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-10",
+  "label": "Wed 10 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "PlanetScale retires P-256 and plans post-quantum TLS",
+  "text": "The managed-database platform publishes its response to the NSA's 2 December advisory: hybrid ML-KEM-768 key exchange is already live on public database endpoints (since September), and P-256 — flagged as at-risk by the advisory — is being retired across first public and then internal systems, with endpoint certificates moving to P-384 and post-quantum certificates when CAs issue them (expected 2027, possibly Merkle Tree Certificates).\n\nPlanetScale also raises its minimum to TLS 1.3 and, unlike the advisory's RSA-3072 stopgap, says it sees \"no credible evidence that RSA-2048 is broken\". Found in coverage on 11 December.",
+  "src": {
+   "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+   "name": "PlanetScale blog"
   }
  },
  {
@@ -2778,6 +2829,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-10",
+  "label": "Wed 10 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Upbit moves its cold storage; quantum-exposed supply drops below a third",
+  "text": "Upbit, South Korea's largest exchange, shifts an estimated 100,000–200,940 BTC on 10 December from legacy P2PKH addresses — whose public keys sit exposed on-chain — into fresh SegWit addresses that keep keys hidden until first spend, following Binance's ~340,526 BTC sweep of 6–7 December; customer balances are unaffected and Upbit warns of migration-related scams.\n\nPer Glassnode, quantum-exposed supply fell by roughly 593,000–604,000 BTC between 2 and 11 December, taking the exposed share of all bitcoin from about 36% to about 33% and on-chain exposed public keys from ~7.16 million to ~6.84 million. Glassnode's quantification surfaced 10–11 December.",
+  "src": {
+   "url": "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/",
+   "name": "Crypto Briefing (Glassnode on X; also BigGo, TradingView)"
+  }
+ },
+ {
   "iso": "2026-12-10T18:16",
   "label": "Thu 10 Dec",
   "cat": "repos",
@@ -2792,6 +2860,74 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/bitcoin/bips/pull/2407",
    "name": "bitcoin/bips PR #2407"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Thu 11 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "talks only, no deal",
+  "title": "OKX founder seeks to fund the Bitcoin upgrade with Blockstream",
+  "text": "OKX founder Star Xu urges developers on X to upgrade Bitcoin's cryptography before there is \"conclusive evidence of a successful attack on the secp256k1 elliptic curve\": \"Waiting for proof of a working attack is simply not an option. We need to start moving now.\" He says he is in talks with Blockstream CEO Adam Back to provide funding and development staff, and favours hash-based SHRINCS over NIST's lattice schemes, which he judges less mature.\n\nNo deal is final. Back — who has warned that rushing the upgrade could itself create vulnerabilities — said in an interview that activation could come as early as Q1 2027, noting Blockstream has researched the area for about 18 months. First press from 02:29 UTC on 11 December (Bitcoin.com, Bitcoin News, PrimeXBT).",
+  "src": {
+   "url": "https://news.bitcoin.com/technology/okx-star-xu-adam-back-fund-bitcoin-cryptography-upgrade-shrincs/",
+   "name": "Bitcoin.com News (also bloomingbit)"
+  }
+ },
+ {
+  "iso": "2026-12-11T04:04",
+  "label": "Thu 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "Third post-quantum BIP draft: PQDESC wallet layer",
+  "text": "A day after the SHRINCS signature draft, quantova-inc opens bitcoin/bips PR #2409, \"BIP PQDESC: Post Quantum Key Derivation, Descriptors and PSBT Fields\" — the wallet layer that no signing proposal so far specifies: how ML-DSA and SLH-DSA keys are derived, stored in output descriptors and carried through PSBT, for the post-quantum output types such as BIP 360 now moving through the process.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2409",
+   "name": "bitcoin/bips PR #2409"
+  }
+ },
+ {
+  "iso": "2026-12-11T06:01",
+  "label": "Thu 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "Fourth draft: hybrid ML-DSA-44 bind for existing keys",
+  "text": "SCDO-MEL opens bitcoin/bips PR #2410, a draft specification for an optional hybrid rule in which an existing secp256k1 key binds a NIST ML-DSA-44 (FIPS 204) public key, so later spends can be authorised under a post-quantum scheme while keeping the existing key — adapted from the hybrid design the SCDO project says it deployed on its own chains.\n\nTwo PQ BIPs in one morning, three in two days: the Bitcoin BIP process is absorbing post-quantum proposals far faster than its usual cadence.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2410",
+   "name": "bitcoin/bips PR #2410"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Thu 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Etherscan labels never-spent addresses \"Likely Quantum-Safe\"",
+  "text": "Ethereum's dominant block explorer adds a \"Likely Quantum-Safe\" label to externally owned accounts that have never sent a transaction and hold no on-chain code — the only addresses whose public keys are not yet public, since an address is a hash of its key. The label disappears once the key is exposed on-chain.\n\nIt flags hidden-key exposure, not post-quantum cryptography: such accounts still use standard ECDSA keys. Announced by Etherscan on X shortly before Crypto Briefing's 11:33 UTC write-up.",
+  "src": {
+   "url": "https://cryptobriefing.com/etherscan-likely-quantum-safe-label/",
+   "name": "Crypto Briefing (Etherscan announcement on X)"
   }
  },
  {
