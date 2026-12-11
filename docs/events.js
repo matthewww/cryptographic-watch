@@ -2370,6 +2370,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-07T09:01",
+  "label": "Mon 7 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "OpenSSH offers ML-DSA-87 with P-384 by default",
+  "text": "OpenSSH enables the hybrid ssh-mldsa87-p384 signature algorithm in its default proposal, preferred after ssh-mldsa44-ed25519. A follow-up on 10 December adds it to the allowed CA signature algorithms and makes the remaining lists prefer stronger non-post-quantum algorithms to weaker ones.",
+  "src": {
+   "url": "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda",
+   "name": "OpenSSH on GitHub"
+  }
+ },
+ {
   "iso": "2026-12-08",
   "label": "Tue 8 Dec",
   "cat": "repos",
@@ -2744,6 +2761,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-09T12:46",
+  "label": "Wed 9 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "rustls sends post-quantum and P-384 key shares by default",
+  "text": "rustls makes PostQuantumAndClassical its default key-share selector. With the aws-lc-rs defaults, a client's first message now carries an X25519MLKEM768 share and a P-384 share, so the classical fallback it offers up front is P-384, not X25519.",
+  "src": {
+   "url": "https://github.com/rustls/rustls/commit/96b105bced9febea2b8cf08c729e3c2fb0e019d9",
+   "name": "rustls on GitHub"
+  }
+ },
+ {
   "iso": "2026-12-10T02:36",
   "label": "Thu 10 Dec",
   "cat": "bitcoin",
@@ -2843,6 +2877,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/",
    "name": "Crypto Briefing (Glassnode on X; also BigGo, TradingView)"
+  }
+ },
+ {
+  "iso": "2026-12-10T11:31",
+  "label": "Thu 10 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "BoringSSL accepts ML-DSA signatures by default",
+  "text": "BoringSSL, the TLS library behind Chrome, lists ML-DSA-44, ML-DSA-65 and ML-DSA-87 first among the signature algorithms it accepts in TLS 1.3, so peers can now authenticate with ML-DSA credentials by default. No public CA issues such certificates yet; the change readies clients for when one does.",
+  "src": {
+   "url": "https://github.com/google/boringssl/commit/df4897da95e3951167c49fc6969b263fe42baad0",
+   "name": "BoringSSL on GitHub"
   }
  },
  {
@@ -2974,8 +3025,8 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "future": false,
   "era": "Since 30 November 2026",
   "flag": null,
-  "title": "Cloudflare's technical write-up names P-256 CA keys and reissues 100M certificates",
-  "text": "Sharon Goldberg and Alex Krivit publish \"Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography\" — the first technical write-up of the warning period. It names the weak classical cryptography as P-256 CA keys, which \"can be exploited without a quantum computer\", and dates the vendor response: Windows will distrust P-256 CA certificates on 23 February 2027; Chrome, Apple and Edge reject P-256 CA chains on 15 March 2027.\n\nCloudflare reissues 100M+ managed certificates onto P-384 chains by 15 January 2027 — leaf keys included, two months early — gives customers with uploaded P-256 chains until 23 February, and ships a require-post-quantum-encryption TLS setting for all accounts, free included, before end of December. P-384 is \"an interim step\" until post-quantum certificates arrive in early 2027; 14× faster P-384 signing was contributed upstream to BoringSSL. It publishes no attack mathematics — the labs still withhold methods.",
+  "title": "Cloudflare dates the P-256 CA cutoffs and reissues 100M certificates",
+  "text": "Sharon Goldberg and Alex Krivit publish \"Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography\". It says the AI-found weaknesses \"can be exploited without a quantum computer\" but does not say which cryptography they affect. P-256 enters through the vendor rules it relays: Windows distrusts P-256 roots on 23 February 2027; Chrome, Edge and, per a change in Apple's root-program repository, Apple reject P-256 CA chains on 15 March 2027.\n\nCloudflare reissues 100M+ managed certificates onto P-384 chains by 15 January 2027, leaf keys included, gives customers with uploaded P-256 chains until 23 February, and ships a require-post-quantum-encryption TLS setting for all accounts before end of December. It calls P-384 \"an interim step\" and says P-384 is not post-quantum. It publishes no attack mathematics.",
   "src": {
    "url": "https://blog.cloudflare.com/pq-your-domain/",
    "name": "Cloudflare blog"
@@ -3067,11 +3118,11 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "future": true,
   "era": "Coming up",
   "flag": null,
-  "title": "Windows distrusts P-256 CA certificates",
-  "text": "Per Cloudflare's 11 December write-up, Microsoft's trust store stops trusting certificate chains through P-256 CA keys on this date — three weeks before Chrome, Edge and Apple do the same on 15 March. Sites whose chains pass through a P-256 CA need replacements first; Cloudflare sets this same deadline for customer-uploaded certificates.",
+  "title": "Windows removes trust in P-256 root certificates",
+  "text": "Microsoft's Trusted Root Program, in a 4 December announcement, removes trust in ECDSA P-256 root certificates in Windows on this date, three weeks before Edge, Chrome and, per Cloudflare, Apple act on 15 March. Microsoft gives no reason beyond strengthening its certificate ecosystem. Sites whose chains pass through a P-256 root need replacements first.",
   "src": {
-   "url": "https://blog.cloudflare.com/pq-your-domain/",
-   "name": "Cloudflare blog (vendor notices pending)"
+   "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md",
+   "name": "Microsoft Trusted Root Program"
   }
  },
  {

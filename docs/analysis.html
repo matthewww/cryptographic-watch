@@ -208,12 +208,18 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
     <h1>What the warnings add up to</h1>
     <p class="dek">Where the risk lies, read from which algorithms agencies, browsers and libraries name, and which they leave out.</p>
     <details class="updates" open>
-      <summary class="updated" id="updated">Updated 9 December 2026</summary>
+      <summary class="updated" id="updated">Updated 11 December 2026</summary>
       <ul class="log">
-        <li>The algorithm map moves onto this page: the circle diagram now sits in the "<a href="#target">likely target</a>" panel, and "<a href="#families">Every algorithm, family by family</a>" follows the bottom line. Repeated passages trimmed.</li>
+        <li>Windows (23 February) and, per Cloudflare, Apple (15 March) join the P-256 cutoff; Cloudflare says the weaknesses "can be exploited without a quantum computer" but names no algorithm. <a href="#moves">The defensive moves</a> and the classical card are updated.</li>
+        <li>OpenSSH, rustls and BoringSSL change defaults again, toward P-384 and ML-DSA (<a href="#code">the code</a>). The New York Times's unconfirmed account of an elliptic-curve weakness and its cost added to <a href="#known">How long they have known</a> and <a href="#dark">What stays dark</a>.</li>
+        <li>Bitcoin exposure revised to about 33% of supply after the exchange sweeps.</li>
       </ul>
       <details class="older">
         <summary>Earlier updates</summary>
+        <p class="updated">9 December 2026</p>
+        <ul class="log">
+          <li>The algorithm map moves onto this page: the circle diagram now sits in the "<a href="#target">likely target</a>" panel, and "<a href="#families">Every algorithm, family by family</a>" follows the bottom line. Repeated passages trimmed.</li>
+        </ul>
         <p class="updated">7 December 2026</p>
         <ul class="log">
           <li>New section, "<a href="#named">A curve finally named</a>": the Ethereum Foundation calls BN254 insecure against classical attackers.</li>
@@ -313,7 +319,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
       </figure>
       <dl>
         <div class="row named"><dt><i></i>Named insecure</dt><dd><span class="alg"><b>BN254</b><small>pairing curve &middot; Ethereum Foundation, 6 Dec</small></span></dd></div>
-        <div class="row likely"><dt><i></i>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
+        <div class="row likely"><dt><i></i>Most likely</dt><dd><span class="alg"><b>P-256</b><small>High &middot; named by Chrome, Edge, Windows, Mozilla, Schneier's source; NSA steers off it</small></span></dd></div>
         <div class="row likely"><dt><i></i>Likely</dt><dd><span class="alg"><b>X25519</b><small>High &middot; same security level</small></span><span class="alg"><b>Ed25519</b><small>High &middot; same security level</small></span></dd></div>
         <div class="row open"><dt><i></i>Open question</dt><dd><span class="alg"><b>secp256k1</b><small>Bitcoin &middot; same size, named by nobody</small></span><span class="alg"><b>BLS12-381</b><small>Ethereum validators &middot; Buterin: "no longer comfortably safe"</small></span></dd></div>
         <div class="row safe"><dt><i></i>Probably not</dt><dd><span class="alg"><b>P-384, P-521</b><small>kept as the stopgap</small></span><span class="alg"><b>RSA</b><small>Medium-high &middot; offered as a refuge</small></span><span class="alg"><b>ML-KEM, ML-DSA</b><small>labs rule them out</small></span></dd></div>
@@ -434,11 +440,13 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
       <p>Nobody will name the target. The collective actions name it by implication, and every arrow points the same way: 256-bit elliptic curves.</p>
       <ul class="signals">
         <li><span>Flags "elliptic curves other than <b>P-384 or P-521</b>", which excludes exactly the 256-bit curves (P-256, X25519, Ed25519). Keeps <b>RSA 3072</b> as a stopgap.</span><span class="who">NSA, 2 Dec</span></li>
-        <li><span>Distrust <b>P-256</b> CA keys from 15 March 2027. Not RSA, not P-384.</span><span class="who">Chrome &amp; Edge</span></li>
+        <li><span>Distrust <b>P-256</b> CA keys from 15 March 2027. Not RSA, not P-384. Apple, per Cloudflare, sets the same date.</span><span class="who">Chrome &amp; Edge</span></li>
+        <li><span>Removes trust in ECDSA <b>P-256</b> root certificates in Windows on 23 February 2027, three weeks before the browsers. No reason given beyond strengthening its certificate ecosystem.</span><span class="who">Microsoft, 4 Dec</span></li>
         <li><span>Moving off P-256 toward P-384; calls it "a substantial advance in <b>classical</b> cryptanalysis of at least one widely deployed public-key cryptosystem".</span><span class="who">Mozilla, 3 Dec</span></li>
         <li><span>"I just heard from a reliable source that <b>ECC P-256 was broken</b>." Detail unknown, claim unverified.</span><span class="who">Schneier, 3 Dec</span></li>
         <li><span>Reads the advisory as implicating <b>P-256 and Ed25519</b>, not RSA.</span><span class="who">Valsorda</span></li>
         <li><span>NIST post-quantum standards unaffected; the discovery unrelated to the lattice papers; methods will not be published.</span><span class="who">Joint statement, 5 Dec</span></li>
+        <li><span>The weaknesses "can be exploited without a quantum computer". Moves every managed certificate to <b>P-384</b> chains by 15 January 2027 and calls P-384 "an interim step". Names no broken algorithm.</span><span class="who">Cloudflare, 11 Dec</span></li>
         <li><span>Asked the three labs to pause AI cryptography research; weighing security clearances, a <b>first look</b> at any significant finding, and limits on what <b>commercial models</b> can find.</span><span class="who">NSA, per Reuters, 6 Dec</span></li>
       </ul>
       <p class="follow">You do not recommend RSA 3072, keep P-384, and yank P-256 trust on a 15-week clock unless the problem is specifically 256-bit elliptic curves and the fix is "bigger curve now, post-quantum later".</p>
@@ -453,6 +461,9 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         <li><span><b>ssh-keygen</b> generates ECDSA P-384 by default in place of Ed25519. Signature preference becomes the ML-DSA-44/Ed25519 hybrid, then P-384.</span><span class="who">OpenSSH, 3 Dec</span></li>
         <li><span>Prefers <b>P-384</b> for classical key exchange.</span><span class="who">rustls, 3 Dec</span></li>
         <li><span>Accepts <b>ML-DSA</b> keys and signatures in its ACME front end, a first step toward issuing them.</span><span class="who">Let's Encrypt, 3 Dec</span></li>
+        <li><span>Offers the hybrid <b>ML-DSA-87/P-384</b> signature by default, after ML-DSA-44/Ed25519.</span><span class="who">OpenSSH, 7 Dec</span></li>
+        <li><span>Sends <b>X25519MLKEM768</b> and <b>P-384</b> key shares by default, so its classical fallback is P-384, not X25519.</span><span class="who">rustls, 9 Dec</span></li>
+        <li><span>Accepts <b>ML-DSA</b> signatures in TLS 1.3 by default, listed first. No public CA issues them yet.</span><span class="who">BoringSSL, 10 Dec</span></li>
         <li><span>Two changes dated before the NSA advisory: Go's module checksums gain an ML-DSA-44 signature, and age generates post-quantum keys by default. The dates fit advance notice or a reaction to the lattice papers published that day.</span><span class="who">Go, age, 30 Nov</span></li>
       </ul>
       <p class="follow">The maintainers who give a reason cite the NSA advisory, not private knowledge. So the commits show that the people who write these libraries read the advisory the way this page does. They do not prove a break.</p>
@@ -468,7 +479,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
 
     <section id="known">
       <h2>How long they have known</h2>
-      <p>Reuters, on two unnamed sources, says Google, OpenAI and Anthropic paused AI-powered cryptography research at the NSA's request: Anthropic "since October", Google "in November". The New York Times reported the OpenAI and Anthropic pauses on 3 December. None of the four parties commented.</p>
+      <p>Reuters, on two unnamed sources, says Google, OpenAI and Anthropic paused AI-powered cryptography research at the NSA's request: Anthropic "since October", Google "in November". The New York Times reported the OpenAI and Anthropic pauses on 3 December. None of the four parties commented. The New York Times adds, again on unnamed sources, that Anthropic found the weakness in October and OpenAI largely replicated it in November.</p>
       <p>Set that against the public dates. On 16 October Anthropic's red team published that Claude had traced the NIST curve seeds to an old random-number generator, and said plainly: "This is not a cryptographic break, new attack, or weakness". Chrome swapped its own P-256 signing key around 21 November. The government spoke on 2 December, the labs on 5 December.</p>
       <p><strong>Inference (medium):</strong> the discovery was in hand by October at the latest, about two months before anyone said a word.</p>
     </section>
@@ -482,11 +493,11 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         </div>
         <div class="card">
           <div class="top"><span class="claim">It is a classical algorithmic advance, not a quantum result</span><span class="cf hi">High</span></div>
-          <p>Mozilla, writing without the briefing, calls it classical. The labs say the weaknesses "are in the underlying mathematics and have always existed", which describes a latent technique and no new hardware. They also rule out the lattice work.</p>
+          <p>Mozilla, writing without the briefing, calls it classical, and Cloudflare says the weaknesses "can be exploited without a quantum computer". The labs say the weaknesses "are in the underlying mathematics and have always existed", which describes a latent technique and no new hardware. They also rule out the lattice work.</p>
         </div>
         <div class="card">
           <div class="top"><span class="claim">It weakens the curves, it does not break them yet</span><span class="cf med">Medium-high</span></div>
-          <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive. Buterin's third-hand whisper-network figure (<a href="#named">above</a>) describes exactly this.</p>
+          <p>"Not an immediate threat", NIST standards untouched, RSA 3072 still offered, and the fixes are 15-week deadlines, not emergency revocation. It likely cuts the security margin of 256-bit curves enough to force migration, not enough to mass-decrypt today. The attack scales with curve size, which is why P-384 and P-521 survive. Buterin's third-hand whisper-network figure (<a href="#named">above</a>) describes exactly this, and so does the New York Times's unconfirmed report that Anthropic put the attack at "hundreds of millions to billions" of dollars.</p>
         </div>
         <div class="card">
           <div class="top"><span class="claim">The real reason for the secrecy is that it is rediscoverable</span><span class="cf hi">High</span></div>
@@ -517,7 +528,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         </div>
         <div class="card">
           <div class="top"><span class="claim">Bitcoin: exposure depends on whether your public key is visible</span></div>
-          <p>Standard addresses publish only a hash of the key, and a curve break does not touch the hash. Three kinds of coin show the key itself: early pay-to-public-key outputs, any address already spent from, and Taproot outputs. A Bitcoin developer analysis (Delving Bitcoin, 6 December) puts those at about 7.16 million BTC, 35.6% of the set.</p>
+          <p>Standard addresses publish only a hash of the key, and a curve break does not touch the hash. Three kinds of coin show the key itself: early pay-to-public-key outputs, any address already spent from, and Taproot outputs. A Bitcoin developer analysis (Delving Bitcoin, 6 December) put those at about 7.16 million BTC, 35.6% of the set. Exchanges sweeping cold storage to fresh addresses cut that to about 6.84 million, roughly 33% of supply, by 11 December (Glassnode).</p>
         </div>
         <div class="card">
           <div class="top"><span class="claim">Bitcoin: moving to safety reveals the key</span></div>
@@ -529,7 +540,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
     <section id="dark">
       <h2>What stays dark</h2>
       <ul class="dark">
-        <li><b>The magnitude.</b> How many bits of security are lost, or how large the required computation is. This one number turns "accelerate, don't panic" into either "relax" or "emergency", and it is the number they withhold.</li>
+        <li><b>The magnitude.</b> How many bits of security are lost, or how large the required computation is. This one number turns "accelerate, don't panic" into either "relax" or "emergency", and it is the number they withhold. The only figure so far is the New York Times's "hundreds of millions to billions" of dollars, from unnamed sources.</li>
         <li><b>Whether it reaches secp256k1.</b> Nobody with knowledge of the discovery has said either way.</li>
         <li><b>Whether X25519 and Ed25519 are hit as hard as P-256</b>, or named only by family resemblance.</li>
         <li><b>Prince's "worse than RSA-2048" and the "siloed" briefing.</b> It does not fit the rest. No conclusion should rest on it.</li>
