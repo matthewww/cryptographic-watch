@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-11T17:06";
+window.TODAY = "2026-12-11T21:02";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2914,6 +2914,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-10",
+  "label": "Thu 10 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proof-of-authority",
+  "title": "Bittensor puts post-quantum signatures on its consensus authorities",
+  "text": "The Opentensor Foundation announces on X that Bittensor's V500 mainnet upgrade has activated, enabling ML-DSA-44/65/87 and SLH-DSA-SHAKE-128s for the keys that produce and finalize blocks on its proof-of-authority Subtensor chain (Aura block production, GRANDPA finality). Found in coverage on 11 December.\n\nNode operators must install subtensor v501 before 17 December 22:00 UTC or risk failing to process blocks signed with the new keys; TAO holders need take no action, and quantum-resistant wallet signatures (ML-DSA-65, Falcon) available since earlier this month remain optional per holder. Because the chain is proof-of-authority, the switch covers a small validator set — but it is a dated, live mainnet migration, and the foundation calls it one of the first full post-quantum moves by a chain.",
+  "src": {
+   "url": "https://blockonomi.com/bittensor-tao-sets-december-17-for-quantum-resistant-blockchain-upgrade/",
+   "name": "Blockonomi (citing the Opentensor Foundation)"
+  }
+ },
+ {
   "iso": "2026-12-11",
   "label": "Thu 11 Dec",
   "cat": "bitcoin",
@@ -3030,6 +3047,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://blog.cloudflare.com/pq-your-domain/",
    "name": "Cloudflare blog"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet only",
+  "title": "Aptos activates SLH-DSA account signatures on testnet",
+  "text": "Aptos activates post-quantum account signatures on its testnet — SLH-DSA-SHA2-128s (FIPS 205), NIST's hash-based standard — letting users switch signing keys without moving funds or changing addresses. It follows the merge of cross-SDK SLH-DSA vectors into aptos-crypto on 8 December and AIP-137's acceptance of the scheme on 29 November. Press of 10–11 December; the activation date itself is not stated and the item was found in coverage on 11 December.\n\nMainnet adoption still requires a governance decision, so this is a rehearsal rather than a migration — the same stage Sui and Zcash passed through this week.",
+  "src": {
+   "url": "https://cryptobriefing.com/aptos-activates-quantum-resistant-signatures-on-testnet/",
+   "name": "Crypto Briefing (crediting The Defiant)"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "press reports only",
+  "title": "US export controls reach quantum technologies",
+  "text": "The Commerce Department adds four quantum and semiconductor classifications to the Commerce Control List with worldwide licensing requirements, effective 15 December 2026 — large-scale helium refrigeration for quantum computers and cryogenic electronic-design-automation software are among the technologies named. Press of 11 December; the rule itself is unlocated from this check.\n\nThe cited threat assessment frames the technologies as capable of giving a country a significant advantage in processing national security information and in \"breaking encryption methodologies\" — export control joining procurement deadlines and agency guidance as an instrument of the quantum transition.",
+  "src": {
+   "url": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
+   "name": "Crypto Briefing (Commerce rule unlocated)"
+  }
+ },
+ {
+  "iso": "2026-12-17T22:00",
+  "label": "17 Dec 2026",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Bittensor's consensus-key rotation completes",
+  "text": "Deadline for every Bittensor node operator to be running subtensor v501, by which the proof-of-authority authorities' block-production and finality keys should have moved to post-quantum schemes. Older nodes may fail to process blocks signed with the new keys.",
+  "src": {
+   "url": "https://blockonomi.com/bittensor-tao-sets-december-17-for-quantum-resistant-blockchain-upgrade/",
+   "name": "Blockonomi (citing the Opentensor Foundation)"
   }
  },
  {
