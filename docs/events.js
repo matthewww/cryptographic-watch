@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-11T21:02";
+window.TODAY = "2026-12-12T07:18";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3052,6 +3052,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-11",
   "label": "Fri 11 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "pledge, roadmap pending",
+  "title": "MetaMask and Consensys pledge post-quantum, post-AI security",
+  "text": "MetaMask CEO Joe Lubin publishes \"Building a financial system for the post-quantum era\": a PQAI security roadmap is promised in the coming months, with wallet upgrades reaching users without changing how they use the wallet, across Ethereum, Solana and Monad.\n\nHe relays Consensys's own PQAI plan for \"Lineth\" — BLS12-381 first, then hash-based proofs removing elliptic curves entirely, with a path off BN254 via gnark — and notes MetaMask joined the 83-firm Blockchain Association pledge. The largest self-custody wallet commits in principle; no scheme change is deployed. Found by this watch on 12 December.",
+  "src": {
+   "url": "https://metamask.com/news/building-a-financial-system-for-the-post-quantum-era",
+   "name": "MetaMask blog"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
   "cat": "repos",
   "key": false,
   "sentiment": "defence",
@@ -3081,6 +3098,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
    "name": "Crypto Briefing (Commerce rule unlocated)"
+  }
+ },
+ {
+  "iso": "2026-12-12T02:47",
+  "label": "Sat 12 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet only; primary unlocated",
+  "title": "OKX's X Layer verifies post-quantum signatures on testnet",
+  "text": "OKX's Ethereum layer 2 enables native verification of ML-DSA-65 and SLH-DSA signatures on testnet, implemented as precompiled contracts, and releases a post-quantum SDK plus a test page for signing and verifying transfers. Press credits a Spark Finance post on X; no announcement from X Layer or OKX itself has been located.\n\nMainnet is untouched: future phases cover post-quantum account upgrades, OKX Wallet post-quantum key support and dApp integration. Verification is live, but the defence is theoretical until keys actually migrate. Timestamp is first press coverage (tokenpost 02:47 UTC; Crypto Briefing 05:46 UTC).",
+  "src": {
+   "url": "https://cryptobriefing.com/x-layer-post-quantum-signature-testnet/",
+   "name": "Crypto Briefing (also tokenpost; Spark Finance credited)"
+  }
+ },
+ {
+  "iso": "2026-12-12T04:20",
+  "label": "Sat 12 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal",
+  "title": "roasbeef designs post-quantum Lightning channels",
+  "text": "Two days after his post-quantum onion-routing proposal, Lightning Labs co-founder roasbeef posts a design space for post-quantum channels with a companion repo carrying specs, a TLA+ model, Lean verification and a Go state machine.\n\nEvery output gets an ECC leaf (P-521/secp256k1 MuSig2) plus a hybrid MuSig2+SHRINCS leaf on top of the P2MR output types the Bitcoin design debate is converging on; stateful SHRINCS signatures run about 800 bytes, with a far heavier stateless fallback. A design exploration, not a spec change, with six open questions.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575",
+   "name": "Delving Bitcoin"
   }
  },
  {
