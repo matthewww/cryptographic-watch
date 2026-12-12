@@ -2778,6 +2778,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-09T20:49",
+  "label": "Wed 9 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Apple sets its P-256 CA cutoffs",
+  "text": "Apple Root Program Policy 2.1 adds a section on ECDSA P-256 keys in CA certificates. CAs may no longer sign subordinate CA certificates with a P-256 key, must stop signing subscriber certificates or precertificates with a P-256 key from 15 January 2027, and on 15 March 2027 Apple blocks every CA certificate in its program that has a P-256 key, for every trust purpose. Apple gives no reason.",
+  "src": {
+   "url": "https://github.com/apple/apple-root-program/commit/cd39a39340",
+   "name": "Apple Root Program on GitHub"
+  }
+ },
+ {
   "iso": "2026-12-10T02:36",
   "label": "Thu 10 Dec",
   "cat": "bitcoin",
@@ -3043,7 +3060,7 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Since 30 November 2026",
   "flag": null,
   "title": "Cloudflare dates the P-256 CA cutoffs and reissues 100M certificates",
-  "text": "Sharon Goldberg and Alex Krivit publish \"Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography\". It says the AI-found weaknesses \"can be exploited without a quantum computer\" but does not say which cryptography they affect. P-256 enters through the vendor rules it relays: Windows distrusts P-256 roots on 23 February 2027; Chrome, Edge and, per a change in Apple's root-program repository, Apple reject P-256 CA chains on 15 March 2027.\n\nCloudflare reissues 100M+ managed certificates onto P-384 chains by 15 January 2027, leaf keys included, gives customers with uploaded P-256 chains until 23 February, and ships a require-post-quantum-encryption TLS setting for all accounts before end of December. It calls P-384 \"an interim step\" and says P-384 is not post-quantum. It publishes no attack mathematics.",
+  "text": "Sharon Goldberg and Alex Krivit publish \"Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography\". It says the AI-found weaknesses \"can be exploited without a quantum computer\" but does not say which cryptography they affect. P-256 enters through the vendor rules it relays: Windows distrusts P-256 roots on 23 February 2027; Chrome, Edge and Apple reject P-256 CA chains on 15 March 2027.\n\nCloudflare reissues 100M+ managed certificates onto P-384 chains by 15 January 2027, leaf keys included, gives customers with uploaded P-256 chains until 23 February, and ships a require-post-quantum-encryption TLS setting for all accounts before end of December. It calls P-384 \"an interim step\" and says P-384 is not post-quantum. It publishes no attack mathematics.",
   "src": {
    "url": "https://blog.cloudflare.com/pq-your-domain/",
    "name": "Cloudflare blog"
@@ -3180,6 +3197,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": null
  },
  {
+  "iso": "2027-01-15",
+  "label": "15 Jan 2027",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Apple bars P-256 keys from signing certificates",
+  "text": "From this date CAs in Apple's root program must not use an ECDSA P-256 key to sign a subscriber certificate or precertificate. Cloudflare finishes moving its managed certificates onto P-384 chains by the same date.",
+  "src": {
+   "url": "https://github.com/apple/apple-root-program/blob/main/policy.md",
+   "name": "Apple Root Program policy"
+  }
+ },
+ {
   "iso": "2027-01-19",
   "label": "19 Jan 2027",
   "cat": "bitcoin",
@@ -3238,7 +3272,7 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Coming up",
   "flag": null,
   "title": "Windows removes trust in P-256 root certificates",
-  "text": "Microsoft's Trusted Root Program, in a 4 December announcement, removes trust in ECDSA P-256 root certificates in Windows on this date, three weeks before Edge, Chrome and, per Cloudflare, Apple act on 15 March. Microsoft gives no reason beyond strengthening its certificate ecosystem. Sites whose chains pass through a P-256 root need replacements first.",
+  "text": "Microsoft's Trusted Root Program, in a 4 December announcement, removes trust in ECDSA P-256 root certificates in Windows on this date, three weeks before Edge, Chrome and Apple act on 15 March. Microsoft gives no reason beyond strengthening its certificate ecosystem. Sites whose chains pass through a P-256 root need replacements first.",
   "src": {
    "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md",
    "name": "Microsoft Trusted Root Program"
@@ -3255,10 +3289,10 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Coming up",
   "flag": null,
   "title": "Chrome, Edge and Apple distrust P-256 CA keys",
-  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date, or visitors see a full-page warning. Apple joins Chrome and Edge per Cloudflare's 11 December write-up; Windows moves earlier, on 23 February.",
+  "text": "Sites whose certificate chains through a P-256 CA key need a replacement before this date, or visitors see a full-page warning. Apple blocks every CA certificate in its root program that has a P-256 key, for every trust purpose, under its policy 2.1; Windows moves earlier, on 23 February.",
   "src": {
-   "url": "https://blog.cloudflare.com/pq-your-domain/",
-   "name": "Cloudflare blog"
+   "url": "https://github.com/apple/apple-root-program/blob/main/policy.md",
+   "name": "Apple Root Program policy"
   }
  },
  {

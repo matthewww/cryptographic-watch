@@ -1,6 +1,6 @@
 # Post-quantum and AI-era cryptography: audit guidance
 
-Updated: 11 December 2026
+Updated: 12 December 2026
 
 A distilled, machine-readable summary for auditing code and configuration. It follows the public record tracked at https://matthewww.github.io/cryptographic-watch/ (timeline, [analysis and algorithm map](https://matthewww.github.io/cryptographic-watch/analysis.html)). It is a reading of public statements and library commits, not security advice and not a confirmed vulnerability report.
 
@@ -37,9 +37,9 @@ What would change this guidance: credible word that RSA is the real target, a pu
 
 ## Deadlines
 
-- **15 January 2027**: Cloudflare finishes moving every certificate it manages for customers onto P-384 chains, leaf keys included. Customers who upload their own certificates must replace P-256 chains by 23 February 2027.
+- **15 January 2027**: Apple bars CAs in its root program from signing subscriber certificates or precertificates with a P-256 key (Apple Root Program Policy 2.1). Cloudflare finishes moving every certificate it manages for customers onto P-384 chains, leaf keys included. Customers who upload their own certificates must replace P-256 chains by 23 February 2027.
 - **23 February 2027**: Windows removes trust in ECDSA P-256 root certificates (Microsoft Trusted Root Program, announced 4 December 2026). This is the earliest P-256 cutoff: it reaches every Windows application that relies on the system trust store, not only browsers.
-- **15 March 2027**: Chrome, Edge and, per Cloudflare, Apple stop trusting CA keys on P-256. Replacements: P-384 or RSA-3072. Affects any certificate chain with a P-256 root or intermediate, including private PKI that Chrome must trust.
+- **15 March 2027**: Chrome, Edge and Apple stop trusting CA keys on P-256 (Apple blocks every P-256 CA certificate for every trust purpose). Replacements: P-384 or RSA-3072. Affects any certificate chain with a P-256 root or intermediate, including private PKI that Chrome must trust.
 - **1 January 2027**: NSA CNSA 2.0 post-quantum requirements start applying to new national security system purchases.
 - **2 December 2026**: NSA, CISA and ONCD told national security system operators to speed up post-quantum migration and flagged every elliptic curve except P-384 and P-521.
 
@@ -98,6 +98,8 @@ Patterns are case-insensitive starting points. Confirm each hit by reading the c
 - **Info:** secp256k1 or BLS12-381 use (record it, no change yet); post-quantum readiness of dependencies.
 
 ## Change log
+
+- 12 December 2026: Apple's P-256 dates now cite its own root-program policy, including the 15 January 2027 signing cutoff.
 
 - 11 December 2026: Windows P-256 root distrust on 23 February 2027 becomes the earliest deadline; Cloudflare dates and its "without a quantum computer" statement; OpenSSH, rustls and BoringSSL default changes.
 
