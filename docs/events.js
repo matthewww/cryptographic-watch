@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-12T07:18";
+window.TODAY = "2026-12-12T19:49";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3000,6 +3000,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  },
  {
   "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Chainalysis counts $30bn leaving quantum-vulnerable addresses in a week",
+  "text": "Chainalysis publishes the first full-week primary quantification of the migration triggered by the 2 December NSA advisory: over $30 billion in bitcoin moved out of addresses with exposed public keys via more than 610,000 transactions, taking the vulnerable share of supply from 35.9% to 33%.\n\nNearly $1bn of long-dormant \"lost\" coins resurfaced — 1% of the roughly 2 million BTC of vulnerable lost supply, including a 50-BTC block reward from May 2009 moved after 17 years. Exchanges and financial institutions rotated client funds; non-custodial wallets moved 7.6x their usual volume. Only 3% of the traced lost-coin bitcoin went straight to exchanges.",
+  "src": {
+   "url": "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/",
+   "name": "Chainalysis blog"
+  }
+ },
+ {
+  "iso": "2026-12-11",
   "label": "Thu 11 Dec",
   "cat": "repos",
   "key": false,
@@ -3115,6 +3132,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
    "name": "Crypto Briefing (Commerce rule unlocated)"
+  }
+ },
+ {
+  "iso": "2026-12-11T20:32",
+  "label": "Fri 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "preview PPA",
+  "title": "Ubuntu 24.04 LTS gets a post-quantum preview PPA",
+  "text": "Canonical's Ubuntu Crypto Squad opens ppa:canonical-foundations/noble-pq, an early testing PPA that brings post-quantum cryptography to Ubuntu 24.04 LTS — the OpenSSL 3.5 upgrade carries ML-KEM, ML-DSA and SLH-DSA, and TLS 1.3 prefers the hybrid X25519MLKEM768 group with no configuration.\n\nThe squad cites the NSA advisory and harvest-now-decrypt-later directly. Next over roughly six months: OpenSSH 10, GnuTLS with leancrypto, a Jammy PPA, then noble-backports and the main archive via a stable release update. Explicitly not production-ready yet. Found by this watch on 12 December.",
+  "src": {
+   "url": "https://discourse.ubuntu.com/t/early-preview-post-quantum-cryptography-ppa-for-ubuntu-24-04-lts-noble/93084",
+   "name": "Ubuntu Discourse (Canonical Foundations Team)"
   }
  },
  {
