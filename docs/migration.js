@@ -13,6 +13,7 @@ window.MIGRATION = {
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "13 December 2026", t: "BIT Global Trust executes its WBTC reserve plan: about 3,132 BTC moved in two on-chain transfers to fresh reserve addresses — the first published amount for the trust's move.", u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk", n: "The Defiant" },
     { d: "13 December 2026", t: "The tracker opens, carrying the published counts so far: the share series, Chainalysis's first full week, and the four named custodian moves." },
     { d: "11 December 2026", t: "Chainalysis publishes the story's first full-week count: more than $30bn left vulnerable addresses in 610,000+ transactions, taking the vulnerable share from 35.9% to 33%, and nearly $1bn of long-dormant coins resurfaced.", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog" },
     { d: "10 December 2026", t: "Upbit's sweep lands: Glassnode puts the exposed share of supply at about 33%, down from about 36% on 2 December, after the Binance, Coinbase and Upbit moves.", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing" }
@@ -74,12 +75,12 @@ window.MIGRATION = {
       n: "Crypto Briefing"
     },
     {
-      iso: "2026-12-11",
+      iso: "2026-12-12",
       who: "BIT Global Trust",
-      amount: null,
-      t: "says it will move the bitcoin reserves behind Wrapped Bitcoin into fresh addresses over potential quantum risk; the trust's own statement is unlocated.",
-      u: "https://cryptobriefing.com/?s=BIT+Global",
-      n: "Crypto Briefing (also The Crypto Times)"
+      amount: "about 3,132 BTC",
+      t: "moves in two on-chain transfers to fresh addresses listed as reserves, executing the 11 December plan to cut quantum risk; the project says backing remains 1:1, and the trust's own statement is still unlocated.",
+      u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk",
+      n: "The Defiant (also PrimeXBT)"
     }
   ]
 };

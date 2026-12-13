@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-12T19:49";
+window.TODAY = "2026-12-13T13:56";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2149,6 +2149,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-06T13:15",
+  "label": "Sun 6 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "Earliest PQ BIP draft surfaces: ML-DSA-65 transaction authorization",
+  "text": "zhiran233 opens bitcoin/bips PR #2398, \"BIP draft: P2MR ML-DSA-65 Transaction Authorization\" — a fixed witness format that authorises spends of a P2MR leaf with pure FIPS 204 ML-DSA-65 signatures over a canonical transaction message, with a block-wide limit on signed-message bytes. It depends on BIP 360's prior activation and ships a reference implementation and test vectors in a separate repository.\n\nOpened 6 December at 13:15 UTC — before the SHRINCS draft that was called the first — it went unnoticed by earlier checks and surfaces in this watch on 13 December, making it the sixth post-quantum BIP draft now in the process.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2398",
+   "name": "bitcoin/bips PR #2398"
+  }
+ },
+ {
   "iso": "2026-12-06T14:12",
   "label": "Sun 6 Dec",
   "cat": "policy",
@@ -2367,6 +2384,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://unchainedcrypto.com/anthropic-and-openais-encryption-finding-involves-elliptic-curves-new-york-times-reports/",
    "name": "Unchained (summarising the NYT of 7 December)"
+  }
+ },
+ {
+  "iso": "2026-12-07",
+  "label": "Mon 7 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "single source",
+  "title": "NATO's chief: AI could break encryption 'even sooner' than quantum",
+  "text": "Speaking to reporters in Brussels, NATO Secretary General Mark Rutte says the alliance takes the AI-encryption threat \"extremely seriously\" and that it is \"an extra impetus to make sure we stay ahead\": people assumed breaking encryption required whole quantum systems to come online, \"and they are basically saying there is this risk now that things might happen even sooner\".\n\nThe remarks reach this watch through the Financial Times' reporting, surfaced again by Fortune on 13 December; no NATO publication of its own has been located. The alliance had just run Cyber Coalition 2026, its largest cyber exercise, from Tallinn.",
+  "src": {
+   "url": "https://fortune.com/2026/12/13/nato-rutte-ai-encryption-quantum-threat/",
+   "name": "Fortune (reporting the Financial Times)"
   }
  },
  {
@@ -2948,6 +2982,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-10",
+  "label": "Thu 10 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Google details Android's deployed post-quantum security",
+  "text": "Google's Android security blog publishes \"Post-quantum security on Android: from hardware to applications\": Android 17 (March 2026) already runs the first phase of a quantum-resistant chain of trust — ML-DSA in verified boot, hardware-backed ML-DSA Keystore keys and a hybrid signing scheme in Google Play App Signing — and Pixel 11's Titan M3 security chip is described as among the first mobile chipsets with post-quantum secure boot \"starting in ROM\".\n\nThe post directs developers to adopt hybrid X25519MLKEM768 key exchange on backends and migrate off ECDSA P-256 ahead of Chrome's 15 March 2027 distrust date, and previews Merkle Tree Certificates, ML-KEM in Keystore and post-quantum attestation chains. Found in coverage on 13 December.",
+  "src": {
+   "url": "https://blog.google/security/post-quantum-security-on-android/",
+   "name": "Google blog (Android security)"
+  }
+ },
+ {
   "iso": "2026-12-11",
   "label": "Thu 11 Dec",
   "cat": "bitcoin",
@@ -3152,6 +3203,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-12",
+  "label": "Sat 12 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "WBTC's reserve bitcoin starts moving",
+  "text": "BIT Global Trust begins executing the plan announced on 11 December: about 3,132 BTC of the reserves backing Wrapped Bitcoin move in two on-chain transfers into fresh addresses listed as reserves, to cut quantum risk, with the project saying backing remains 1:1.\n\nThe amount comes from press reporting of the on-chain transfers (The Defiant, then PrimeXBT); the trust's own statement is still unlocated. WBTC is one of the largest wrapped-bitcoin tokens, so the move takes a major DeFi bitcoin pool off exposed public keys.",
+  "src": {
+   "url": "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk",
+   "name": "The Defiant (also PrimeXBT)"
+  }
+ },
+ {
   "iso": "2026-12-12T02:47",
   "label": "Sat 12 Dec",
   "cat": "repos",
@@ -3183,6 +3251,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575",
    "name": "Delving Bitcoin"
+  }
+ },
+ {
+  "iso": "2026-12-12T19:54",
+  "label": "Sat 12 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "Fifth post-quantum BIP draft: the Finney-512 curve",
+  "text": "shocknet-justin opens bitcoin/bips PR #2416, \"Add draft BIP: The Big Beautiful Curve (Finney-512 Schnorr, SegWit v3)\" — a 512-bit secp256k1-family curve with BIP 340-style Schnorr signatures on a new SegWit v3 script-hash-only output type, motivated by the risk that classical discrete-log attacks could weaken 256-bit elliptic curves. It reuses BIP 341/342 rules with a minimal diff, keeping MuSig2, threshold and adaptor signatures rather than adopting pure post-quantum schemes.\n\nExplicitly a consensus-spec review request, not an activation proposal: the curve is an unfinalized candidate that needs external cryptographic review. It formalises the SegWit v3 draft posted on Delving Bitcoin on 11 December, and landed five minutes after the last check ran.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2416",
+   "name": "bitcoin/bips PR #2416"
   }
  },
  {
