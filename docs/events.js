@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-13T13:56";
+window.TODAY = "2026-12-13T19:15";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1435,6 +1435,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://eprint.iacr.org/2026/3145",
    "name": "IACR ePrint 2026/3145"
+  }
+ },
+ {
+  "iso": "2026-12-01",
+  "label": "Tue 1 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "FDIC asks whether examiners can assess post-quantum migration risk",
+  "text": "The FDIC publishes a request for information on its information-technology examination program in the Federal Register, with a section D headed \"Post-Quantum Computing\": question 15 asks whether examination procedures let examiners assess a financial institution's risk-management approach for post-quantum computing. Comments close 15 January 2027.\n\nThe first time a US banking regulator puts post-quantum migration risk inside its exam framework — a question, not a requirement, but the same week FSOC's annual report reportedly urges post-quantum investment. Found in coverage on 13 December.",
+  "src": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-01/html/2026-24372.htm",
+   "name": "Federal Register (FDIC RFI, RIN 3064-ZA56)"
   }
  },
  {
@@ -3200,6 +3217,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://discourse.ubuntu.com/t/early-preview-post-quantum-cryptography-ppa-for-ubuntu-24-04-lts-noble/93084",
    "name": "Ubuntu Discourse (Canonical Foundations Team)"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "demo, not mainnet",
+  "title": "BNB Chain demos a post-quantum wallet transfer, open-sourced",
+  "text": "BNB Chain's blog publishes a working demo of a post-quantum smart-contract wallet transferring BNB on BSC, open-sourced at bnb-chain/erc4337-pqc-wallet-demo: an ERC-4337 account signs with ML-DSA-44 (FIPS 204, ~2.4 KB) or SLH-DSA-SHA2-128s (FIPS 205, ~7.9 KB), verified natively by BSC precompiles at 0x71 and 0x72, with no hard fork or address change. A 0.001 BNB transfer moved in the demo.\n\nThe repo was created on 10 December; the blog followed on 11 December. It follows BEP-713, the 3 December four-phase migration roadmap, whose testnet is targeted within 4–8 weeks. The post's own caveat: any ECDSA admin key or upgrade path on the account remains a back door, so ERC-4337 alone is not quantum-safe. Found in coverage on 13 December.",
+  "src": {
+   "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+   "name": "BNB Chain blog"
   }
  },
  {
