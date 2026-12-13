@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>Out of the exposed addresses</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+/* Migration tracker. Look and rules: DESIGN.md at the repo root. */
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #151515; --raised: #202020; --ink: #efefef; --ink-body: #cfcfcf; --ink-2: #9c9c9c;
+  --rule: #2a2a2a; --ring: rgba(255,255,255,.10);
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --measure: 70ch;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; scrollbar-color: #3a3a3a var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+::selection { background: rgba(239,239,239,.85); color: #0b0b0b; }
+a { color: inherit; text-decoration-color: rgba(239,239,239,.4); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 14px; }
+strong { font-weight: 650; }
+.page { padding: calc(env(safe-area-inset-top) + 12px) 18px 80px; }
+
+/* Masthead */
+.back { display: inline-block; padding: 11px 0; font-size: 14px; color: var(--ink-2); text-decoration: none; margin-bottom: 8px; }
+.back:hover { color: var(--ink); }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 8px; }
+.dek { color: var(--ink-2); margin: 0 0 14px; max-width: var(--measure); }
+.updates summary { cursor: pointer; padding: 10px 0; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.updates summary:hover { color: var(--ink); }
+.log { margin: 0 0 4px; padding-left: 18px; font-size: 14px; color: #bdbdbd; max-width: var(--measure); }
+.log li { margin: 3px 0; }
+.older { margin-top: 4px; }
+.older summary { font-size: 13px; }
+.older .log { margin-top: 6px; }
+
+/* Contents: a plain list on phones, a sticky rail from 1000px */
+.toc { margin: 18px 0 8px; border-top: 1px solid var(--rule); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { border-bottom: 1px solid var(--rule); }
+.toc a { display: block; padding: 12px 0 12px 12px; margin-left: -12px; border-left: 2px solid transparent;
+  font-size: 14px; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+
+/* Body */
+.note { margin: 24px 0 8px; padding: 12px 14px; border: 1px solid var(--ring); border-radius: 3px;
+  font-size: 15px; color: var(--ink-body); max-width: var(--measure); }
+.note b { color: var(--ink); font-weight: 650; }
+section { margin-top: 48px; }
+h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; font-weight: 650; color: var(--ink);
+  margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+section > p, .follow { color: var(--ink-body); max-width: var(--measure); }
+.follow { margin-top: 16px; }
+
+/* The share chart, drawn by script from migration.js. Flat rules, no colour: the line carries no verdict. */
+.chart { margin: 22px 0 8px; }
+.chart svg { display: block; max-width: 100%; }
+.chart .gl { stroke: var(--rule); stroke-width: 1; }
+.chart .ax { stroke: #3a3a3a; stroke-width: 1; }
+.chart .adv { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 3; opacity: .55; }
+.chart .advt { font-size: 11px; fill: var(--ink-2); }
+.chart .ln { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: .6; stroke-linejoin: round; }
+.chart .dot { fill: var(--ink); }
+.chart .num, .chart .pv { font-size: 11px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart .pv { fill: var(--ink-body); }
+.cap { font-size: 13px; color: var(--ink-2); max-width: var(--measure); }
+
+/* Evidence rows: source first, as a ledger */
+.signals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.signals li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--rule);
+  font-size: 15px; color: var(--ink-body); }
+.signals li > span:first-child { max-width: var(--measure); }
+.signals .who { order: -1; font-size: 13px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.signals b { color: var(--ink); font-weight: 650; }
+@media (min-width: 700px) {
+  .signals li { grid-template-columns: 9.5rem 1fr; gap: 16px; align-items: baseline; }
+  .signals .who { padding-top: 1px; }
+}
+
+/* Unknowns */
+.dark { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: var(--measure); }
+.dark li { color: var(--ink-body); }
+.dark b { color: var(--ink); font-weight: 650; }
+
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: var(--measure); }
+
+@media (min-width: 1000px) {
+  .page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 780px);
+    column-gap: 64px; padding-top: 28px; }
+  .mast, .body, footer { grid-column: 2; }
+  .mast { grid-row: 1; } .body { grid-row: 2; } footer { grid-row: 3; }
+  .toc { grid-column: 1; grid-row: 1 / span 3; align-self: start; position: sticky; top: 20px; margin: 52px 0 0; }
+  .toc a { font-size: 13.5px; padding: 8px 0 8px 12px; }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--ink); }
+  h1 { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <a class="back" href="index.html">&larr; Timeline</a>
+    <h1>Out of the exposed addresses</h1>
+    <p class="dek">Bitcoin leaving the addresses whose public keys sit exposed on-chain: how fast, in the counts analysts actually publish.</p>
+    <details class="updates" open>
+      <summary class="updated" id="updated">Counts to</summary>
+      <ul class="log" id="log"></ul>
+      <details class="older" id="older" hidden>
+        <summary>Earlier updates</summary>
+        <ul class="log" id="olderlog"></ul>
+      </details>
+    </details>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#share">The vulnerable share</a></li>
+      <li><a href="#weeks">A week, counted</a></li>
+      <li><a href="#sweeps">The named sweeps</a></li>
+      <li><a href="#dark">What the counts cannot say</a></li>
+    </ol>
+  </nav>
+
+  <main class="body">
+    <div class="note"><b>Published counts, not live chain data.</b> Every figure here is a number a named source counted and published: Glassnode, Chainalysis, an analyst's trace or an exchange's own statement. No dot on the chart is interpolated; the line between the dots is drawn by this page.</div>
+
+    <section id="share">
+      <h2>The vulnerable share</h2>
+      <p>The share of all bitcoin sitting behind exposed public keys, the addresses a first strike would reach first. After the sweeps, about 6.84 million BTC, a third of supply, still sits there.</p>
+      <div class="chart" id="chart"></div>
+      <p class="cap" id="chartcap"></p>
+      <p class="follow">Between 2 and 11 December, 593,000&ndash;604,000 BTC left these addresses (Glassnode): Binance first, then Coinbase, then Upbit.</p>
+    </section>
+
+    <section id="weeks">
+      <h2>A week, counted</h2>
+      <p>Chainalysis opened the story's weekly quantification on 11 December; each full-week count lands here when it publishes.</p>
+      <ul class="signals" id="weekslist"></ul>
+    </section>
+
+    <section id="sweeps">
+      <h2>The named sweeps</h2>
+      <p>The named custodian moves, dated by when the coin moved or the plan was stated. Amounts are the best public estimate, often an analyst's trace rather than the exchange's own count.</p>
+      <ul class="signals" id="sweepslist"></ul>
+    </section>
+
+    <section id="dark">
+      <h2>What the counts cannot say</h2>
+      <ul class="dark">
+        <li><b>No daily series.</b> The share is quantified only when an analyst publishes. Between the dots nobody is counting in public, and the line between them is drawn by this page, not by data.</li>
+        <li><b>The sweeps buy time, not safety.</b> SegWit addresses hide the public key only until first spend: every withdrawal re-exposes it. Fresh addresses delay a key's exposure; they do not remove it.</li>
+        <li><b>What the series leaves out.</b> At least 129,973 BTC is exposed through Bitcoin Cash spends of shared keys, outside these figures. The roughly 2 million BTC of vulnerable lost supply shows up only when it moves.</li>
+        <li><b>Who counts next.</b> The chart moves when Glassnode, Chainalysis or another named analyst publishes a count. Bank research commentary, such as Standard Chartered's on 12 December, stays out until it carries numbers.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    The numbers behind the <a href="index.html">timeline</a>'s Bitcoin cards, companions to the <a href="analysis.html">standing analysis</a>. The same scheduled watch keeps the data current.
+  </footer>
+</div>
+<script src="migration.js"></script>
+<script>
+// Render the log, the share chart and the two ledgers from window.MIGRATION. No colour in
+// the chart: the line carries no verdict, so it stays ink.
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const M = window.MIGRATION;
+const day = iso => new Date(iso + 'T00:00Z');
+const fmtDay = iso => day(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const link = (u, n) => u ? ` (<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>)` : '';
+
+// Masthead: the stamp and the update log, newest first, past entries folded.
+document.getElementById('updated').textContent = 'Counts to ' +
+  day(M.updated).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+{
+  const items = M.log.map(e => `<li><b>${esc(e.d)}.</b> ${esc(e.t)}${link(e.u, e.n)}</li>`);
+  document.getElementById('log').innerHTML = items.slice(0, 2).join('');
+  const rest = items.slice(2);
+  document.getElementById('older').hidden = !rest.length;
+  document.getElementById('olderlog').innerHTML = rest.join('');
+}
+
+// The chart: each dot is a published quantification, oldest to newest.
+function drawChart() {
+  const holder = document.getElementById('chart');
+  const W = holder.clientWidth;
+  if (!W) return;
+  const H = Math.max(210, Math.min(300, Math.round(W * .42)));
+  const m = { l: 46, r: 18, t: 24, b: 30 };
+  const pts = M.share.map(p => ({ ...p, t: +day(p.iso) }));
+  const x0 = +new Date('2026-11-30T00:00Z');
+  const x1 = Math.max(pts[pts.length - 1].t, +day(M.updated)) + 2 * 864e5;
+  const y0 = 32.4, y1 = 36.6;
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  let s = '';
+  for (const v of [33, 34, 35, 36])
+    s += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>` +
+      `<text class="num" x="${m.l - 8}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${v}%</text>`;
+  s += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  s += `<line class="adv" x1="${X(pts[0].t).toFixed(1)}" x2="${X(pts[0].t).toFixed(1)}" y1="${m.t}" y2="${H - m.b}"/>` +
+    `<text class="advt" x="${(X(pts[0].t) + 6).toFixed(1)}" y="${m.t + 9}">NSA advisory, 2 December</text>`;
+  s += `<path class="ln" d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)} ${Y(p.pct).toFixed(1)}`).join('')}"/>`;
+  pts.forEach((p, i) => {
+    // The first value sits left of its dot, clear of the advisory line; the rest sit below theirs.
+    s += i
+      ? `<text class="pv" x="${X(p.t).toFixed(1)}" y="${(Y(p.pct) + 17).toFixed(1)}" text-anchor="middle">${p.pct}%</text>`
+      : `<text class="pv" x="${(X(p.t) - 9).toFixed(1)}" y="${(Y(p.pct) + 4).toFixed(1)}" text-anchor="end">${p.pct}%</text>`;
+    s += `<circle class="dot" cx="${X(p.t).toFixed(1)}" cy="${Y(p.pct).toFixed(1)}" r="3.2"><title>${esc(p.who)}, ${fmtDay(p.iso)}: ${p.pct}%</title></circle>`;
+  });
+  const lbl = iso => day(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  s += `<text class="num" x="${X(pts[0].t).toFixed(1)}" y="${H - 10}" text-anchor="middle">${lbl(pts[0].iso)}</text>`;
+  s += `<text class="num" x="${X(pts[pts.length - 1].t).toFixed(1)}" y="${H - 10}" text-anchor="middle">${lbl(pts[pts.length - 1].iso)}</text>`;
+  const aria = 'Line chart of the vulnerable share of the bitcoin supply: ' +
+    pts.map(p => `${p.pct}% on ${fmtDay(p.iso)}`).join(', ') + '. A dashed line marks the 2 December NSA advisory.';
+  holder.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${s}</svg>`;
+}
+drawChart();
+addEventListener('resize', drawChart);
+
+// The caption names each dot's source, so nothing rests on a hover.
+document.getElementById('chartcap').innerHTML = 'Each dot is a published count: ' +
+  M.share.map(p => `${p.pct}% on ${fmtDay(p.iso)}${p.btc ? `, ${p.btc}m BTC` : ''} (${p.u ? `<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a>` : esc(p.n)})`).join(', ') + '.';
+
+// The weeks: one row per full-week report.
+document.getElementById('weekslist').innerHTML = M.weeks.map(w =>
+  `<li><span><b>Week to ${fmtDay(w.end)}.</b> ${esc(w.moved)} left vulnerable addresses in ${esc(w.txs)} transactions${w.share ? `, taking the vulnerable share from ${esc(w.share)}` : ''}. ${esc(w.t)}</span><span class="who">${w.u ? `<a href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.n)}</a>` : esc(w.n)}</span></li>`
+).join('');
+
+// The sweeps: one row per named custodian move.
+document.getElementById('sweepslist').innerHTML = M.sweeps.map(v =>
+  `<li><span><b>${esc(v.who)}</b>${v.amount ? ': ' + esc(v.amount) : ''} ${esc(v.t)}</span><span class="who">${v.u ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.n)}</a>` : esc(v.n)}</span></li>`
+).join('');
+
+// Fold the update log on phones, and mark the section being read in the contents list.
+if (!matchMedia('(min-width: 1000px)').matches) document.querySelector('.updates').open = false;
+const tocLinks = new Map([...document.querySelectorAll('.toc a')].map(a => [a.hash.slice(1), a]));
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  tocLinks.forEach(a => a.removeAttribute('aria-current'));
+  tocLinks.get(e.target.id)?.setAttribute('aria-current', 'location');
+}), { rootMargin: '-10% 0px -80% 0px' });
+document.querySelectorAll('main > section[id]').forEach(sec => io.observe(sec));
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 ---
 name: Intelligence assessment
 description: The look of the analysis subpages. A dark estimate document: answer first, a contents list, evidence as a ledger with its source, judgments with bracketed confidence.
-applies-to: docs/analysis.html (live; it includes the algorithm map). docs/algorithms.html is a redirect.
+applies-to: docs/analysis.html (live; it includes the algorithm map). docs/algorithms.html is a redirect. docs/migration.html (the migration tracker) follows the same look with its own components, below.
 not-for: docs/index.html, docs/desktop.html, docs/desktop-classic.html (the front pages keep their own look)
 colors:
   page: "#0b0b0b"
@@ -112,3 +112,13 @@ The map used to be its own page; `docs/algorithms.html` is now only a redirect t
 ## Known follow-ups
 
 - Jargon (CIRG, SNARK, BQP, Taproot, ACME) is never explained. That is a content decision for the owner, not a design fix.
+
+## The migration tracker (inside docs/migration.html)
+
+Tracks the bitcoin migration out of quantum-vulnerable addresses, in published counts only. Same skeleton as the analysis pages: masthead (back link, h1, dek, the update log folded from `docs/migration.js`), `nav.toc`, `main.body`, footer, and the same section-reading script.
+
+- Section ids in use: share, weeks, sweeps, dark.
+- Everything data-driven comes from `docs/migration.js` (`window.MIGRATION`): `log` renders the update log (newest first; past the first two entries it folds into `details.older`), `share` renders the chart and its caption, `weeks` and `sweeps` render the two `.signals` ledgers. The watch job writes the data file only; the page's prose is the owner's, as on the analysis pages.
+- The chart is drawn by script at the container's pixel width (redrawn on resize), so SVG text never scales: gridlines `var(--rule)`, baseline `#3a3a3a`, line and dots ink, all labels 11px in `--ink-2` except value labels (`--ink-body`). Value labels sit below their dot except the first, which sits left of its dot to clear the dashed NSA-advisory line. The line carries no verdict, so no colour: teal stays confidence-only and the chart takes no hue.
+- The `.cap` under the chart names every dot's source and links it; a dot's `title` repeats it. Each dot is a published quantification; between dots nobody is counting, and the page says so in `.note` and in "What the counts cannot say".
+- Do not add a second colour, a legend or an animation. If the chart ever needs a second series, redesign here first.

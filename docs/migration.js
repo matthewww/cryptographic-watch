@@ -1,0 +1,85 @@
+// The migration out of quantum-vulnerable bitcoin addresses, in published counts
+// only: every number here is something a named source counted and published,
+// never an interpolation. docs/migration.html renders this file.
+//
+// The watch job (see watch/prompt.md, "Migration tracker") adds a point when a
+// new quantification appears (Glassnode, Chainalysis, an exchange's own
+// statement) and logs the change. Keep the file valid JavaScript: a broken
+// file breaks the page. Read it back after writing.
+window.MIGRATION = {
+  // The date the newest share point covers, YYYY-MM-DD. The page's "Updated" stamp reads it.
+  updated: "2026-12-11",
+
+  // What changed on this page, newest first. d: a date label; t: one or two
+  // sentences; u and n: an optional link and the name it reads as.
+  log: [
+    { d: "13 December 2026", t: "The tracker opens, carrying the published counts so far: the share series, Chainalysis's first full week, and the four named custodian moves." },
+    { d: "11 December 2026", t: "Chainalysis publishes the story's first full-week count: more than $30bn left vulnerable addresses in 610,000+ transactions, taking the vulnerable share from 35.9% to 33%, and nearly $1bn of long-dormant coins resurfaced.", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog" },
+    { d: "10 December 2026", t: "Upbit's sweep lands: Glassnode puts the exposed share of supply at about 33%, down from about 36% on 2 December, after the Binance, Coinbase and Upbit moves.", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing" }
+  ],
+
+  // The vulnerable share of the bitcoin supply, one point per published
+  // quantification, oldest first. pct: per cent of all bitcoin behind exposed
+  // public keys; btc: the absolute count in millions, when the source gives
+  // one; who, u and n: the source; note: one clause of context.
+  share: [
+    { iso: "2026-12-02", pct: 36, btc: null, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "the baseline before the exchange sweeps; Glassnode counts 593,000\u2013604,000 BTC leaving these addresses between 2 and 11 December" },
+    { iso: "2026-12-04", pct: 35.9, btc: null, who: "Chainalysis", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog", note: "the start of the week Chainalysis counts" },
+    { iso: "2026-12-06", pct: 35.6, btc: 7.16, who: "Delving Bitcoin analysis", u: null, n: "a Delving Bitcoin analysis, 6 December", note: "about 7.16 million BTC, 35.6% of the UTXO set, behind exposed public keys" },
+    { iso: "2026-12-11", pct: 33, btc: 6.84, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "about 6.84 million BTC after the Upbit sweep; Chainalysis puts the same week at 35.9% to 33%" }
+  ],
+
+  // Full-week quantifications, oldest first, one row per report. end: the date
+  // the counted week ends, YYYY-MM-DD; moved, txs and share: the headline
+  // figures as the source states them; t: everything else the report adds.
+  weeks: [
+    {
+      end: "2026-12-11",
+      moved: "More than $30bn",
+      txs: "610,000+",
+      share: "35.9% to 33%",
+      t: "Nearly $1bn of long-dormant lost coins resurfaced, 1% of the roughly 2 million BTC of vulnerable lost supply, including a 50-BTC block reward from May 2009 moved after 17 years. Non-custodial wallets moved 7.6x their usual volume and service wallets 4.4x; exchanges and financial institutions rotated client funds. Only 3% of the traced lost-coin bitcoin went straight to exchanges.",
+      u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/",
+      n: "Chainalysis blog"
+    }
+  ],
+
+  // Named custodian moves, oldest first, dated by when the coin moved or the
+  // plan was stated. who: the mover; amount: the best public estimate, or null;
+  // t: what happened, written to follow the colon after the amount;
+  // u and n: the source.
+  sweeps: [
+    {
+      iso: "2026-12-04",
+      who: "Coinbase",
+      amount: null,
+      t: "begins moving its Bitcoin into single-use, key-hiding wallet structures, with further rotation from 16 December; every Bitcoin holding is to be quantum-resistant by 19 January 2027.",
+      u: "https://www.coinbase.com/blog/coinbase-s-product-readiness-for-post-quantum-and-other-cryptography-updates",
+      n: "Coinbase blog (details via Coin Edition)"
+    },
+    {
+      iso: "2026-12-06",
+      who: "Binance",
+      amount: "about 340,526 BTC",
+      t: "leave nine old cold-storage addresses for eight fresh SegWit addresses whose public keys had never appeared on-chain, after a 0.1 BTC test on 5 December; planned internal transfers, also part of the security overhaul after October's hack.",
+      u: "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
+      n: "Decrypt (Galaxy Research trace)"
+    },
+    {
+      iso: "2026-12-10",
+      who: "Upbit",
+      amount: "an estimated 100,000\u2013200,940 BTC",
+      t: "moves from legacy P2PKH addresses, whose public keys sit exposed, into fresh SegWit addresses that keep keys hidden until first spend; customer balances unaffected, with a warning about migration scams.",
+      u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/",
+      n: "Crypto Briefing"
+    },
+    {
+      iso: "2026-12-11",
+      who: "BIT Global Trust",
+      amount: null,
+      t: "says it will move the bitcoin reserves behind Wrapped Bitcoin into fresh addresses over potential quantum risk; the trust's own statement is unlocated.",
+      u: "https://cryptobriefing.com/?s=BIT+Global",
+      n: "Crypto Briefing (also The Crypto Times)"
+    }
+  ]
+};

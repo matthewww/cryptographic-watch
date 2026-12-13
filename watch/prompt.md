@@ -82,4 +82,16 @@ Also maintain `docs/status.js`, which holds `window.STATUS = { findingsReleased,
 - every run, set `added` to the exact `iso` values of the events you added to `docs/events.js` in this run — an empty array when you added none. The page's "Latest adds" filter reads it.
 - keep it valid JavaScript. Read it back after writing.
 
-Touch no file outside `watch/`, `docs/events.js` and `docs/status.js`.
+## Migration tracker
+
+Also maintain `docs/migration.js`, which holds `window.MIGRATION` and feeds the site's migration page (`docs/migration.html`). It carries only published counts of the bitcoin migration out of quantum-vulnerable addresses, never interpolation or your own estimate. A quantification is a named source counting and publishing a number: Glassnode or Chainalysis counts, an analyst's on-chain trace with an amount, or an exchange's own statement of what it moved. Bank research and press commentary stay out until they carry numbers.
+
+When you find a new quantification, add it in the matching place, oldest first in every list except `log`:
+- a new point in `share` (one per published count of the vulnerable share of supply): `iso` (the date the count covers), `pct` (per cent of all bitcoin behind exposed public keys), `btc` (the absolute count in millions, or null), `who`/`u`/`n` (source), and a one-clause `note` if it needs context. If two sources disagree, add both as separate points and say so in each `note`.
+- a row in `weeks` for a full-week report: `end` (the date the counted week ends), `moved`, `txs` and `share` as the source states them, `t` for everything else the report adds, `u`/`n` for the source.
+- a row in `sweeps` for a named custodian move: `iso` (when the coin moved or the plan was stated), `who`, `amount` (best public estimate, or null), `t` (what happened, written to follow the colon after the amount), `u`/`n`.
+- a new entry at the top of `log` describing what changed, and update `updated` to the newest `iso` in `share`.
+
+Add nothing when no new quantification appeared, and do not touch numbers already in the file unless a primary source corrects them. Keep the file valid JavaScript and read it back after writing.
+
+Touch no file outside `watch/`, `docs/events.js`, `docs/status.js` and `docs/migration.js`.
