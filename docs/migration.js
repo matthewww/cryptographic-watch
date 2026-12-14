@@ -8,11 +8,12 @@
 // file breaks the page. Read it back after writing.
 window.MIGRATION = {
   // The date the newest share point covers, YYYY-MM-DD. The page's "Updated" stamp reads it.
-  updated: "2026-12-11",
+  updated: "2026-12-12",
 
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "14 December 2026", t: "Glassnode's newest count: exposed supply down about 910,000 BTC to about 6.36 million between 3 and 12 December — 31.6% of supply, below the level of a year earlier. Chainalysis still puts the share at 33% through 10 December by its own method.", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Cryptopolitan (Glassnode data)" },
     { d: "13 December 2026", t: "BIT Global Trust executes its WBTC reserve plan: about 3,132 BTC moved in two on-chain transfers to fresh reserve addresses — the first published amount for the trust's move.", u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk", n: "The Defiant" },
     { d: "13 December 2026", t: "The tracker opens, carrying the published counts so far: the share series, Chainalysis's first full week, and the four named custodian moves." },
     { d: "11 December 2026", t: "Chainalysis publishes the story's first full-week count: more than $30bn left vulnerable addresses in 610,000+ transactions, taking the vulnerable share from 35.9% to 33%, and nearly $1bn of long-dormant coins resurfaced.", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog" },
@@ -27,7 +28,8 @@ window.MIGRATION = {
     { iso: "2026-12-02", pct: 36, btc: null, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "the baseline before the exchange sweeps; Glassnode counts 593,000\u2013604,000 BTC leaving these addresses between 2 and 11 December" },
     { iso: "2026-12-04", pct: 35.9, btc: null, who: "Chainalysis", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog", note: "the start of the week Chainalysis counts" },
     { iso: "2026-12-06", pct: 35.6, btc: 7.16, who: "Delving Bitcoin analysis", u: null, n: "a Delving Bitcoin analysis, 6 December", note: "about 7.16 million BTC, 35.6% of the UTXO set, behind exposed public keys" },
-    { iso: "2026-12-11", pct: 33, btc: 6.84, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "about 6.84 million BTC after the Upbit sweep; Chainalysis puts the same week at 35.9% to 33%" }
+    { iso: "2026-12-11", pct: 33, btc: 6.84, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "about 6.84 million BTC after the Upbit sweep; Chainalysis puts the same week at 35.9% to 33%" },
+    { iso: "2026-12-12", pct: 31.6, btc: 6.36, who: "Glassnode", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Glassnode, via Cryptopolitan", note: "about 910,000 BTC left exposed addresses between 3 and 12 December, from 7.27 million — below the level of a year earlier; Chainalysis puts it at 33% through 10 December by its own method" }
   ],
 
   // Full-week quantifications, oldest first, one row per report. end: the date

@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-13T19:15";
+window.TODAY = "2026-12-14T09:01";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2610,6 +2610,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-08",
   "label": "Tue 8 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "implementation-level; paper unlocated",
+  "title": "DGIST demonstrates side-channel attacks on HQC — and a countermeasure that backfires",
+  "text": "A DGIST team led by Prof. Kim Young-sik presents implementation-level attacks on HQC — the code-based scheme NIST selected as its backup post-quantum KEM — at ASIACRYPT 2026 in Hong Kong on 8 December, found in Korean coverage on 13–14 December.\n\nRunning HQC on small chips leaks key material through power and electromagnetic side channels, and codeword masking, a state-of-the-art countermeasure proposed at CRYPTO 2025, pushed attack success from about 0% to success in some environments. The HQC mathematics itself is not broken; the finding is that mathematically secure post-quantum schemes can leak in deployment, exactly where the migration now has to work. The paper has not been located from this check.",
+  "src": {
+   "url": "https://biz.chosun.com/science-chosun/science/2026/12/14/ME4TOOLEG4ZTEMBZMIYDENBYMQ/",
+   "name": "Chosunbiz (also Donga Science, EDaily, Daegu Ilbo)"
+  }
+ },
+ {
+  "iso": "2026-12-08",
+  "label": "Tue 8 Dec",
   "cat": "repos",
   "key": false,
   "sentiment": "defence",
@@ -3251,6 +3268,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk",
    "name": "The Defiant (also PrimeXBT)"
+  }
+ },
+ {
+  "iso": "2026-12-12",
+  "label": "Sat 12 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Glassnode counts the exposed share at 31.6% — below a year ago",
+  "text": "Glassnode's newest count, reported 13–14 December, puts bitcoin behind exposed public keys at about 6.36 million BTC, 31.6% of supply, down about 910,000 BTC between 3 and 12 December and below the level of a year earlier. About 1.87 million BTC sit in structurally exposed outputs — early P2PK including Satoshi's roughly 1.1 million, and Taproot — and 4.49 million are exposed operationally, through address reuse and spending patterns.\n\nChainalysis, counting through 10 December by its own method, still puts the share at 33%, so the two datasets disagree by about a point and a half. The drop wipes out the year's increase and reflects the Binance, Coinbase, Upbit and WBTC sweeps plus ordinary holders moving.",
+  "src": {
+   "url": "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/",
+   "name": "Cryptopolitan (Glassnode data)"
   }
  },
  {
