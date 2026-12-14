@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-14T09:01";
+window.TODAY = "2026-12-14T20:14";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3254,6 +3254,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "announced 14 Dec",
+  "title": "New York orders utilities onto post-quantum cryptography",
+  "text": "New York's Public Service Commission adopts an emergency order directing ten major electric, gas and steam utilities to accelerate post-quantum cryptography across their most critical systems by 15 March 2027 — the story's first binding US state deadline. Utilities must report manual-operation contingency plans within 60 days and assess further measures, including disconnected local controls, within 180 days.\n\nGovernor Hochul announced the order on 14 December alongside $10 million for state cyber defences and a call for stronger federal support. The commission cites the AI-lab disclosures and the NSA's push to migrate faster. Found by this watch on 14 December.",
+  "src": {
+   "url": "https://statescoop.com/new-york-orders-utilities-to-strengthen-encryption-amid-ai-driven-cybersecurity-concerns/",
+   "name": "StateScoop (also Bloomberg, Insurance Journal)"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "California orders state agencies off outdated encryption",
+  "text": "Governor Newsom signs Executive Order N-16-26, directing California state agencies to retire outdated encryption protocols and algorithms, replace them with secure cryptographic methods, and adopt standards robust against AI-generated and quantum attacks via the California Cybersecurity Integration Center.\n\nEncryption is one strand of an AI-safety order that also prepares emergency shutoff authority for frontier models; the press release cites AI-generated threats to encrypted systems. Found by this watch on 14 December.",
+  "src": {
+   "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+   "name": "Office of Governor Newsom"
+  }
+ },
+ {
   "iso": "2026-12-12",
   "label": "Sat 12 Dec",
   "cat": "bitcoin",
@@ -3336,6 +3370,74 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/bitcoin/bips/pull/2416",
    "name": "bitcoin/bips PR #2416"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "deadline 31 Mar 2027",
+  "title": "Circle sets a 31 March 2027 deadline for its most sensitive keys",
+  "text": "Circle, the issuer of USDC, targets 31 March 2027 to harden its most sensitive keys — high-value administration, minting, custody — across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC, and urges wallets, custodians, exchanges and networks to be post-quantum ready by the same date.\n\nIts Arc chain's mainnet already verifies SLH-DSA-SHA2-128s onchain through a PQ Signature Verify precompile, with ML-DSA-65 planned, and an open PQ Key Registry of on-chain post-quantum proof-of-ownership records launches the week after the post. Holders need take no action yet; the first major stablecoin issuer with a dated plan.",
+  "src": {
+   "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+   "name": "Circle blog"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "activation in 3 days",
+  "title": "Zcash sets 17 December for NU8's mainnet activation",
+  "text": "Zcash announces that NU8 activates on mainnet at block 3,685,000, expected 17 December at about 03:22 UTC — turning the 11 December testnet rehearsal into a dated mainnet switch for Bonsai, the SPHINCS-derived post-quantum signatures on transparent addresses.\n\nAt 7,812 bytes a signature it is among the first full post-quantum signature deployments on a major chain's mainnet, and the first by days. Activation follows the 8 December ZEC-weighted advisory poll, which passed with over 99% support.",
+  "src": {
+   "url": "https://x.com/Zcash/status/2132479213450182794",
+   "name": "Zcash on X (also KuCoin, Crypto Briefing)"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Bitget moves cold-storage bitcoin to unexposed addresses by year-end",
+  "text": "Bitget publishes a phased post-quantum roadmap: long-held cold-storage bitcoin moves to fresh single-use P2WPKH and P2WSH addresses whose public keys have never appeared on-chain by year-end (press summaries give 18 December), after the Binance, Coinbase, Upbit and BIT Global Trust sweeps.\n\nFrom Q1 2027 a company-wide post-quantum standard takes effect and hybrid TLS pairing a classical algorithm with ML-KEM rolls out; certificate authorities drop P-256 before mid-March 2027; PQ encryption covers key backups, MPC key shards and recovery keys by end-2027. No cold-storage amount is stated.",
+  "src": {
+   "url": "https://www.bitget.com/blog/articles/bitget-unveils-post-quantum-roadmap",
+   "name": "Bitget blog"
+  }
+ },
+ {
+  "iso": "2026-12-17T03:22",
+  "label": "17 Dec 2026",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": true,
+  "era": "Coming up",
+  "flag": null,
+  "title": "Zcash activates NU8 post-quantum signatures on mainnet",
+  "text": "Mainnet activation of NU8 at block 3,685,000 brings Bonsai — SPHINCS-derived, hash-based post-quantum signatures — to Zcash transparent addresses, the story's first dated mainnet switch of its kind.\n\nIt follows the 8 December ZEC-weighted poll and the 11 December testnet activation; date set by Zcash on 14 December.",
+  "src": {
+   "url": "https://x.com/Zcash/status/2132479213450182794",
+   "name": "Zcash on X"
   }
  },
  {
