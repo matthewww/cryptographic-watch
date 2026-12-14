@@ -1,6 +1,6 @@
 # Post-quantum and AI-era cryptography: audit guidance
 
-Updated: 12 December 2026
+Updated: 14 December 2026
 
 A distilled, machine-readable summary for auditing code and configuration. It follows the public record tracked at https://matthewww.github.io/cryptographic-watch/ (timeline, [analysis and algorithm map](https://matthewww.github.io/cryptographic-watch/analysis.html)). It is a reading of public statements and library commits, not security advice and not a confirmed vulnerability report.
 
@@ -88,7 +88,7 @@ Patterns are case-insensitive starting points. Confirm each hit by reading the c
 
 **Infrastructure as code and cloud:** cert-manager `privateKey: algorithm: ECDSA` with `size: 256`; Terraform `tls_private_key` with `ecdsa_curve = "P256"`; Azure Key Vault `kty`/`key_type` `EC` with `curve`/`crv` `P-256`; AWS KMS `ECC_NIST_P256`, `ECC_SECG_P256K1`; GCP KMS `EC_SIGN_P256_SHA256`; JWKS `"crv": "P-256"`, `"alg": "ES256"`, `"crv": "Ed25519"`.
 
-**Dependencies and versions:** rustls (December 2026 main branch sends X25519MLKEM768 plus P-384 key shares by default with aws-lc-rs; check the release that carries commit 96b105bc), BoringSSL (accepts ML-DSA signatures in TLS 1.3 by default from commit df4897da, 10 December 2026), OpenSSL version (3.5+ for default hybrid), Go version in `go.mod`, .NET `TargetFramework`, JDK version, BouncyCastle, `jsonwebtoken`, `jose`, `PyJWT`, `cryptography`, `ring`, `rustls`.
+**Dependencies and versions:** rustls (December 2026 main branch sends X25519MLKEM768 plus P-384 key shares by default with aws-lc-rs; check the release that carries commit 96b105bc), BoringSSL (accepts ML-DSA signatures in TLS 1.3 by default from commit df4897da, 10 December 2026), OpenSSL version (3.5+ for default hybrid; Ubuntu 24.04 gets it only from the `canonical-foundations/noble-pq` preview PPA for now, so a stock 24.04 host still runs OpenSSL 3.0 without ML-KEM), Go version in `go.mod`, .NET `TargetFramework`, JDK version, BouncyCastle, `jsonwebtoken`, `jose`, `PyJWT`, `cryptography`, `ring`, `rustls`.
 
 ## Severity guide for findings
 
@@ -99,6 +99,7 @@ Patterns are case-insensitive starting points. Confirm each hit by reading the c
 
 ## Change log
 
+- 14 December 2026: Ubuntu 24.04 post-quantum preview noted under dependencies.
 - 12 December 2026: Apple's P-256 dates now cite its own root-program policy, including the 15 January 2027 signing cutoff.
 
 - 11 December 2026: Windows P-256 root distrust on 23 February 2027 becomes the earliest deadline; Cloudflare dates and its "without a quantum computer" statement; OpenSSH, rustls and BoringSSL default changes.
