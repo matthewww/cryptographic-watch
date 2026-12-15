@@ -104,7 +104,9 @@ jobs:
             fi
           } > "$RUNNER_TEMP/prompt.txt"
           # No Bash tool and writes limited to watch/ and docs/events.js, so fetched web content
-          # cannot run commands or reach the key.
+          # cannot run commands or reach the key. --tools removes every other built-in tool from
+          # the model's view, so it stops spending turns on Bash calls that are only denied;
+          # --allowedTools then scopes what the remaining tools may touch.
           # Search happens through keyless endpoints in watch/prompt.md (Google News RSS, HN Algolia,
           # arXiv, NVD), because Claude Code's built-in WebSearch is ignored by non-Claude models.
           # stream-json logs each tool call as it happens, so a slow run is visible instead of silent
@@ -117,6 +119,7 @@ jobs:
             rm -f watch/notify.md
             npx -y @anthropic-ai/claude-code -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
               --model "$MODEL" --max-turns 80 --output-format stream-json --verbose \
+              --tools "WebFetch,Read,Edit,Write" \
               --allowedTools "WebFetch" "Read" "Edit(watch/**)" "Edit(docs/events.js)" "Edit(docs/status.js)" "Edit(docs/migration.js)" \
               | tee "$RUNNER_TEMP/run.jsonl" \
               | jq -Rrc --unbuffered 'fromjson? | select(.type=="assistant") | .message.content[]? | select(.type=="tool_use") | "\(.name) \(.input.url // .input.file_path // "")"' \
