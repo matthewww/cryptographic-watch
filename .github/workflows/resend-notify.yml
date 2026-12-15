@@ -12,7 +12,7 @@ on:
         description: 'ntfy priority: default, high or urgent'
         default: 'default'
       body:
-        description: 'Notification body; markdown links allowed'
+        description: 'Notification body; markdown links become "text: url"'
         required: true
 
 permissions: {}
@@ -32,9 +32,10 @@ jobs:
             echo "::error::NTFY_URL secret is not set"
             exit 1
           fi
-          curl -fsS -o /dev/null \
+          # Same plain-text conversion as situation-watch's Notify step.
+          printf '%s\n' "$BODY" | sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /' \
+            | curl -fsS -o /dev/null \
             -H "Title: $TITLE" \
             -H "Priority: $PRIORITY" \
-            -H "Markdown: yes" \
-            --data-binary "$BODY" \
+            --data-binary @- \
             "$NTFY_URL"
