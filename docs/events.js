@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-15T12:07";
+window.TODAY = "2026-12-15T13:22";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3472,6 +3472,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663",
    "name": "Delving Bitcoin (specs: golditree.org)"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "circular unlocated",
+  "title": "India orders Aadhaar authentication onto post-quantum security by 15 January",
+  "text": "UIDAI, the authority behind India's billion-plus Aadhaar identity system, mandates a post-quantum security upgrade for Aadhaar authentication with a 15 January 2027 compliance deadline — press reports name ML-KEM key exchange and TLS 1.3 across the authentication network. The change is backend-level: residents need no new card or app.\n\nThe first dated deadline for national identity infrastructure in this story. Reported from 14 December by more than a dozen Indian outlets (ET Government, Livemint, NDTV Profit, Moneycontrol, India Today); UIDAI's own circular is not yet located, so the algorithm detail rests on press. Found by this watch on 15 December.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=UIDAI+Aadhaar+post-quantum",
+   "name": "Google News (12+ Indian outlets; UIDAI circular unlocated)"
+  }
+ },
+ {
+  "iso": "2026-12-15",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "account layer, no protocol change",
+  "title": "A Swiss bank moves live USDC with a post-quantum signature",
+  "text": "Swissquote and Taurus complete a live USDC transfer signed with a NIST post-quantum signature and verified on Circle's Arc mainnet — SLH-DSA-SHA2-128s, the scheme Arc's precompile verifies — with the signing done at the account layer through ERC-4337 smart accounts on Taurus's Taurus-PROTECT custody. They also test the signature separately on Ethereum.\n\nThe first bank-custodian use of the Arc post-quantum precompile Circle shipped this month, and an account-layer demonstration rather than a protocol change. Announced 15 December; neither company's own statement has been located — details come from The Block, TokenPost, Crypto Briefing and Traders Union.",
+  "src": {
+   "url": "https://www.tokenpost.com/news/technology/75538",
+   "name": "TokenPost (also The Block, Crypto Briefing)"
   }
  },
  {
