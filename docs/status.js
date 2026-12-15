@@ -3,5 +3,5 @@
 // published; when: the release date or null; note: one short clause.
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
-window.STATUS = { findingsReleased: false, when: null, note: 'labs withhold methods; Cloudflare\'s 11 Dec write-up dates the P-256 CA cutoffs but names no broken algorithm',
-  added: ['2026-12-11', '2026-12-11', '2026-12-14', '2026-12-14', '2026-12-14', '2026-12-17T03:22'] };
+window.STATUS = { findingsReleased: false, when: null, note: 'labs withhold methods; no primary write-up names a broken algorithm — NIST standards unaffected so far',
+  added: ['2026-12-11', '2026-12-13', '2026-12-14'] };

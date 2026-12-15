@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-14T20:14";
+window.TODAY = "2026-12-15T12:07";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3211,12 +3211,12 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "impact": 1,
   "future": false,
   "era": "Since 30 November 2026",
-  "flag": "press reports only",
+  "flag": "interim final rule published 15 Dec",
   "title": "US export controls reach quantum technologies",
-  "text": "The Commerce Department adds four quantum and semiconductor classifications to the Commerce Control List with worldwide licensing requirements, effective 15 December 2026 — large-scale helium refrigeration for quantum computers and cryogenic electronic-design-automation software are among the technologies named. Press of 11 December; the rule itself is unlocated from this check.\n\nThe cited threat assessment frames the technologies as capable of giving a country a significant advantage in processing national security information and in \"breaking encryption methodologies\" — export control joining procurement deadlines and agency guidance as an instrument of the quantum transition.",
+  "text": "The Commerce Department adds four quantum and semiconductor classifications to the Commerce Control List with worldwide licensing requirements, announced 11 December and effective 15 December 2026 — large-scale helium refrigeration for quantum computers and cryogenic electronic-design-automation software are among the technologies named.\n\nThe rule is now located: Federal Register document 2026-25447, \"Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies\", published 15 December — four new ECCNs, four revised, public comments invited. The cited assessment names the technologies' relevance to \"breaking encryption methodologies\"; China has vowed countermeasures.",
   "src": {
-   "url": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
-   "name": "Crypto Briefing (Commerce rule unlocated)"
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies",
+   "name": "Federal Register (BIS interim final rule)"
   }
  },
  {
@@ -3285,6 +3285,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
    "name": "Office of Governor Newsom"
+  }
+ },
+ {
+  "iso": "2026-12-11",
+  "label": "Fri 11 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "found 15 Dec",
+  "title": "Gemini caps key exposure across its custody",
+  "text": "Gemini's CISO Tarik Saleh publishes \"A Security Manifesto for the Post-Quantum Era\": fresh change addresses for bitcoin, Zcash and other UTXO-chain assets over the coming months, so leftovers return to addresses whose public keys were never disclosed; limits on how long any key stays exposed and how much value it protects; large balances spread across more addresses; and post-quantum signature support as each chain ships its upgrade path.\n\nGemini states \"there is no publicly known attack, classical or quantum, that breaks the curves securing major blockchains\" — exposure management, not a response to a break. Found by this watch on 15 December.",
+  "src": {
+   "url": "https://www.gemini.com/blog/a-security-manifesto-for-the-post-quantum-era",
+   "name": "Gemini blog"
   }
  },
  {
@@ -3373,6 +3390,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-13",
+  "label": "Sat 13 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "candidate schemes, not standards",
+  "title": "First week of China's PQ competition: 78 Critical findings, many AI-assisted",
+  "text": "Markku-Juhani O. Saarinen posts arXiv 2612.20473, recording the first week of China's NGCC post-quantum competition — 119 first-round candidates published 20 September: 191 active findings against 89 of them, 78 rated Critical — universal forgeries, signing-key recovery, trivial hash collisions, broken implicit rejection.\n\nHis team's agentic AI workflow accounted for 110 of the issues, 47 Critical; by week's end AI-assisted attacks included new design-level key recovery. The schemes are Chinese candidates, not NIST's standards, and no NIST algorithm is named.",
+  "src": {
+   "url": "https://arxiv.org/abs/2612.20473",
+   "name": "arXiv 2612.20473"
+  }
+ },
+ {
   "iso": "2026-12-14",
   "label": "Mon 14 Dec",
   "cat": "repos",
@@ -3421,6 +3455,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.bitget.com/blog/articles/bitget-unveils-post-quantum-roadmap",
    "name": "Bitget blog"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal; 6 draft BIPs",
+  "title": "Golditree: a second full soft-fork plan, built on Decaf448",
+  "text": "dr-orlovsky (Maxim Orlovsky) posts \"Golditree\" on Delving Bitcoin, a modular, non-coercive soft-fork proposal submitted for BIP-3 mailing-list discussion: six draft BIPs plus the Consensus Cleanup BIP-54, with specs at golditree.org and a tracking PR in the BP-WG/bips repository.\n\nStage 1 adds P2ST SegWit v2 outputs with Decaf448 Schnorr signatures — about 223-bit classical security, 56-byte keys, 112-byte signatures, MuSig2/FROST-compatible; stage 2, about six months later, adds roughly 2 KB hash-based SLINKS (stateless) and SPRINGS (stateful) opcodes. It rejects NIST curves and any consensus tripwire or UTXO freeze — the fullest counter-proposal yet to the nine developers' design.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663",
+   "name": "Delving Bitcoin (specs: golditree.org)"
   }
  },
  {
