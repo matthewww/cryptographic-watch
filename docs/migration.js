@@ -13,6 +13,7 @@ window.MIGRATION = {
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "15 December 2026", t: "CryptoQuant traces the earliest miners: 20,250 BTC of 2009–10 block rewards moved 3–9 December out of legacy P2PK outputs into key-hiding SegWit addresses, none to exchanges; Kairos Research separately counts about 18,450 BTC from one early miner (single source).", u: "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/", n: "Crypto Briefing (CryptoQuant data)" },
     { d: "14 December 2026", t: "Glassnode's newest count: exposed supply down about 910,000 BTC to about 6.36 million between 3 and 12 December — 31.6% of supply, below the level of a year earlier. Chainalysis still puts the share at 33% through 10 December by its own method.", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Cryptopolitan (Glassnode data)" },
     { d: "13 December 2026", t: "BIT Global Trust executes its WBTC reserve plan: about 3,132 BTC moved in two on-chain transfers to fresh reserve addresses — the first published amount for the trust's move.", u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk", n: "The Defiant" },
     { d: "13 December 2026", t: "The tracker opens, carrying the published counts so far: the share series, Chainalysis's first full week, and the four named custodian moves." },
@@ -52,6 +53,14 @@ window.MIGRATION = {
   // t: what happened, written to follow the colon after the amount;
   // u and n: the source.
   sweeps: [
+    {
+      iso: "2026-12-03",
+      who: "Satoshi-era early miners (CryptoQuant trace)",
+      amount: "20,250 BTC",
+      t: "of block rewards earned in 2009–2010 moved between 3 and 9 December out of legacy P2PK outputs, whose public keys sit exposed, into newer SegWit addresses that hide keys — none of it to exchanges or OTC desks, so the holders do not appear to be selling. Kairos Research separately traces about 18,450 BTC moved by a single well-known early miner (single source).",
+      u: "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/",
+      n: "Crypto Briefing (CryptoQuant data; also The Crypto Times, TradingView)"
+    },
     {
       iso: "2026-12-04",
       who: "Coinbase",

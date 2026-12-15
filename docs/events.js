@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-15T13:22";
+window.TODAY = "2026-12-15T19:22";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1605,6 +1605,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://stripe.com/blog/pqc",
    "name": "Stripe"
+  }
+ },
+ {
+  "iso": "2026-12-03",
+  "label": "Thu 3 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "CryptoQuant traces 20,250 BTC out of the earliest miners' P2PK",
+  "text": "Between 3 and 9 December, bitcoin's earliest miners moved 20,250 BTC — block rewards earned in 2009 and 2010, many in legacy P2PK outputs that expose the public key on-chain — into newer SegWit addresses that hide keys, per CryptoQuant's on-chain trace, published 15 December.\n\nNone of the transfers went to exchanges or OTC desks, so the holders do not appear to be selling. Kairos Research separately traces about 18,450 BTC moved by a single well-known early miner (single source). Found by this watch on 15 December.",
+  "src": {
+   "url": "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/",
+   "name": "Crypto Briefing (CryptoQuant data)"
   }
  },
  {
@@ -3489,6 +3506,74 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://news.google.com/rss/search?q=UIDAI+Aadhaar+post-quantum",
    "name": "Google News (12+ Indian outlets; UIDAI circular unlocated)"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "staging first",
+  "title": "Let's Encrypt switches its ACME API to post-quantum key exchange",
+  "text": "A Let's Encrypt engineer announces on the community forum that the certificate authority's ACME staging API now negotiates mlkem768x25519 — the hybrid X25519 + ML-KEM-768 key exchange — with production planned for early January, framed as low-risk and an added security layer for clients that support it.\n\nThe story's largest certificate authority extending post-quantum protection to the API its certificates are issued through; found by this watch on 15 December.",
+  "src": {
+   "url": "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706",
+   "name": "Let's Encrypt community forum"
+  }
+ },
+ {
+  "iso": "2026-12-14T13:30",
+  "label": "Mon 14 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal",
+  "title": "Buterin proposes 160 bits as Ethereum's long-term security level",
+  "text": "Vitalik Buterin posts on the Ethereum Magicians forum that Ethereum should commit, eventually, to raising all of its security to 160 bits, not just the post-quantum signatures: leanSPHINCS and leanXMSS parameters moved from 144 to 160 bits the week before, and leaving the rest of the protocol at 128 bits would be an inconsistent posture.\n\nThe extra margin guards against AI-driven cryptanalysis of hashes like Keccak, and the cost is estimated at 25%–50% more data and compute — 40-byte hashes, STARKs rising toward 87–110 kB. Going past 160 bits is rejected as overkill. Press found the post on 15 December.",
+  "src": {
+   "url": "https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level",
+   "name": "Ethereum Magicians (also The Block)"
+  }
+ },
+ {
+  "iso": "2026-12-15",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet",
+  "title": "First post-quantum-signed oracle data reaches Ethereum",
+  "text": "Oracle RedStone and tokenization platform Securitize put the first post-quantum-signed oracle data on Ethereum: NAV feeds for BlackRock's BUIDL, Apollo's ACRED, Hamilton Lane's SCOPE and Neuberger's HINC now sign on Sepolia testnet with ML-DSA (NIST FIPS 204) alongside the existing elliptic-curve feeds, as part of the Trusted Single Source Oracle upgrade.\n\nMainnet waits for Ethereum to verify post-quantum signatures natively, which its roadmap targets for the first half of 2027. RedStone's oracles secure about $10bn in deposited assets; found in coverage the same day.",
+  "src": {
+   "url": "https://redstone.finance/blog/securitize-tokenized-funds-get-post-quantum-nav-feeds-from-redstone/",
+   "name": "RedStone blog (also The Block, Crypto Briefing)"
+  }
+ },
+ {
+  "iso": "2026-12-15T15:54",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft",
+  "title": "Seventh post-quantum BIP draft: a migration-safety envelope",
+  "text": "EslaM-X opens bitcoin/bips PR #2423, \"Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)\" — an algorithm-agnostic envelope for moving Bitcoin UTXOs to post-quantum authorization: an off-chain QMR receipt format and a lifecycle state machine, with no consensus change and no signature algorithm or output type selected.\n\nIt composes with BIP-360/BIP-361 and the SHRINCS research, and ships a companion repository with a paper, a Python reference validator and adversarial tests. The author says he submitted it to the bitcoindev mailing list the same day.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2423",
+   "name": "bitcoin/bips PR #2423"
   }
  },
  {
