@@ -3,11 +3,11 @@ name: sentinel
 # A model-free poll on a tight schedule. It reads a few public feeds and starts the main
 # watch early when something is moving. The four fixed runs in situation-watch.yml stay
 # as the backstop. Thresholds are the env values below.
+#
+# Triggered every 15 minutes by an external cron-job.org job that POSTs to the
+# workflow_dispatch API (GitHub's own schedule started runs too late and too rarely).
 
 on:
-  schedule:
-    # GitHub starts scheduled runs late under load, so expect 15 to 40 minutes between polls.
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
