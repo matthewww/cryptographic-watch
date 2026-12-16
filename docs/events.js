@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-16T14:53";
+window.TODAY = "2026-12-16T23:06";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3698,6 +3698,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-15",
   "label": "Tue 15 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Ethereum publishes official post-quantum guidance; wallets told to wait",
+  "text": "The Ethereum Foundation puts official post-quantum guidance at pq.ethereum.org, last updated 15 December: most holders need do nothing today — \"no known practical attack arising from these developments that compromises Ethereum\" — and users are told to ignore anyone asking them to \"migrate\" or \"register\" wallet keys. It notes the first post-quantum devnets have launched.\n\nOn the same day's first PQAI community call, researcher Ansgar Dietrichs asked wallet makers not to ship post-quantum products before standards settle, warning early movers end up \"the one non-standardized wallet\"; Ethlabs' Derek Chiang said the risk of losing money in a botched migration may exceed the risk of an ECDSA attack. The call detail rests on a single report (Blockonomi).",
+  "src": {
+   "url": "https://blockonomi.com/ethereum-asks-wallet-makers-to-hold-off-on-post-quantum-products-until-standards-are-set/",
+   "name": "Blockonomi (guidance page: pq.ethereum.org)"
+  }
+ },
+ {
+  "iso": "2026-12-15",
+  "label": "Tue 15 Dec",
   "cat": "repos",
   "key": false,
   "sentiment": "defence",
@@ -3829,6 +3846,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://finance.yahoo.com/technology/ai/articles/sectigo-helps-accelerate-post-quantum-130500219.html",
    "name": "Business Wire (via Yahoo Finance)"
+  }
+ },
+ {
+  "iso": "2026-12-16T15:33",
+  "label": "Wed 16 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "single source",
+  "title": "TON wallets add optional post-quantum backup keys",
+  "text": "Gram Wallet and My Wallet can register post-quantum backup keys on TON's live network, with validator tools to follow — the rollout TON Core developer Anatoly Makosov sketched on 7 December as coming \"within two weeks\". The keys that approve transfers are unchanged, so this is backup-key exposure management, not a migration of the chain's cryptography.\n\nNo signature scheme is named in the coverage and TON's own announcement is unlocated; reported live by The Defiant on 16 December (publication date used).",
+  "src": {
+   "url": "https://thedefiant.io/news/security/ton-wallets-add-optional-post-quantum-backup-keys",
+   "name": "The Defiant"
+  }
+ },
+ {
+  "iso": "2026-12-16T21:15",
+  "label": "Wed 16 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "BiT Global moves WBTC's full bitcoin reserve to unexposed addresses",
+  "text": "BiT Global, custodian of the bitcoin backing Wrapped Bitcoin, completes the migration of more than 115,000 BTC (about $5.6 billion) into newly generated addresses whose public keys have never appeared on-chain, run on BitGo's wallet infrastructure with a \"Quantum Risk Score\" metric measuring how exposed holdings are. WBTC's backing stayed above 100% and the token kept working.\n\nCompletion was announced in a Business Wire release at 21:15 GMT on 16 December, with press coverage of the move running from 14 December; fresh addresses only protect coins until they are spent and keys revealed. The largest named custodian sweep since Binance's ~340,500 BTC, after the trust's first 3,132 BTC tranche on 12 December.",
+  "src": {
+   "url": "https://www.tradingview.com/news/cryptobriefing:db2e53a9e094b:0-bit-global-moves-over-115-000-wbtc-reserve-bitcoin-to-new-addresses-using-bitgo-quantum-risk-tools/",
+   "name": "Crypto Briefing (BitGo/BiT Global announcement)"
   }
  },
  {

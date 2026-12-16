@@ -13,6 +13,7 @@ window.MIGRATION = {
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "16 December 2026", t: "BiT Global completes the WBTC reserve migration: more than 115,000 BTC (~$5.59bn) moved into fresh addresses whose public keys have never appeared on-chain, on BitGo's wallet infrastructure with a \"Quantum Risk Score\" tool, backing staying above 100%. The full reserve, after the first 3,132 BTC tranche of 12 December; completion announced in a Business Wire release, with coverage of the move from 14 December.", u: "https://www.tradingview.com/news/cryptobriefing:db2e53a9e094b:0-bit-global-moves-over-115-000-wbtc-reserve-bitcoin-to-new-addresses-using-bitgo-quantum-risk-tools/", n: "Crypto Briefing (BitGo/BiT Global announcement)" },
     { d: "16 December 2026", t: "Galaxy Research quantifies the oldest coins: a record 23,100 BTC dormant fifteen-plus years moved in the 30 days through 14 December — ten times the previous 30-day record — with a record 128,773 BTC dormant five-plus years, none of it to exchanges; 20,250 BTC of it from 2009–10 block rewards, including 19,860 BTC from 397 rewards tied to a single early miner (Kairos had counted ~18,450 from the same miner). Coinbase also confirms the cold-storage rotation promised for 16 December is under way.", u: "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/", n: "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)" },
     { d: "16 December 2026", t: "CryptoQuant publishes its own count: exposed supply at 6.35 million BTC, 31.6% of circulating, on 13 December — down 880,000 from end-November — and traces a second Binance tranche of 165,900 BTC on 11–12 December, leaving 506,400 BTC in nine never-spent cold wallets.", u: "https://www.tokenpost.com/news/technology/76289", n: "TokenPost (CryptoQuant insight; also FXStreet)" },
     { d: "15 December 2026", t: "CryptoQuant traces the earliest miners: 20,250 BTC of 2009–10 block rewards moved 3–9 December out of legacy P2PK outputs into key-hiding SegWit addresses, none to exchanges; Kairos Research separately counts about 18,450 BTC from one early miner (single source).", u: "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/", n: "Crypto Briefing (CryptoQuant data)" },
@@ -103,6 +104,14 @@ window.MIGRATION = {
       t: "moves in two on-chain transfers to fresh addresses listed as reserves, executing the 11 December plan to cut quantum risk; the project says backing remains 1:1, and the trust's own statement is still unlocated.",
       u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk",
       n: "The Defiant (also PrimeXBT)"
+    },
+    {
+      iso: "2026-12-16",
+      who: "BiT Global (WBTC custodian)",
+      amount: "more than 115,000 BTC (~$5.59bn)",
+      t: "moved into newly generated reserve addresses whose public keys have never appeared on-chain, completing the 11 December plan, run on BitGo's wallet infrastructure with a \"Quantum Risk Score\" metric; WBTC backing stayed above 100% throughout. Completion announced in a Business Wire release of 16 December (21:15 GMT); press coverage of the move ran from 14 December.",
+      u: "https://www.tradingview.com/news/cryptobriefing:db2e53a9e094b:0-bit-global-moves-over-115-000-wbtc-reserve-bitcoin-to-new-addresses-using-bitgo-quantum-risk-tools/",
+      n: "Crypto Briefing (BitGo/BiT Global announcement)"
     },
     {
       iso: "2026-12-15",
