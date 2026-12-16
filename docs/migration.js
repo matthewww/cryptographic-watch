@@ -8,11 +8,12 @@
 // file breaks the page. Read it back after writing.
 window.MIGRATION = {
   // The date the newest share point covers, YYYY-MM-DD. The page's "Updated" stamp reads it.
-  updated: "2026-12-12",
+  updated: "2026-12-13",
 
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "16 December 2026", t: "CryptoQuant publishes its own count: exposed supply at 6.35 million BTC, 31.6% of circulating, on 13 December — down 880,000 from end-November — and traces a second Binance tranche of 165,900 BTC on 11–12 December, leaving 506,400 BTC in nine never-spent cold wallets.", u: "https://www.tokenpost.com/news/technology/76289", n: "TokenPost (CryptoQuant insight; also FXStreet)" },
     { d: "15 December 2026", t: "CryptoQuant traces the earliest miners: 20,250 BTC of 2009–10 block rewards moved 3–9 December out of legacy P2PK outputs into key-hiding SegWit addresses, none to exchanges; Kairos Research separately counts about 18,450 BTC from one early miner (single source).", u: "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/", n: "Crypto Briefing (CryptoQuant data)" },
     { d: "14 December 2026", t: "Glassnode's newest count: exposed supply down about 910,000 BTC to about 6.36 million between 3 and 12 December — 31.6% of supply, below the level of a year earlier. Chainalysis still puts the share at 33% through 10 December by its own method.", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Cryptopolitan (Glassnode data)" },
     { d: "13 December 2026", t: "BIT Global Trust executes its WBTC reserve plan: about 3,132 BTC moved in two on-chain transfers to fresh reserve addresses — the first published amount for the trust's move.", u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk", n: "The Defiant" },
@@ -30,7 +31,8 @@ window.MIGRATION = {
     { iso: "2026-12-04", pct: 35.9, btc: null, who: "Chainalysis", u: "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/", n: "Chainalysis blog", note: "the start of the week Chainalysis counts" },
     { iso: "2026-12-06", pct: 35.6, btc: 7.16, who: "Delving Bitcoin analysis", u: null, n: "a Delving Bitcoin analysis, 6 December", note: "about 7.16 million BTC, 35.6% of the UTXO set, behind exposed public keys" },
     { iso: "2026-12-11", pct: 33, btc: 6.84, who: "Glassnode", u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/", n: "Glassnode on X, via Crypto Briefing", note: "about 6.84 million BTC after the Upbit sweep; Chainalysis puts the same week at 35.9% to 33%" },
-    { iso: "2026-12-12", pct: 31.6, btc: 6.36, who: "Glassnode", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Glassnode, via Cryptopolitan", note: "about 910,000 BTC left exposed addresses between 3 and 12 December, from 7.27 million — below the level of a year earlier; Chainalysis puts it at 33% through 10 December by its own method" }
+    { iso: "2026-12-12", pct: 31.6, btc: 6.36, who: "Glassnode", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Glassnode, via Cryptopolitan", note: "about 910,000 BTC left exposed addresses between 3 and 12 December, from 7.27 million — below the level of a year earlier; Chainalysis puts it at 33% through 10 December by its own method" },
+    { iso: "2026-12-13", pct: 31.6, btc: 6.35, who: "CryptoQuant", u: "https://www.tokenpost.com/news/technology/76289", n: "CryptoQuant insight, via TokenPost", note: "published 15 December; matches Glassnode's 31.6% of a day earlier, and counts a 7.27 million BTC (36.1%) peak on 3 December and 7.23 million at end-November" }
   ],
 
   // Full-week quantifications, oldest first, one row per report. end: the date
@@ -84,6 +86,14 @@ window.MIGRATION = {
       t: "moves from legacy P2PKH addresses, whose public keys sit exposed, into fresh SegWit addresses that keep keys hidden until first spend; customer balances unaffected, with a warning about migration scams.",
       u: "https://cryptobriefing.com/upbit-quantum-exposed-bitcoin-593000-btc-drop/",
       n: "Crypto Briefing"
+    },
+    {
+      iso: "2026-12-11",
+      who: "Binance",
+      amount: "165,900 BTC",
+      t: "move on 11–12 December in a second tranche after the ~340,500 BTC of 6 December; CryptoQuant counts 506,400 BTC across nine never-spent cold-wallet addresses, cutting Binance's exposed-reserve share from 91.5% to about 27%.",
+      u: "https://www.tokenpost.com/news/technology/76289",
+      n: "TokenPost (CryptoQuant insight)"
     },
     {
       iso: "2026-12-12",

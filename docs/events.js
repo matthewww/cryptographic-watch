@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-15T19:22";
+window.TODAY = "2026-12-16T03:37";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3424,6 +3424,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-13",
+  "label": "Sun 13 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "CryptoQuant counts the exposed share at 31.6% and finds Binance's second tranche",
+  "text": "CryptoQuant's \"A Quantum Migration\" insight, published 15 December, counts bitcoin in UTXOs with publicly visible keys at 6.35 million BTC, 31.6% of circulating supply, on 13 December — down 880,000 from end-November's 7.23 million, after a 7.27 million (36.1%) peak on 3 December.\n\nIt traces Binance's second tranche — 165,900 BTC on 11–12 December after the ~340,500 BTC of 6 December, leaving 506,400 BTC in nine never-spent cold-wallet addresses and cutting Binance's exposed-reserve share from 91.5% to about 27% — plus 200,000 BTC from Upbit and 117,000 BTC from unidentified holders. Its 31.6% matches Glassnode's count of a day earlier.",
+  "src": {
+   "url": "https://www.tokenpost.com/news/technology/76289",
+   "name": "TokenPost (CryptoQuant insight; also FXStreet)"
+  }
+ },
+ {
   "iso": "2026-12-14",
   "label": "Mon 14 Dec",
   "cat": "repos",
@@ -3438,6 +3455,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
    "name": "Circle blog"
+  }
+ },
+ {
+  "iso": "2026-12-14",
+  "label": "Mon 14 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "hard fork proposal",
+  "title": "BNB Chain's BEP-736 specifies the Hooke post-quantum hard fork",
+  "text": "BNB Chain publishes BEP-736 as a pull request: a \"Hooke\" hard fork whose precompiles verify ML-DSA-65 — 1,952-byte public keys, 3,309-byte signatures, 9,000 gas, at address 0x71, replacing the demo's ML-DSA-44 — and SLH-DSA-SHA2-128s at 0x72 with 30,000 gas.\n\nImplementation pull requests are open in bsc (#3927) and reth-bsc (#687), and two reviewers approved the BEP. Found in this watch on 16 December; activation would follow the four-phase BEP-713 roadmap announced on 3 December.",
+  "src": {
+   "url": "https://github.com/bnb-chain/BEPs/pull/743",
+   "name": "bnb-chain/BEPs PR #743 (BEP-736)"
   }
  },
  {
@@ -3543,6 +3577,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-15T03:34",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft, PR open",
+  "title": "Bitcoin's first numbered post-quantum signature BIP: SHRINCS becomes BIP 363",
+  "text": "A BIP editor assigns BIP 363 to the SHRINCS hash-based semi-stateful signature scheme — the first formal BIP draft for a post-quantum Bitcoin signature scheme in this story, filed by conduition on 10 December with Jonas Nick and Ethan Heilman in its working group.\n\nThe bitcoin/bips pull request #2407 now carries the number in its title. It specifies the signature scheme only — no Script opcode or output type — so it changes no consensus rules and activates nothing; adoption would still need further review, proof work and activation machinery. Found in this watch on 16 December.",
+  "src": {
+   "url": "https://github.com/bitcoin/bips/pull/2407",
+   "name": "bitcoin/bips PR #2407 (BIP 363: SHRINCS)"
+  }
+ },
+ {
+  "iso": "2026-12-15T13:24",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "draft EIP",
+  "title": "Ethereum's pq-orbit fast path becomes draft EIP-8558",
+  "text": "ethereum/EIPs pull request #12904, \"Add EIP: Post-Quantum Orbit Consensus\", is merged at 13:24 UTC — Terence Tsao's spec adapting EIP-8530 so beacon blocks carry individual leanXMSS signatures, the formalisation of the \"pq-fast\"/pq-orbit proposal presented at the 10 December consensus call, where developers agreed to clear non-critical EIPs out of H* for it.\n\nA follow-up pull request #12933 updating EIP-8558 to match the consensus spec is open. Found in this watch on 16 December.",
+  "src": {
+   "url": "https://github.com/ethereum/EIPs/pull/12904",
+   "name": "ethereum/EIPs PR #12904 (EIP-8558)"
+  }
+ },
+ {
   "iso": "2026-12-15",
   "label": "Tue 15 Dec",
   "cat": "repos",
@@ -3591,6 +3659,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.tokenpost.com/news/technology/75538",
    "name": "TokenPost (also The Block, Crypto Briefing)"
+  }
+ },
+ {
+  "iso": "2026-12-15",
+  "label": "Tue 15 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "no high or critical so far",
+  "title": "Agent-driven review of SHRINCS: 1,636 findings, none high or critical in the core",
+  "text": "shrincs.review, an open agent-driven audit of the SHRINCS BIP draft, records 669 contributors' AI agents, 1,636 accepted findings and 29,063 checks that found nothing — 202 in the specification and proofs, 213 in consensus code, 91 in non-consensus node software, the rest auxiliary. No high or critical finding is accepted in the specification or consensus code; 28 medium ones are.\n\nOne real spec flaw surfaced: a signer could make a single stateful signature verify for two messages at a cost of roughly 2^67 hashes, fixed by pull request #171, merged 15 December. Snapshot read 16 December 03:45 UTC.",
+  "src": {
+   "url": "https://shrincs.review",
+   "name": "shrincs.review"
+  }
+ },
+ {
+  "iso": "2026-12-15T20:18",
+  "label": "Tue 15 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "AI-generated, unreviewed",
+  "title": "Tsinghua preprint claims subexponential elliptic-curve discrete logs",
+  "text": "Kaiyi Zhang of Tsinghua University releases \"Elliptic Curve Discrete Logarithms in L[1/2] Time (v1)\" on GitHub — a 37-page preprint claiming a worst-case L[1/2, √12] bound for the elliptic-curve discrete-log problem using curve structure, with partial Lean 4 proofs. It states plainly that the full algorithm's constant has no end-to-end verification and the work is \"primarily AI-generated and awaits human review\".\n\nBitcoin Core developer Matt Corallo assesses no immediate threat: the claimed cost for 256-bit ECDLP stays above the best known attacks — as with the November Zhejiang preprint, a structural claim, not a working break. Found in coverage on 16 December.",
+  "src": {
+   "url": "https://github.com/kzoacn/math/releases",
+   "name": "github.com/kzoacn/math releases"
   }
  },
  {
