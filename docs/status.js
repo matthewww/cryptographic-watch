@@ -4,4 +4,4 @@
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
 window.STATUS = { findingsReleased: false, when: null, note: 'labs withhold methods; no primary write-up names a broken algorithm — NIST standards unaffected so far',
-  added: ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-15T03:34', '2026-12-15T13:24', '2026-12-15T20:18'] };
+  added: ['2026-12-10', '2026-12-08T04:16'] };

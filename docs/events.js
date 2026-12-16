@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-16T03:37";
+window.TODAY = "2026-12-16T07:43";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -2523,6 +2523,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-08T04:16",
+  "label": "Tue 8 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "found 16 Dec",
+  "title": "Firefox enables ML-DSA signatures in TLS on all channels",
+  "text": "Two patches land on mozilla-central under Bug 2100583, \"Enable ML-DSA in TLS on all channels\" — authored 7 December, pushed 8 December at 04:16 UTC — turning the ML-DSA support that had been Nightly-only on for Nightly, Beta and Release, with Nimbus experiment control on desktop and Android. Target milestone: Firefox 164.\n\nNo publicly trusted CA issues ML-DSA certificates yet, so the capability waits on certificates — the same staging BoringSSL began on 10 December. Found by this watch on 16 December via a post-quantum tracker.",
+  "src": {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2100583",
+   "name": "Mozilla Bugzilla (landed: hg.mozilla.org rev 43e1cab7d197)"
+  }
+ },
+ {
   "iso": "2026-12-08T12:07",
   "label": "Tue 8 Dec",
   "cat": "policy",
@@ -2911,6 +2928,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
    "name": "PlanetScale blog"
+  }
+ },
+ {
+  "iso": "2026-12-10",
+  "label": "Thu 10 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "order unlocated",
+  "title": "India's CCA orders digital-signature certificates onto stronger keys",
+  "text": "India's Controller of Certifying Authorities orders its digital-signature ecosystem onto stronger algorithms as preparation for post-quantum migration: CAs move to RSA-4096 and P-384, fresh Digital Signature Certificates are capped at one-year validity, and issuance of RSA-2048 and P-256 DSCs stops from 1 January 2027 — per the pqc-tracker's reading of the order.\n\nIndian government and tax outlets covered it from 10–11 December (ET Government, TaxGuru, Taxscan, Trak.in); the order PDF is still unlocated and the algorithm detail rests on the tracker's summary, so treat the key sizes as single-source until the order surfaces. Found in depth by this watch on 16 December.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=%22Controller%20of%20Certifying%20Authorities%22+RSA+quantum",
+   "name": "Google News (Indian outlets; order unlocated)"
   }
  },
  {
