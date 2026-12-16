@@ -13,6 +13,7 @@ window.MIGRATION = {
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "16 December 2026", t: "Galaxy Research quantifies the oldest coins: a record 23,100 BTC dormant fifteen-plus years moved in the 30 days through 14 December — ten times the previous 30-day record — with a record 128,773 BTC dormant five-plus years, none of it to exchanges; 20,250 BTC of it from 2009–10 block rewards, including 19,860 BTC from 397 rewards tied to a single early miner (Kairos had counted ~18,450 from the same miner). Coinbase also confirms the cold-storage rotation promised for 16 December is under way.", u: "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/", n: "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)" },
     { d: "16 December 2026", t: "CryptoQuant publishes its own count: exposed supply at 6.35 million BTC, 31.6% of circulating, on 13 December — down 880,000 from end-November — and traces a second Binance tranche of 165,900 BTC on 11–12 December, leaving 506,400 BTC in nine never-spent cold wallets.", u: "https://www.tokenpost.com/news/technology/76289", n: "TokenPost (CryptoQuant insight; also FXStreet)" },
     { d: "15 December 2026", t: "CryptoQuant traces the earliest miners: 20,250 BTC of 2009–10 block rewards moved 3–9 December out of legacy P2PK outputs into key-hiding SegWit addresses, none to exchanges; Kairos Research separately counts about 18,450 BTC from one early miner (single source).", u: "https://cryptobriefing.com/bitcoin-early-miners-move-20250-btc-public-keys/", n: "Crypto Briefing (CryptoQuant data)" },
     { d: "14 December 2026", t: "Glassnode's newest count: exposed supply down about 910,000 BTC to about 6.36 million between 3 and 12 December — 31.6% of supply, below the level of a year earlier. Chainalysis still puts the share at 33% through 10 December by its own method.", u: "https://www.cryptopolitan.com/bitcoin-quantum-exposed-supply-falls/", n: "Cryptopolitan (Glassnode data)" },
@@ -102,6 +103,14 @@ window.MIGRATION = {
       t: "moves in two on-chain transfers to fresh addresses listed as reserves, executing the 11 December plan to cut quantum risk; the project says backing remains 1:1, and the trust's own statement is still unlocated.",
       u: "https://thedefiant.io/news/security/wbtc-starts-moving-bitcoin-reserves-to-cut-quantum-risk",
       n: "The Defiant (also PrimeXBT)"
+    },
+    {
+      iso: "2026-12-15",
+      who: "Dormant fifteen-plus-year holders (Galaxy Research trace)",
+      amount: "23,100 BTC",
+      t: "moved on-chain in the 30 days through 14 December — ten times the previous 30-day record — to upgraded address types with no exposed public key, none of it to exchanges; a record 128,773 BTC dormant five-plus years moved in the same window. 20,250 BTC of the 15-plus-year total came from 405 block rewards mined in 2009–2010, of which Galaxy's 11 December report ties 19,860 BTC from 397 rewards to a single early miner (Kairos Research had put that miner's move at about 18,450 BTC). Galaxy also counts at least 604,431 BTC moved by five entities since the 2 December NSA alert and estimates the vulnerable share fell from 36% to 33%. Found in coverage on 15–16 December.",
+      u: "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/",
+      n: "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)"
     }
   ]
 };

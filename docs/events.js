@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-16T07:43";
+window.TODAY = "2026-12-16T14:53";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3460,6 +3460,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "2026-12-13",
   "label": "Sun 13 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "found 16 Dec",
+  "title": "BT runs the UK's first intercity quantum-safe link",
+  "text": "BT and Ciena announce the UK's first quantum-safe intercity connection: a trial over the 510-kilometre fibre route between Croydon and Manchester, encrypted with Ciena's Waveserver platform carrying post-quantum algorithms, framed against harvest-now-decrypt-later attacks on data crossing the link.\n\nA concrete deployment by the UK's largest telecom operator — for cloud and AI facilities, financial-services links and public services — rather than a protocol or standards change. Announced 13 December; found in coverage on 16 December.",
+  "src": {
+   "url": "https://www.lightreading.com/security/bt-taps-ciena-for-quantum-safe-intercity-data-route",
+   "name": "Light Reading (also ISPreview, Computer Weekly)"
+  }
+ },
+ {
+  "iso": "2026-12-13",
+  "label": "Sun 13 Dec",
   "cat": "bitcoin",
   "key": false,
   "sentiment": "defence",
@@ -3628,6 +3645,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-15T06:02",
+  "label": "Tue 15 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Galaxy counts the oldest coins moving at ten times the record",
+  "text": "Galaxy Research counts a record 23,100 BTC that sat untouched for at least fifteen years moving on-chain in the 30 days through 14 December — ten times the previous 30-day record — and a record 128,773 BTC dormant five-plus years, none of it flowing to exchanges: coins shifted to upgraded address types with no exposed public key after the 2 December NSA alert.\n\nThe fifteen-plus-year total includes 20,250 BTC from 405 block rewards mined in 2009–2010, of which 19,860 BTC from 397 rewards is tied to a single early miner in Galaxy's 11 December report (Kairos Research had put that miner's move at about 18,450 BTC). Galaxy also counts at least 604,431 BTC moved by five entities since the alert. Timestamp is first press coverage; found in depth on 16 December.",
+  "src": {
+   "url": "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/",
+   "name": "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)"
+  }
+ },
+ {
   "iso": "2026-12-15T13:24",
   "label": "Tue 15 Dec",
   "cat": "repos",
@@ -3642,6 +3676,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/ethereum/EIPs/pull/12904",
    "name": "ethereum/EIPs PR #12904 (EIP-8558)"
+  }
+ },
+ {
+  "iso": "2026-12-15T16:39",
+  "label": "Tue 15 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Coinbase's cryptography chief: ready before the warning, upgrade possible by March",
+  "text": "Yehuda Lindell, Coinbase's head of cryptography, says on The Block's The Starting Block that the exchange's post-quantum designs and migration plans were ready before the NSA's early-December advisory: \"I think we were quite ready. And even with that, it's been all hands on deck and really sprinting to get it done.\"\n\nAfter about 18 months of preparation, the post-quantum vault protecting customer assets is close to rollout, with cryptographic keys rotating and an upgraded vault built to support a wider variety of signature schemes as each blockchain migrates. He believes Bitcoin could implement a quantum security upgrade as early as March — \"in really high-value systems, moving slowly is a feature, not a bug\" — and downplays immediate panic: things are \"certainly not doomed if we don't get this done tomorrow\". Found by this watch on 16 December.",
+  "src": {
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-15-coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chief-says-all-hands-on-deck-455628",
+   "name": "The Block"
   }
  },
  {
@@ -3727,6 +3778,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://github.com/kzoacn/math/releases",
    "name": "github.com/kzoacn/math releases"
+  }
+ },
+ {
+  "iso": "2026-12-16T11:57",
+  "label": "Wed 16 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "reported under way",
+  "title": "Coinbase starts moving its cold-storage bitcoin",
+  "text": "Coinbase says it has begun transferring its bitcoin cold-storage holdings into quantum-resistant addresses as part of its quantum-readiness preparation, cautioning that onlookers may see significant movements on-chain over the next few days — all of it between its own wallets, not customer deposits or withdrawals.\n\nIt executes the \"further rotation from 16 December\" promised in the 10 December blog that set the 19 January 2027 deadline for quantum-resistant custody; no BTC amount is stated, and the report rests on TokenPost.",
+  "src": {
+   "url": "https://www.tokenpost.com/news/technology/76601",
+   "name": "TokenPost (also its 09:09 report)"
+  }
+ },
+ {
+  "iso": "2026-12-16T12:00",
+  "label": "Wed 16 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "The NCSC schedules its next post-quantum deliverables",
+  "text": "The UK's National Cyber Security Centre publishes \"Supporting the UK through the migration to post-quantum cryptography\" by its principal technical director for cryptography: the frontier-AI findings \"do not present a widespread or immediate threat\", and post-quantum migration remains the best defence against both AI-enabled advances and quantum computing.\n\nScheduled deliverables: \"no regret\" actions guidance early in the new year (TLS 1.3 with PQC per existing guidance, and good records of suppliers), supplier-management guidance, February updates to the IPsec, PKI and TLS guidance adding post-quantum configurations, and a commentary draft linking migration to Cyber Assessment Framework principles. The 1 January 2031 focus for high-priority systems stands as announced on 2 December.",
+  "src": {
+   "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+   "name": "NCSC blog"
+  }
+ },
+ {
+  "iso": "2026-12-16T13:05",
+  "label": "Wed 16 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "pending Chrome approval",
+  "title": "Sectigo opens post-quantum early access and a shared readiness registry",
+  "text": "The certificate authority launches an early access programme: Merkle Tree Certificates — the post-quantum web-PKI format Chrome and Mozilla favour — with general availability targeted for February 2027 pending Google Chrome's approval; a PQC Labs sandbox for testing post-quantum certificates and algorithms pre-production; private ML-DSA certificate testing inside Sectigo Certificate Manager; and a DV-only ML-DSA pilot in select Microsoft environments.\n\nOpen to everyone, free: crt.ninja, a scanner that finds every certificate issued for an organisation's domains in CT logs, and PQCertified.org, a non-commercial public registry where vendors publish their post-quantum readiness across customer connections, backend infrastructure and suppliers, with supporting evidence. Chief product officer Ian Hassard: \"Do not panic, but do not wait.\"",
+  "src": {
+   "url": "https://finance.yahoo.com/technology/ai/articles/sectigo-helps-accelerate-post-quantum-130500219.html",
+   "name": "Business Wire (via Yahoo Finance)"
   }
  },
  {
