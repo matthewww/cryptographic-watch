@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-16T23:06";
+window.TODAY = "2026-12-17T10:37";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3883,20 +3883,54 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
-  "iso": "2026-12-17T03:22",
-  "label": "17 Dec 2026",
+  "iso": "2026-12-16",
+  "label": "Wed 16 Dec",
   "cat": "repos",
   "key": false,
   "sentiment": "defence",
   "impact": 2,
-  "future": true,
-  "era": "Coming up",
-  "flag": null,
-  "title": "Zcash activates NU8 post-quantum signatures on mainnet",
-  "text": "Mainnet activation of NU8 at block 3,685,000 brings Bonsai — SPHINCS-derived, hash-based post-quantum signatures — to Zcash transparent addresses, the story's first dated mainnet switch of its kind.\n\nIt follows the 8 December ZEC-weighted poll and the 11 December testnet activation; date set by Zcash on 14 December.",
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "end-2027",
+  "title": "Okta sets a dated post-quantum roadmap for logins and tokens",
+  "text": "The identity giant publishes \"Okta's path to post-quantum cryptography readiness\": by the end of 2027 Okta and Auth0 will support post-quantum key exchange on every connection they accept and post-quantum signatures on every token they issue.\n\nNearer steps: remaining P-256 certificate chains rotated by Q1 2027, before Windows stops trusting P-256 roots on 23 February 2027; hybrid X25519MLKEM768 on all TLS and mTLS by Q2 2027; ML-DSA passkeys by Q2 2027; ML-DSA token signing from Q2/H2 2027. Found in coverage on 17 December.",
   "src": {
-   "url": "https://x.com/Zcash/status/2132479213450182794",
-   "name": "Zcash on X"
+   "url": "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/",
+   "name": "Okta blog"
+  }
+ },
+ {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "deadline Mar 2027",
+  "title": "AWS: 90% of services post-quantum on public endpoints, TLS done by March",
+  "text": "Amazon publishes \"Accelerating PQC migration on AWS\": about 90% of AWS services already support post-quantum cryptography on public endpoints, with post-quantum key exchange targeted across all public service TLS endpoints and all protocols by March 2027.\n\nACM will offer Merkle Tree Certificate test infrastructure in early 2027 and post-quantum certificate issuance is moved up to 31 December 2027, matching browser timelines; AWS KMS supports ML-KEM and ML-DSA (FIPS 203/204), Private CA can issue ML-DSA certificates, CloudHSM signs with ML-DSA, and Site-to-Site and Client VPN add ML-KEM coverage. The post cites the 2 December US and allied advisory.",
+  "src": {
+   "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+   "name": "AWS Security Blog"
+  }
+ },
+ {
+  "iso": "2026-12-17T03:22",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "first on mainnet",
+  "title": "Zcash activates NU8: post-quantum signatures live on mainnet",
+  "text": "Mainnet activation of NU8 at block 3,685,000, on schedule at about 03:22 UTC, brings Bonsai — SPHINCS-derived, hash-based post-quantum signatures — to Zcash transparent addresses: the story's first post-quantum signatures live on a major chain's mainnet, after the 8 December ZEC-weighted poll and the 11 December testnet activation.\n\nThe catch: shielded pools received no post-quantum protection in this upgrade — new Sapling deposits are halted and holders are nudged toward the Ironwood pool ahead of a future post-quantum privacy pool. ZEC rose about 5% to roughly $656 on the day.",
+  "src": {
+   "url": "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch",
+   "name": "CoinDesk (also Crypto Briefing, Crypto News)"
   }
  },
  {

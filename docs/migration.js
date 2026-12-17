@@ -9,6 +9,10 @@
 window.MIGRATION = {
   // The date the newest share point covers, YYYY-MM-DD. The page's "Updated" stamp reads it.
   updated: "2026-12-13",
+  // 17 December 2026 check: no new published quantification of the vulnerable
+  // share appeared — the "2 million BTC" headlines this day are CryptoQuant
+  // founder Ki Young Ju's worst-case commentary (echoing Standard Chartered's
+  // 12 December figure), not a new count, and stay out under the tracker's rules.
 
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
