@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-17T10:37";
+window.TODAY = "2026-12-17T15:37";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3866,6 +3866,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-16",
+  "label": "Wed 16 Dec",
+  "cat": "research",
+  "key": true,
+  "sentiment": "threat",
+  "impact": 3,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "unpublished; found 17 Dec",
+  "title": "Ethereum Foundation researchers hold a 'much more devastating' ECC attack, unpublished",
+  "text": "Ethereum Foundation researcher Justin Drake says on the Ethereum Institutional webinar of 16 December that a seven-person EF team has found an attack on elliptic-curve cryptography he calls \"much more devastating\" than the Tsinghua L[1/2] preprint — not yet published, with the team assessing consequences before going public. He urges large institutions holding other people's money behind exposed public keys to move their funds \"relatively soon\".\n\nHe tells Tornado Cash users — whose privacy protocol sits on curve BN254, the one curve a primary source has already named affected — to exit \"very rapidly\" over the coming days, says Binance is moving into \"bunker mode\" in contact with the Foundation, and calls Tsinghua's claim a \"massive breakthrough\" too costly to matter today, with its constants \"improving on an hourly basis\". No mathematics published; reported by The Block and crypto.news from 17 December.",
+  "src": {
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
+   "name": "The Block (also crypto.news; webinar video linked)"
+  }
+ },
+ {
+  "iso": "2026-12-16",
+  "label": "Wed 16 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "target end Q1 2027",
+  "title": "MetaMask targets post-quantum accounts on Ethereum and major L2s by end of Q1",
+  "text": "On the same Ethereum Institutional webinar, Consensys CEO Joe Lubin says MetaMask aims to support quantum-resistant accounts on Ethereum and major layer-2 networks by the end of the first quarter of 2027, alongside the Foundation's Q1 2027 target for the Hegotá upgrade to add post-quantum protection to user accounts.\n\nA dated commitment from the most-used Ethereum wallet. Whether it ships with standards still unsettled — the Foundation's own guidance asked wallet makers to wait — is open.",
+  "src": {
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
+   "name": "The Block"
+  }
+ },
+ {
   "iso": "2026-12-16T21:15",
   "label": "Wed 16 Dec",
   "cat": "bitcoin",
@@ -3914,6 +3948,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
    "name": "AWS Security Blog"
+  }
+ },
+ {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet",
+  "title": "Ava Labs launches Quill: post-quantum signing for Safe multisigs",
+  "text": "Ava Labs announces Quill: an EVM precompile that verifies ML-DSA (NIST FIPS 204) signatures natively, plus a Quill Verifier smart contract that ERC-1271 smart accounts — including Safe multisigs — can add as an authorized signer, so institutions get quantum-resistant transaction verification without moving assets or replacing wallets. The verifier's address is an immutable commitment to its post-quantum key, with a Lean proof of no false positives or negatives.\n\nIt is live on a dedicated Avalanche testnet L1, with SLH-DSA support planned and C-Chain rollout pending external audit and an ACP validator vote. Ava Labs credits the NSA guidance for accelerating the work and warns that rushed, buggy implementations leave people worse off. Found the day of publication.",
+  "src": {
+   "url": "https://www.avalanche.com/blog/introducing-quill-quantum-resistance-on-avalanche",
+   "name": "Avalanche blog (also The Block, Crypto Briefing)"
   }
  },
  {
