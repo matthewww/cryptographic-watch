@@ -33,7 +33,7 @@ jobs:
             exit 1
           fi
           # Same plain-text conversion as situation-watch's Notify step.
-          printf '%s\n' "$BODY" | sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /' \
+          printf '%s\n' "$BODY" | sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /; /^$/d; $!G' \
             | curl -fsS -o /dev/null \
             -H "Title: $TITLE" \
             -H "Priority: $PRIORITY" \

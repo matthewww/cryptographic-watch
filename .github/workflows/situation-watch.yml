@@ -163,7 +163,7 @@ jobs:
           head -n1 watch/notify.md | grep -q '^URGENT' && priority=urgent
           # ntfy's phone apps show markdown as raw text, so send plain text: [text](url) becomes
           # "text: url" (the apps link bare URLs), and bold and code marks are dropped.
-          sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /' watch/notify.md > "$RUNNER_TEMP/notify.txt"
+          sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /; /^$/d; $!G' watch/notify.md > "$RUNNER_TEMP/notify.txt"
           curl -fsS -o /dev/null \
             -H "Title: Cryptographic watch" \
             -H "Priority: $priority" \
