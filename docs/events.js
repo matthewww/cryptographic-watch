@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-17T15:37";
+window.TODAY = "2026-12-17T20:36";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -3968,6 +3968,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "test certs; GA mid-2027",
+  "title": "DigiCert opens Merkle Tree Certificate early access",
+  "text": "The largest publicly listed certificate authority opens early access to Merkle Tree Certificates: customers can sign up for test certificates — recognised in Chrome's quantum-resistant root-program test store, which has accepted DigiCert for MTC — to check whether clients, servers and automation cope with the new certificate shape before Chrome distrusts P-256 CA chains on 15 March 2027.\n\nGeneral availability for public TLS is targeted mid-2027, dependent on root-store programmes DigiCert cannot set, with TrustCore SDK gaining full MTC server and client support by January 2027. Interim guidance: default to ECDSA P-384 and RSA 3072.",
+  "src": {
+   "url": "https://www.digicert.com/blog/how-to-prepare-for-merkle-tree-certificates",
+   "name": "DigiCert blog"
+  }
+ },
+ {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "not publicly trusted yet",
+  "title": "Geomys announces Magnolia, a free post-quantum CA",
+  "text": "Filippo Valsorda's Geomys — with Ryan Sleevi and Daniel McCarney on the team — announces Magnolia, a free post-quantum certificate authority operated from Rome that will issue Merkle Tree Certificates over ACME: a traditional ML-DSA-44 chain with CT runs about 13.3 kB, an equivalent MTC about 2,300 bytes.\n\nCertificates are to be free forever, funded by services sold to other CAs, on FIPS 140-3 Level 3 HSMs. Today it is experimental, testable in Chrome's quantum-resistant root-program test store, and Geomys says it is eligible to apply for Phase 2 of that programme — a second CA route to post-quantum web certificates alongside Let's Encrypt, Sectigo and Cloudflare.",
+  "src": {
+   "url": "https://blog.magnolia-ca.eu/hello/",
+   "name": "Magnolia CA blog"
+  }
+ },
+ {
   "iso": "2026-12-17T03:22",
   "label": "Thu 17 Dec",
   "cat": "repos",
@@ -3982,6 +4016,57 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch",
    "name": "CoinDesk (also Crypto Briefing, Crypto News)"
+  }
+ },
+ {
+  "iso": "2026-12-17T07:11",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "testnet 21 Dec",
+  "title": "BNB Chain's Hooke post-quantum precompiles merge into bsc",
+  "text": "BNB Chain merges bsc pull request #3927 into master at 07:11 UTC: CIRCL-backed precompiles verifying ML-DSA-65 signatures at 0x71 for 9,000 gas and SLH-DSA-SHA2-128s at 0x72 for 30,000 gas, per BEP-736, wired through the fork config and eth_config, with reth-bsc's matching implementation also merged.\n\nThe Hooke hard fork is scheduled on the BSC Chapel testnet for 21 December at 06:30 UTC; no mainnet date is set. Found by this watch in the 20:36 UTC check, though the merge itself landed before the previous check.",
+  "src": {
+   "url": "https://github.com/bnb-chain/bsc/pull/3927",
+   "name": "bnb-chain/bsc PR #3927"
+  }
+ },
+ {
+  "iso": "2026-12-17T17:00",
+  "label": "Thu 17 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "deadlines end Jan / end Q1",
+  "title": "Binance sets dates for its post-quantum upgrades",
+  "text": "Binance puts dates on its post-quantum work: selected secure connections and internal key-management systems finish by end of January 2027; its cold wallets — bitcoin included — move to single-use, key-hiding addresses by end of Q1 2027, with large on-chain transfers expected and proof of reserves updated afterwards.\n\nIt stresses single-use addresses do not fix transaction-time risk or change consensus, and backs protocol upgrades: 57 listed projects have joined its at-least-$10m programme and it is working with Bitcoin developers on signature schemes. Press from 16:54 GMT, with other coverage reporting about 80% of the upgrades done; Binance's own blog post could not be fetched.",
+  "src": {
+   "url": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008",
+   "name": "The Block (also The Defiant, CoinMarketCap)"
+  }
+ },
+ {
+  "iso": "2026-12-17T19:00",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "post dated 18 Dec",
+  "title": "Circle launches PQ Registry on 27 chains",
+  "text": "Circle ships PQ Registry: an append-only onchain contract linking an existing wallet address to a post-quantum key — a timestamped record made before any potential break. One contract address covers 27 EVM chains including Ethereum, Arbitrum, Base and Polygon, with a companion PQSignatureLog on Arc for non-EVM and cold wallets.\n\nRegistration is a normal transaction from the address itself, free beyond gas, and the contracts are immutable with no administrator or pause. Circle is explicit: a record does not protect funds or guarantee recovery, it preserves ownership evidence. Press reported the launch from 17 December 18:57 GMT; the post is dated 18 December.",
+  "src": {
+   "url": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
+   "name": "Circle blog"
   }
  },
  {
