@@ -208,14 +208,18 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
     <h1>What the warnings add up to</h1>
     <p class="dek">Where the risk lies, read from which algorithms agencies, browsers and libraries name, and which they leave out.</p>
     <details class="updates" open>
-      <summary class="updated" id="updated">Updated 17 December 2026</summary>
+      <summary class="updated" id="updated">Updated 18 December 2026</summary>
       <ul class="log">
-        <li>India's certificate regulator sets 1 January 2027 to stop issuing P-256 and RSA-2048 certificates, and the UK NCSC repeats "not a widespread or immediate threat" (<a href="#moves">The defensive moves</a>). The RSA-2048 cutoff raises key sizes, as the NSA's RSA-3072 stopgap does; it is not a sign that RSA is the target.</li>
-        <li>Firefox turns on ML-DSA in TLS, and Let's Encrypt can now create ML-DSA CA keys (<a href="#code">the code</a>).</li>
-        <li>A Tsinghua preprint claims a faster attack on elliptic curves in general. It is AI-generated and unreviewed (<a href="#threads">Three threads</a>). No reading changes.</li>
+        <li>A second AI-generated preprint claims a better constant for the elliptic-curve attack, and Zhang says he used OpenAI's GPT-6.3 Astra (<a href="#threads">Three threads</a>). Both say the attack is impractical against 256-bit curves. No reading changes.</li>
       </ul>
       <details class="older">
         <summary>Earlier updates</summary>
+        <p class="updated">17 December 2026</p>
+        <ul class="log">
+          <li>India's certificate regulator sets 1 January 2027 to stop issuing P-256 and RSA-2048 certificates, and the UK NCSC repeats "not a widespread or immediate threat" (<a href="#moves">The defensive moves</a>). The RSA-2048 cutoff raises key sizes, as the NSA's RSA-3072 stopgap does; it is not a sign that RSA is the target.</li>
+          <li>Firefox turns on ML-DSA in TLS, and Let's Encrypt can now create ML-DSA CA keys (<a href="#code">the code</a>).</li>
+          <li>A Tsinghua preprint claims a faster attack on elliptic curves in general. It is AI-generated and unreviewed (<a href="#threads">Three threads</a>). No reading changes.</li>
+        </ul>
         <p class="updated">14 December 2026</p>
         <ul class="log">
           <li>Google tells Android developers to move off P-256 before Chrome's date (<a href="#moves">The defensive moves</a>), and Ubuntu previews post-quantum TLS by default on 24.04 (<a href="#code">the code</a>). No reading changes.</li>
@@ -448,7 +452,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
         </li>
       </ol>
       <p class="follow">Two more items are noise. A 24 November preprint claimed a faster elliptic-curve algorithm, and a rebuttal shows it runs slower than brute force at any real key size. Martin Shkreli's "P = BQP" rumour drew a denial from OpenAI researchers and has no public proof behind it.</p>
-      <p>A third item is unresolved. On 15 December Kaiyi Zhang of Tsinghua University posted a preprint claiming a subexponential bound for discrete logs on elliptic curves in general. It says it is "primarily AI-generated and awaits human review", and Matt Corallo says its claimed cost for 256-bit curves stays above the best known attacks. No source ties it to the labs' finding.</p>
+      <p>A third item is unresolved. On 15 December Kaiyi Zhang of Tsinghua University posted a preprint claiming a subexponential bound for discrete logs on elliptic curves in general. It says it is "primarily AI-generated and awaits human review", and Matt Corallo says its claimed cost for 256-bit curves stays above the best known attacks. No source ties it to the labs' finding. Zhang says he used OpenAI's GPT-6.3 Astra and loosely puts a 256-bit attack at about 2<sup>151</sup> operations, against about 2<sup>128</sup> for Pollard's rho. On 16 December a second preprint, also labelled AI-generated and unchecked by any human, claimed a smaller constant, L[1/2, 2]; its own abstract says hidden constants keep it impractical for P-256 and secp256k1. The method is generic, so it would reach every 256-bit curve alike, not one curve more than another.</p>
     </section>
 
     <section id="moves">

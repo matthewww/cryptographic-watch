@@ -1,6 +1,6 @@
 # Post-quantum and AI-era cryptography: audit guidance
 
-Updated: 17 December 2026
+Updated: 18 December 2026
 
 A distilled, machine-readable summary for auditing code and configuration. It follows the public record tracked at https://matthewww.github.io/cryptographic-watch/ (timeline, [analysis and algorithm map](https://matthewww.github.io/cryptographic-watch/analysis.html)). It is a reading of public statements and library commits, not security advice and not a confirmed vulnerability report.
 
@@ -9,7 +9,7 @@ A distilled, machine-readable summary for auditing code and configuration. It fo
 - On 5 December 2026 Anthropic and OpenAI said researchers at both labs separately found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models. They have not named the algorithm or published a method. NIST post-quantum standards are not affected. Reuters reports the labs paused this research at the NSA's request, Anthropic since October, so the finding is at least two months old.
 - Agencies, browsers and library maintainers all act as if the target is **256-bit elliptic curves** (P-256 first, very likely X25519 and Ed25519), weakened by a **classical** (non-quantum) advance. Cloudflare (11 December 2026) says the weaknesses "can be exploited without a quantum computer" but names no algorithm. Confidence: high, by inference.
 - The fixes are on deadlines, not emergency revocation: it reads as a cut in security margin that forces migration, not a push-button break today. The UK NCSC repeated on 16 December 2026 that the findings are not "a widespread or immediate threat". Confidence: medium-high.
-- A Tsinghua preprint (15 December 2026) claims a subexponential attack on elliptic-curve discrete logs in general. It is AI-generated and unreviewed, and its claimed cost for 256-bit curves stays above known attacks. It changes no status below.
+- A Tsinghua preprint (15 December 2026) claims a subexponential attack on elliptic-curve discrete logs in general. It is AI-generated and unreviewed, and its claimed cost for 256-bit curves stays above known attacks. A second AI-generated preprint (16 December) claims a smaller constant but says hidden constants keep it impractical for P-256 and secp256k1. Neither changes any status below.
 - RSA is probably not the target. Agencies keep RSA-3072 as a stopgap, and a Financial Times report (cited by Al Jazeera) says the flaws do not relate to RSA. Confidence: medium-high.
 - The one curve a primary source has named insecure is **BN254**, a pairing curve used by SNARK systems (Ethereum Foundation, 6 December 2026), "including against classical, non-quantum attackers".
 - The method is likely rediscoverable by other frontier models, so assume the window before it is public or reproduced is months, not years.
@@ -104,6 +104,7 @@ Patterns are case-insensitive starting points. Confirm each hit by reading the c
 
 ## Change log
 
+- 18 December 2026: second AI-generated elliptic-curve preprint (L[1/2, 2]) noted under the current reading; no status changes.
 - 17 December 2026: India's CCA and New York PSC deadlines, the reported Aadhaar deadline and AWS's March 2027 target; Firefox ML-DSA in TLS and Let's Encrypt staging hybrid key exchange; NCSC restatement and the Tsinghua preprint noted under the current reading.
 - 14 December 2026: Ubuntu 24.04 post-quantum preview noted under dependencies.
 - 12 December 2026: Apple's P-256 dates now cite its own root-program policy, including the 15 January 2027 signing cutoff.

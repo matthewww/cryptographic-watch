@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-18T06:22";
+window.TODAY = "2026-12-18T08:30";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -1159,7 +1159,7 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Build-up, 2026",
   "flag": null,
   "title": "US executive order sets federal deadlines",
-  "text": "Executive Order 14412 directs federal agencies to move high-value and high-impact systems to post-quantum key establishment by the end of 2030 and to post-quantum digital signatures by the end of 2031.",
+  "text": "Executive Order 14412 directs federal agencies to move high-value and high-impact systems to post-quantum key establishment by the end of 2030 and to post-quantum digital signatures by the end of 2031. National Security Systems are excluded from that inventory and stay on NSA's track; a FAR rule is to require covered contractors to meet NIST's post-quantum FIPS by 31 December 2030, and NIST must finish a migration pilot by the end of 2027.",
   "src": {
    "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
    "name": "The White House"
@@ -1210,10 +1210,10 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Build-up, 2026",
   "flag": null,
   "title": "An AI model attacks HAWK",
-  "text": "Anthropic reports that its Claude Mythos Preview model helped derive a key-recovery attack on HAWK-256, a challenge parameter set of a candidate post-quantum signature scheme, and a faster attack on 7-round AES-128. The HAWK team withdraws the scheme from NIST's process on 29 July.",
+  "text": "Anthropic reports that its Claude Mythos Preview model helped derive a key-recovery attack on HAWK-256, a challenge parameter set of a candidate post-quantum signature scheme, and a faster attack on 7-round AES-128. The HAWK team withdraws the scheme from NIST's process on 29 July.\n\nAnthropic puts the HAWK-256 attack cost at about 2^38, down from 2^64, and says it is still exponential and \"does not impact other NIST post-quantum signature candidates or lattice-based cryptography in general\". HAWK was a candidate, never a standard.",
   "src": {
-   "url": "https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html",
-   "name": "The Hacker News"
+   "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+   "name": "Anthropic Frontier Red Team"
   }
  },
  {
@@ -1515,11 +1515,11 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "future": false,
   "era": "Since 30 November 2026",
   "flag": null,
-  "title": "Eight companies back the advice; Cloudflare's CEO warns",
-  "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle sign a joint statement. Matthew Prince posts \"Do not ignore this\", says Cloudflare was briefed, and says to assume RSA and elliptic curves are affected.",
+  "title": "Nine companies back the advice; Cloudflare's CEO warns",
+  "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle sign a joint statement backing the guidance and urging migration to NIST's post-quantum standards \"as soon as possible\". Early press coverage named eight companies without Meta; the statement as published on anthropic.com and openai.com lists nine, with no update note. Matthew Prince posts \"Do not ignore this\", says Cloudflare was briefed, and says to assume RSA and elliptic curves are affected.",
   "src": {
-   "url": "https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556",
-   "name": "NBC News"
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "name": "Anthropic (joint statement)"
   }
  },
  {
@@ -3791,7 +3791,7 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "era": "Since 30 November 2026",
   "flag": "AI-generated, unreviewed",
   "title": "Tsinghua preprint claims subexponential elliptic-curve discrete logs",
-  "text": "Kaiyi Zhang of Tsinghua University releases \"Elliptic Curve Discrete Logarithms in L[1/2] Time (v1)\" on GitHub — a 37-page preprint claiming a worst-case L[1/2, √12] bound for the elliptic-curve discrete-log problem using curve structure, with partial Lean 4 proofs. It states plainly that the full algorithm's constant has no end-to-end verification and the work is \"primarily AI-generated and awaits human review\".\n\nBitcoin Core developer Matt Corallo assesses no immediate threat: the claimed cost for 256-bit ECDLP stays above the best known attacks — as with the November Zhejiang preprint, a structural claim, not a working break. Found in coverage on 16 December.",
+  "text": "Kaiyi Zhang of Tsinghua University releases \"Elliptic Curve Discrete Logarithms in L[1/2] Time (v1)\" on GitHub — a 37-page preprint claiming a worst-case L[1/2, √12] bound for the elliptic-curve discrete-log problem using curve structure, with partial Lean 4 proofs. It states plainly that the full algorithm's constant has no end-to-end verification and the work is \"primarily AI-generated and awaits human review\".\n\nBitcoin Core developer Matt Corallo assesses no immediate threat: the claimed cost for 256-bit ECDLP stays above the best known attacks — as with the November Zhejiang preprint, a structural claim, not a working break. Found in coverage on 16 December.\n\nIn an undated essay Zhang says he used OpenAI's GPT-6.3 Astra (released 11 December) in Codex's persistent mode with 32 subagents, loosely estimates about 2^151 operations for a 256-bit curve against about 2^128 for Pollard's rho, and says OpenAI banned his account on the morning of 15 December; OpenAI has not commented. Found 18 December.",
   "src": {
    "url": "https://github.com/kzoacn/math/releases",
    "name": "github.com/kzoacn/math releases"
@@ -3931,6 +3931,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/",
    "name": "Okta blog"
+  }
+ },
+ {
+  "iso": "2026-12-16",
+  "label": "Wed 16 Dec",
+  "cat": "research",
+  "key": false,
+  "sentiment": "threat",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "AI-generated, unreviewed",
+  "title": "A follow-up preprint claims a better constant: L[1/2, 2]",
+  "text": "A preprint deposited on the Hexagon server, contributed by Eike Kiltz, claims discrete logs on arbitrary elliptic curves in L[1/2, 2] time, improving Zhang's L[1/2, √12]. Its label reads \"Primarily AI-generated\" with no part checked or understood by a human, and it declares OpenAI Codex 6.3.\n\nThe abstract itself says \"large hidden constants currently make this attack impractical for NIST P-256 and secp256k1\". Hexagon does no peer review. No outside expert has assessed it. Found 18 December in comments on Scott Aaronson's blog.",
+  "src": {
+   "url": "https://hexagonmath.org/2612.03048v1",
+   "name": "Hexagon 2612.03048"
   }
  },
  {
