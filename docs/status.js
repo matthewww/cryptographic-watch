@@ -3,5 +3,5 @@
 // published; when: the release date or null; note: one short clause.
 // added: iso values of the events the last watch run added to the timeline — drives the
 // "Latest adds" filter on the page.
-window.STATUS = { findingsReleased: false, when: null, note: 'EF researchers hold a "much more devastating" ECC attack unpublished; labs still withhold methods; no primary write-up names a broken algorithm',
-  added: [] };
+window.STATUS = { findingsReleased: false, when: null, note: 'labs and the EF team still withhold the mathematics; no primary attack write-up exists',
+  added: ["2026-12-17T14:00", "2026-12-18T13:37"] };

@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-18T10:37";
+window.TODAY = "2026-12-18T14:07";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4169,6 +4169,40 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://news.google.com/rss/search?q=Dimon+%22post-quantum%22",
    "name": "Reuters exclusive (also Investing.com, TradingView)"
+  }
+ },
+ {
+  "iso": "2026-12-17T14:00",
+  "label": "Thu 17 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "under debate",
+  "title": "Circle pushes ML-DSA-65 as Ethereum reopens NIST-scheme verification",
+  "text": "On Ethereum's All Core Devs Execution call of 17 December (14:00 UTC) the Hegot\u00e1 post-quantum scope takes shape: \"additional signature verifiers\" — SLH-DSA, P-384/P-521 and ML-DSA-44 (draft EIP-8557, opened 10 December) — sit on the agenda alongside the leanSPHINCS work, with a \"soft feature freeze\" declared and a full spec freeze targeted at the next call.\n\nCircle's principal engineer Mira Belenkiy tells the call (per Blockonomi, Crypto Briefing and Cointelegraph) that only NIST-standardized ML-DSA or SLH-DSA fit the issuer's compliance and cost needs — HSM support for non-standard leanSPHINCS could take 3\u20135 years, and SLH-DSA's gas cost is prohibitive at Circle's ~70,000 transactions a day. Developers reopen ML-DSA support they had earlier ruled out; Vitalik Buterin objects that the benefit would be \"very short-term\" while native support is needed \"permanently or for a very long time\". MetaMask says it will support both scheme families; Anchorage reports no client asking for ML-DSA. Found in fuller coverage 18 December.",
+  "src": {
+   "url": "https://github.com/ethereum/pm/issues/2336",
+   "name": "ethereum/pm ACDE #251 agenda (also Blockonomi, Crypto Briefing)"
+  }
+ },
+ {
+  "iso": "2026-12-18T13:37",
+  "label": "Fri 18 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "public preview",
+  "title": "GitHub's AI Scan flags weak and classical cryptography",
+  "text": "GitHub ships code-scanning alerts that flag weak cryptography to replace or configure more securely, and classical cryptography — even if not considered weak today — for review as teams plan a post-quantum migration, in public preview on GitHub.com and enabled by default for repositories using AI Scan.\n\nAn example alert flags an RSA-2048 token-signing key as high severity. GitHub cautions the alerts are \"a starting point, not a complete cryptographic inventory or a compliance assessment\"; the feature is not available on GitHub Enterprise Server.",
+  "src": {
+   "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
+   "name": "GitHub changelog"
   }
  },
  {
