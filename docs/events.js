@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-18T08:30";
+window.TODAY = "2026-12-18T10:37";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4121,6 +4121,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-17T22:00",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "completed on deadline",
+  "title": "Bittensor switches all 20 consensus keys to post-quantum",
+  "text": "The Opentensor Foundation's deadline passes and all 20 of Bittensor's proof-of-authority mainnet block-production (validator) seats are reported switched to post-quantum keys — ML-DSA-44 per the reports — shortly after 22:00 UTC on 17 December, when every node operator had to be running subtensor v501 or risk failing to process blocks signed with the new keys.\n\nTAO holders needed no action; quantum-resistant wallet signatures stay optional. The reports agree with each other but are all wire-derived, and the foundation's own statement has not been located — subtensor's release notes (Runtime 501 shipped 10 December) say nothing about the rotation. Found in coverage 17–18 December.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=Bittensor+ML-DSA+%22validator+seats%22",
+   "name": "Wire reports (Cryptonews.net, TradingView, TokenPost, Pluang)"
+  }
+ },
+ {
   "iso": "2026-12-17T22:16",
   "label": "Thu 17 Dec",
   "cat": "repos",
@@ -4152,23 +4169,6 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://news.google.com/rss/search?q=Dimon+%22post-quantum%22",
    "name": "Reuters exclusive (also Investing.com, TradingView)"
-  }
- },
- {
-  "iso": "2026-12-17T22:00",
-  "label": "17 Dec 2026",
-  "cat": "repos",
-  "key": false,
-  "sentiment": "defence",
-  "impact": 2,
-  "future": true,
-  "era": "Coming up",
-  "flag": null,
-  "title": "Bittensor's consensus-key rotation completes",
-  "text": "Deadline for every Bittensor node operator to be running subtensor v501, by which the proof-of-authority authorities' block-production and finality keys should have moved to post-quantum schemes. Older nodes may fail to process blocks signed with the new keys.",
-  "src": {
-   "url": "https://blockonomi.com/bittensor-tao-sets-december-17-for-quantum-resistant-blockchain-upgrade/",
-   "name": "Blockonomi (citing the Opentensor Foundation)"
   }
  },
  {
