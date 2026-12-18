@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-17T20:36";
+window.TODAY = "2026-12-18T06:22";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4067,6 +4067,74 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
    "name": "Circle blog"
+  }
+ },
+ {
+  "iso": "2026-12-17T15:00",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "account-layer demo; found 18 Dec",
+  "title": "MoneyGram completes the first post-quantum transaction on Stellar",
+  "text": "MoneyGram says it is the first global payments company to complete a post-quantum transaction on the Stellar network, executed through Crossmint wallets: a $1 transfer authorised with a post-quantum key, per the 17 December PR Newswire announcement. Which scheme was used is not stated in the coverage.\n\nAn account-layer demonstration by a major payments company rather than a protocol change — the same stage as the Swissquote/Taurus SLH-DSA transfer on Circle's Arc. Found by this watch in the 18 December check, though the announcement preceded it.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=MoneyGram+Crossmint+Stellar",
+   "name": "PR Newswire via Google News (also The Defiant, FF News, Coin Edition)"
+  }
+ },
+ {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "releases shipped 8 Dec",
+  "title": "Go drops 256-bit ECC from its TLS defaults",
+  "text": "Filippo Valsorda (Geomys) and Google's Neal Patel publish \"Go, 256-Bit ECC, and Post-Quantum Cryptography\": TLS 1.3 clients in Go 1.26.12, 1.27.5 and 1.28 send only X25519MLKEM768 and P-384 key shares, and all clients and TLS 1.3 servers now prefer P-384 and P-521 over X25519 and P-256 by default.\n\nNew GODEBUG switches (tlskex and tlsauth with pq and no256ecc modes, ML-DSA-only in Go 1.28) let operators go further, and x/crypto/ssh prefers post-quantum and P-384/P-521 over curve25519 and nistp256. The releases shipped 8 December; the post cites the 2 December NSA advisory and tells developers to roll out no256ecc where practical.",
+  "src": {
+   "url": "https://go.dev/blog/go-256ecc-pqc",
+   "name": "Go blog"
+  }
+ },
+ {
+  "iso": "2026-12-17T22:16",
+  "label": "Thu 17 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "proposal; tripwire dropped",
+  "title": "Waystone: Wuille revises the Bitcoin cryptography upgrade design",
+  "text": "Pieter Wuille (sipa) posts \"Waystone\" on Delving Bitcoin, revising the 7 December design for a Bitcoin cryptography upgrade after community feedback. The tripwire — mandatory disabling of elliptic-curve verification — is removed, prioritising easy adoption of secp521r1 over simplifying a potential future migration.\n\nOne P2MR leaf type mirrors BIP-342 semantics with a prefix byte selecting the key: P-521 Schnorr (66-byte keys, 131-byte signatures), SHRINCS (BIP-363), or their hybrid, in variants that add a secp256k1 BIP-340 key for extra security. Standalone secp256k1 is excluded, so \"any address starting with bc1z will mean safe against a weakened secp256k1\". No activation rules or timeline yet; covered by CoinDesk, The Block and The Defiant from 18 December.",
+  "src": {
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/",
+   "name": "Delving Bitcoin (also CoinDesk, The Block)"
+  }
+ },
+ {
+  "iso": "2026-12-18T05:09",
+  "label": "Fri 18 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "statement made recently",
+  "title": "JPMorgan targets July 2027 to complete its post-quantum encryption",
+  "text": "Reuters reports exclusively that JPMorgan Chase CEO Jamie Dimon told fellow bank CEOs the bank is targeting July to complete its shift to post-quantum encryption — pushing to be quantum-prepared by the middle of 2027, the first dated target from a global systemically important bank.\n\nThe remarks were made recently to other bank CEOs; the date used is the report's publication (about 05:09 GMT). It follows Dimon's earlier warnings to Congress about AI-driven threats to encryption and banking systems.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=Dimon+%22post-quantum%22",
+   "name": "Reuters exclusive (also Investing.com, TradingView)"
   }
  },
  {
