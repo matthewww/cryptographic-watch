@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-18T14:07";
+window.TODAY = "2026-12-18T17:52";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4121,6 +4121,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   }
  },
  {
+  "iso": "2026-12-17",
+  "label": "Thu 17 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Trezor says existing wallets are safe and backs PQ signing",
+  "text": "The hardware-wallet maker says on X that there is no known practical attack against the cryptography used by Bitcoin or its wallets, that every current model — Safe 5 and Safe 3 included — receives critical security updates until at least 2036, and that it is ready to support post-quantum Bitcoin signing once the protocol adopts it.\n\nThe Safe 7's \"quantum-ready\" label covers only its boot process, firmware updates and device authentication — SLH-DSA-128 and ML-DSA-44 — not on-chain protection, which waits on the chains. Trezor also warns against scams exploiting the fear. Found in coverage 18 December.",
+  "src": {
+   "url": "https://x.com/Trezor/status/2133596237538697302",
+   "name": "Trezor on X (also Crypto Briefing, Crypto Economy)"
+  }
+ },
+ {
   "iso": "2026-12-17T22:00",
   "label": "Thu 17 Dec",
   "cat": "repos",
@@ -4180,9 +4197,9 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "impact": 2,
   "future": false,
   "era": "Since 30 November 2026",
-  "flag": "under debate",
+  "flag": "scope settled; ML-DSA debate open",
   "title": "Circle pushes ML-DSA-65 as Ethereum reopens NIST-scheme verification",
-  "text": "On Ethereum's All Core Devs Execution call of 17 December (14:00 UTC) the Hegot\u00e1 post-quantum scope takes shape: \"additional signature verifiers\" — SLH-DSA, P-384/P-521 and ML-DSA-44 (draft EIP-8557, opened 10 December) — sit on the agenda alongside the leanSPHINCS work, with a \"soft feature freeze\" declared and a full spec freeze targeted at the next call.\n\nCircle's principal engineer Mira Belenkiy tells the call (per Blockonomi, Crypto Briefing and Cointelegraph) that only NIST-standardized ML-DSA or SLH-DSA fit the issuer's compliance and cost needs — HSM support for non-standard leanSPHINCS could take 3\u20135 years, and SLH-DSA's gas cost is prohibitive at Circle's ~70,000 transactions a day. Developers reopen ML-DSA support they had earlier ruled out; Vitalik Buterin objects that the benefit would be \"very short-term\" while native support is needed \"permanently or for a very long time\". MetaMask says it will support both scheme families; Anchorage reports no client asking for ML-DSA. Found in fuller coverage 18 December.",
+  "text": "On Ethereum's All Core Devs Execution call of 17 December (14:00 UTC) the Hegot\u00e1 post-quantum scope takes shape: \"additional signature verifiers\" — SLH-DSA, P-384/P-521 and ML-DSA-44 (draft EIP-8557, opened 10 December) — sit on the agenda alongside the leanSPHINCS work, with a \"soft feature freeze\" declared and a full spec freeze targeted at the next call.\n\nCircle's principal engineer Mira Belenkiy tells the call (per Blockonomi, Crypto Briefing and Cointelegraph) that only NIST-standardized ML-DSA or SLH-DSA fit the issuer's compliance and cost needs — HSM support for non-standard leanSPHINCS could take 3\u20135 years, and SLH-DSA's gas cost is prohibitive at Circle's ~70,000 transactions a day. Developers reopen ML-DSA support they had earlier ruled out; Vitalik Buterin objects that the benefit would be \"very short-term\" while native support is needed \"permanently or for a very long time\". MetaMask says it will support both scheme families; Anchorage reports no client asking for ML-DSA. Found in fuller coverage 18 December.\n\nPer later reporting the call also settled the wider scope: post-quantum account migration (EIP-7851, letting a wallet disable its old signing key in one transaction) and EIP-8151, which protects apps using ecRecover after a key migration, are in, and some twenty other proposals were cut to prioritise post-quantum security — 21 per CoinGape's reading of the minutes, 20 per Crypto Briefing. Account-migration testing began on the first joint Hegotá testnet on 14 December; a 29 December meeting finalises specs, and released specs put Glamsterdam mainnet at 26 January 2027.",
   "src": {
    "url": "https://github.com/ethereum/pm/issues/2336",
    "name": "ethereum/pm ACDE #251 agenda (also Blockonomi, Crypto Briefing)"
@@ -4203,6 +4220,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
    "name": "GitHub changelog"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "policy",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "deadline pulled to 2027",
+  "title": "Microsoft pulls its post-quantum deadline to end-2027",
+  "text": "Azure CTO Mark Russinovich writes that Microsoft is accelerating its migration of critical products and services to post-quantum cryptography, moving the deadline up from 2029 to the end of 2027 and pairing it with hybrid cryptography, so a weakness in either the classical or the post-quantum half leaves no gap.\n\nMicrosoft also joins the Linux Foundation's Post-Quantum Cryptography Alliance to help set a cryptographic-agility standard — algorithms swapped by configuration update rather than application rewrite — and promises a detailed roadmap in late January 2027. The trigger: frontier AI labs demonstrating that AI can find new attacks on the mathematics behind classical cryptography.",
+  "src": {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+   "name": "Microsoft Security Blog (also Reuters, CyberScoop)"
   }
  },
  {
