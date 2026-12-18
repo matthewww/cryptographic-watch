@@ -1,7 +1,7 @@
 name: sentinel
 
 # A model-free poll on a tight schedule. It reads a few public feeds and starts the main
-# watch early when something is moving. The two fixed runs in situation-watch.yml stay
+# watch early when something is moving. The two fixed runs in cypher-watch.yml stay
 # as the backstop. Thresholds are the env values below.
 #
 # Triggered every 15 minutes by an external cron-job.org job that POSTs to the
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: write # starts situation-watch
+  actions: write # starts cypher-watch
   contents: read
 
 concurrency: sentinel
@@ -40,4 +40,4 @@ jobs:
         if: steps.poll.outputs.trigger == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run situation-watch.yml --repo "$GITHUB_REPOSITORY" -f reason="$(head -c 3000 "$RUNNER_TEMP/reasons.txt")"
+        run: gh workflow run cypher-watch.yml --repo "$GITHUB_REPOSITORY" -f reason="$(head -c 3000 "$RUNNER_TEMP/reasons.txt")"

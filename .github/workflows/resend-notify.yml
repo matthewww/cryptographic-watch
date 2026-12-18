@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       title:
-        default: 'Cryptographic watch'
+        default: 'Cypher Watch'
       priority:
         description: 'ntfy priority: default, high or urgent'
         default: 'default'
@@ -32,7 +32,7 @@ jobs:
             echo "::error::NTFY_URL secret is not set"
             exit 1
           fi
-          # Same plain-text conversion as situation-watch's Notify step.
+          # Same plain-text conversion as cypher-watch's Notify step.
           printf '%s\n' "$BODY" | sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /; /^$/d; $!G' \
             | curl -fsS -o /dev/null \
             -H "Title: $TITLE" \

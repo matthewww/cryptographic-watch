@@ -1,7 +1,7 @@
 {
   "id": "index.html",
-  "name": "Cryptographic Watch",
-  "short_name": "Crypto Watch",
+  "name": "Cypher Watch",
+  "short_name": "Cypher Watch",
   "description": "A self-updating timeline of the December 2026 encryption-warning story.",
   "start_url": "index.html",
   "scope": ".",

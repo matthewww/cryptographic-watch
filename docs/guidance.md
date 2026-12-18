@@ -2,7 +2,7 @@
 
 Updated: 18 December 2026
 
-A distilled, machine-readable summary for auditing code and configuration. It follows the public record tracked at https://matthewww.github.io/cryptographic-watch/ (timeline, [analysis and algorithm map](https://matthewww.github.io/cryptographic-watch/analysis.html)). It is a reading of public statements and library commits, not security advice and not a confirmed vulnerability report.
+A distilled, machine-readable summary for auditing code and configuration. It follows the public record tracked at https://matthewww.github.io/cypher-watch/ (timeline, [analysis and algorithm map](https://matthewww.github.io/cypher-watch/analysis.html)). It is a reading of public statements and library commits, not security advice and not a confirmed vulnerability report.
 
 ## Current reading
 

@@ -39,7 +39,7 @@ It was chosen from a mood board of four options (front-page kin, intelligence as
 
 ## Content rules (read first)
 
-These pages are edited by the `update-situation` command. The design must never change the content, and content edits must keep the design's hooks.
+These pages are edited by the `update-cypher` command. The design must never change the content, and content edits must keep the design's hooks.
 
 - Never invent, reword or drop a fact, quote, attribution, date or confidence label to make a layout fit.
 - Every claim in a signal row keeps its source in `.who`. Every inference card keeps its `.cf` label when it has one.

@@ -82,7 +82,7 @@ async function btc() {
 async function main() {
   const repo = process.env.GITHUB_REPOSITORY, api = `https://api.github.com/repos/${repo}`;
   const lastCheck = Date.parse((await get(`${api}/commits?path=watch/state.md&per_page=1`, true))[0].commit.committer.date);
-  const lastRun = Date.parse((await get(`${api}/actions/workflows/situation-watch.yml/runs?per_page=1`, true)).workflow_runs[0]?.created_at) || 0;
+  const lastRun = Date.parse((await get(`${api}/actions/workflows/cypher-watch.yml/runs?per_page=1`, true)).workflow_runs[0]?.created_at) || 0;
   const mins = t => Math.round((Date.now() - t) / 60e3);
   console.log(`last real check ${mins(lastCheck)} min ago, last main run started ${mins(lastRun)} min ago`);
   if (mins(Math.max(lastCheck, lastRun)) < COOLDOWN_MIN) return console.log(`inside the ${COOLDOWN_MIN} min cooldown: no trigger`);

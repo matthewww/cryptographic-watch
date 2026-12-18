@@ -1,4 +1,4 @@
-name: situation-watch
+name: cypher-watch
 
 on:
   schedule:
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write # commits watch/state.md, docs/events.js, docs/status.js, docs/migration.js and docs/btc.js back so the next run knows what was reported
 
-concurrency: situation-watch
+concurrency: cypher-watch
 
 env:
   MODEL: glm-5.3-flash # on the OpenCode Go plan: reliable serving, 0-day retention, huge allowance at this volume
@@ -165,7 +165,7 @@ jobs:
           # "text: url" (the apps link bare URLs), and bold and code marks are dropped.
           sed -E 's/\[([^]]*)\]\(([^)]*)\)/\1: \2/g; s/\*\*|__|`//g; s/^\* /- /; /^$/d; $!G' watch/notify.md > "$RUNNER_TEMP/notify.txt"
           curl -fsS -o /dev/null \
-            -H "Title: Cryptographic watch" \
+            -H "Title: Cypher Watch" \
             -H "Priority: $priority" \
             --data-binary @"$RUNNER_TEMP/notify.txt" \
             "$NTFY_URL"
