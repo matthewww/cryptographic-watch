@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-19T07:05";
+window.TODAY = "2026-12-19T10:05";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4356,6 +4356,23 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared",
    "name": "Elastic"
+  }
+ },
+ {
+  "iso": "2026-12-18T21:35",
+  "label": "Fri 18 Dec",
+  "cat": "ai",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "ban date unreported",
+  "title": "OpenAI bans the Tsinghua researcher's ChatGPT account",
+  "text": "Kaiyi Zhang, the Tsinghua postdoc whose 15 December preprint claims a classical attack on elliptic-curve discrete logarithms, says OpenAI's GPT-6.3 Astra model helped him draft it — the Financial Times confirmed the model's role on 16 December. Outlets including the New York Post and South China Morning Post then report OpenAI banned his ChatGPT account after he claimed the discovery.\n\nThe ban's own date is unreported. It is the first known enforcement of a lab restriction against a cryptography researcher since the December warnings, and it lands on a paper that reviewers assess as far slower than the best-known attacks — unverified, and not a working break.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=%22Kaiyi+Zhang%22",
+   "name": "Coverage: SCMP, New York Post, IBT"
   }
  },
  {
