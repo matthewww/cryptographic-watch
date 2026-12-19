@@ -1,5 +1,5 @@
 window.CATS = { repos: "Repos", ai: "AI models", research: "Research & attacks", policy: "Policy & industry", bitcoin: "BTC" };
-window.TODAY = "2026-12-18T17:52";
+window.TODAY = "2026-12-19T07:05";
 window.EVENTS = window.EVENTS = window.EVENTS = [
  {
   "iso": "1994-04-26",
@@ -4237,6 +4237,125 @@ window.EVENTS = window.EVENTS = window.EVENTS = [
   "src": {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
    "name": "Microsoft Security Blog (also Reuters, CyberScoop)"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Four dormant addresses move 2,038 BTC after ~17 years",
+  "text": "Four bitcoin addresses dormant for nearly seventeen years move 2,037.79 BTC (~$92m) in one day, first reported mid-morning UTC. The wallets date from 2009, the era when outputs expose the full public key on-chain, and their owners are unknown. The Block groups the move with the quantum-migration wave, and one report says the addresses received messages before moving, but no analytics firm has tied it to the migration.",
+  "src": {
+   "url": "https://news.google.com/rss/search?q=%22four+dormant+Bitcoin+addresses%22",
+   "name": "The Block (also Cryptonews, Hokanews, Pluang)"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "vote open to 21 Dec",
+  "title": "Aptos puts post-quantum account signatures to a mainnet vote",
+  "text": "Aptos opens governance vote AIP-137 on enabling optional SLH-DSA-SHA2-128s (FIPS 205) account signatures on mainnet, with the voting window running 18–21 December. The scheme has run on devnet since 8 December and testnet since 9 December, and it upgrades keys at the same address without moving funds; nothing changes for users who do not opt in.\n\nA yes would make Aptos the first major chain to put hash-based mainnet signatures directly to its holders.",
+  "src": {
+   "url": "https://governance.aptosfoundation.org/",
+   "name": "Aptos governance (AIP-137)"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "single source",
+  "title": "Anchorage moves bitcoin through a quantum-resistant vault on mainnet",
+  "text": "Custodian Anchorage Digital demonstrates a post-quantum bitcoin vault on mainnet: a spend recorded in block 978,800 pairs one-time hash signatures with an ECDSA co-signature, needing no change to consensus rules. Grinding the hash signature took about 58 minutes on rented cloud GPUs for under $50; the final spend verified in under six seconds using Espresso Systems' PQSB tooling, with secrets kept inside Anchorage's hardware security modules.\n\nThe protection applies only to coins held in this type of vault, not to bitcoin generally, and no amount was stated; Anchorage's own statement has not been located.",
+  "src": {
+   "url": "https://www.tokenpost.com/news/technology/78452",
+   "name": "TokenPost (also Crypto Briefing, Coin Edition, The Crypto Times)"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": "pilot",
+  "title": "DFINITY runs hybrid post-quantum signatures on two ICP subnets",
+  "text": "DFINITY says a pilot has deployed a hybrid system pairing post-quantum and classical threshold signatures on two Internet Computer subnets, aimed at the Network Nervous System governance layer: classical key attestations are replaced and classical keys regenerated roughly every five hours, with signatures starting around 10 kilobytes and possibly optimisable to about 2 kilobytes.\n\nThe foundation cites AI-era risk to classical cryptography rather than an immediate quantum threat, and a network-wide rollout has not happened; no algorithms are named.",
+  "src": {
+   "url": "https://www.tokenpost.com/news/technology/78525",
+   "name": "TokenPost (also Crypto Briefing, The Crypto Times)"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "bitcoin",
+  "key": false,
+  "sentiment": "neutral",
+  "impact": 2,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Galaxy counts the migration and publishes adjusted metrics",
+  "text": "Galaxy Research (Alex Thorn) names and sizes six migrations out of quantum-vulnerable addresses since late October: Coinbase 785,000 BTC, Binance 526,000, Upbit 201,000, River 32,000, Boerse Stuttgart Digital 27,000 and an early miner dubbed \"the OG Miner\" 20,000 — about 7.9% of supply, five of the six confirmed by the businesses themselves.\n\nBecause every self-transfer resets coin age and cost basis, recorded long-term-holder supply has fallen 1.48m BTC since 30 November while migration-adjusted it fell only 0.70m — 789,000 BTC of old coins now sit misclassified as short-term supply.",
+  "src": {
+   "url": "https://www.galaxy.com/insights/research/bitcoin-migrations-distort-onchain-metrics/",
+   "name": "Galaxy Research"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "GitLab.com accepts post-quantum SSH keys",
+  "text": "GitLab 19.7 adds post-quantum SSH key support across all tiers, and GitLab.com accepts it: hybrid ML-KEM-768 + X25519 key exchange and ssh-mldsa44-ed25519 (ML-DSA + Ed25519) host and user keys, including SSH certificate-authority keys for groups on Premium and Ultimate. Git operations over SSH — push, pull and commit signing — can now use NIST post-quantum algorithms, extending OpenSSH's post-quantum defaults to a major code-hosting platform.",
+  "src": {
+   "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+   "name": "GitLab"
+  }
+ },
+ {
+  "iso": "2026-12-18",
+  "label": "Fri 18 Dec",
+  "cat": "repos",
+  "key": false,
+  "sentiment": "defence",
+  "impact": 1,
+  "future": false,
+  "era": "Since 30 November 2026",
+  "flag": null,
+  "title": "Elastic details post-quantum key exchange on by default",
+  "text": "Elastic publishes a retrospective confirming hybrid post-quantum key exchange is on by default across most of its products: Go-based components since April 2025, Kibana since the 8.19.9/9.1.9/9.2.3 releases (December 2025), Elastic Cloud hosted and serverless endpoints since April 2026, and Elasticsearch since the 8.19.22/9.4.8/9.5.5 patches via JDK 27, with 9.6 (7 December) completing the rollout.\n\n\"Today, with recent versions, most connections between Elastic components use post-quantum key exchange by default.\"",
+  "src": {
+   "url": "https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared",
+   "name": "Elastic"
   }
  },
  {

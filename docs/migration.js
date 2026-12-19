@@ -17,6 +17,7 @@ window.MIGRATION = {
   // What changed on this page, newest first. d: a date label; t: one or two
   // sentences; u and n: an optional link and the name it reads as.
   log: [
+    { d: "18 December 2026", t: "Galaxy Research (Alex Thorn) names and sizes six migrations out of quantum-vulnerable addresses since late October: Coinbase 785,000 BTC, Binance 526,000, Upbit 201,000, River 32,000, Boerse Stuttgart Digital 27,000 and an early miner (\"the OG Miner\", owner unconfirmed) 20,000 — about 7.9% of supply, five confirmed by the businesses themselves. Because every self-transfer resets coin age and cost basis, recorded long-term-holder supply fell 1.48m BTC since 30 November but only 0.70m migration-adjusted — 789,000 BTC of old coins now sit misclassified as short-term supply. Three new movers enter the sweeps list below; the Galaxy counts for Coinbase, Binance and Upbit sit alongside the earlier per-move figures (CryptoQuant's 506,400 BTC across Binance's two tranches, for instance) as estimates over slightly different windows.", u: "https://www.galaxy.com/insights/research/bitcoin-migrations-distort-onchain-metrics/", n: "Galaxy Research" },
     { d: "16 December 2026", t: "BiT Global completes the WBTC reserve migration: more than 115,000 BTC (~$5.59bn) moved into fresh addresses whose public keys have never appeared on-chain, on BitGo's wallet infrastructure with a \"Quantum Risk Score\" tool, backing staying above 100%. The full reserve, after the first 3,132 BTC tranche of 12 December; completion announced in a Business Wire release, with coverage of the move from 14 December.", u: "https://www.tradingview.com/news/cryptobriefing:db2e53a9e094b:0-bit-global-moves-over-115-000-wbtc-reserve-bitcoin-to-new-addresses-using-bitgo-quantum-risk-tools/", n: "Crypto Briefing (BitGo/BiT Global announcement)" },
     { d: "16 December 2026", t: "Galaxy Research quantifies the oldest coins: a record 23,100 BTC dormant fifteen-plus years moved in the 30 days through 14 December — ten times the previous 30-day record — with a record 128,773 BTC dormant five-plus years, none of it to exchanges; 20,250 BTC of it from 2009–10 block rewards, including 19,860 BTC from 397 rewards tied to a single early miner (Kairos had counted ~18,450 from the same miner). Coinbase also confirms the cold-storage rotation promised for 16 December is under way.", u: "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/", n: "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)" },
     { d: "16 December 2026", t: "CryptoQuant publishes its own count: exposed supply at 6.35 million BTC, 31.6% of circulating, on 13 December — down 880,000 from end-November — and traces a second Binance tranche of 165,900 BTC on 11–12 December, leaving 506,400 BTC in nine never-spent cold wallets.", u: "https://www.tokenpost.com/news/technology/76289", n: "TokenPost (CryptoQuant insight; also FXStreet)" },
@@ -124,6 +125,30 @@ window.MIGRATION = {
       t: "moved on-chain in the 30 days through 14 December — ten times the previous 30-day record — to upgraded address types with no exposed public key, none of it to exchanges; a record 128,773 BTC dormant five-plus years moved in the same window. 20,250 BTC of the 15-plus-year total came from 405 block rewards mined in 2009–2010, of which Galaxy's 11 December report ties 19,860 BTC from 397 rewards to a single early miner (Kairos Research had put that miner's move at about 18,450 BTC). Galaxy also counts at least 604,431 BTC moved by five entities since the 2 December NSA alert and estimates the vulnerable share fell from 36% to 33%. Found in coverage on 15–16 December.",
       u: "https://www.tradingview.com/news/cointelegraph:97be72d90094b:0-bitcoin-dormant-for-15-years-moves-at-record-pace-galaxy/",
       n: "Cointelegraph (Galaxy Research; also Blockonomi, BeInCrypto)"
+    },
+    {
+      iso: "2026-12-18",
+      who: "River",
+      amount: "32,000 BTC",
+      t: "of Bitcoin moved out of quantum-vulnerable addresses since late October, per Galaxy Research's 18 December count — dated by the publication, as River itself has not published its own figure.",
+      u: "https://www.galaxy.com/insights/research/bitcoin-migrations-distort-onchain-metrics/",
+      n: "Galaxy Research"
+    },
+    {
+      iso: "2026-12-18",
+      who: "Boerse Stuttgart Digital",
+      amount: "27,000 BTC",
+      t: "of Bitcoin moved out of quantum-vulnerable addresses since late October, per Galaxy Research's 18 December count — dated by the publication; the German exchange has not stated its own amount.",
+      u: "https://www.galaxy.com/insights/research/bitcoin-migrations-distort-onchain-metrics/",
+      n: "Galaxy Research"
+    },
+    {
+      iso: "2026-12-18",
+      who: "\"The OG Miner\" (early miner, owner unconfirmed)",
+      amount: "20,000 BTC",
+      t: "of early-miner bitcoin moved out of quantum-vulnerable addresses since late October, per Galaxy Research's 18 December count — the one mover of the six Galaxy did not confirm with the owner, so the attribution is Galaxy's trace only.",
+      u: "https://www.galaxy.com/insights/research/bitcoin-migrations-distort-onchain-metrics/",
+      n: "Galaxy Research"
     }
   ]
 };
